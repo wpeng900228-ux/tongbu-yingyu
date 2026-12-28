@@ -547,6 +547,28 @@
    "count": 1124,
    "size": 14282612,
    "sha256": "771cef09e3c2762dc66c9bc4777beb9a9b4ea4b92c0b1fb3ca0c9d820a81fc83"
+  },
+  {
+   "packId": "extra-voice-gb-v1",
+   "file": "extra-voice-gb-v1.zip",
+   "identity": "both",
+   "book": "extra",
+   "accent": "gb",
+   "version": 1,
+   "count": 318,
+   "size": 1717705,
+   "sha256": "89c141fbba783c4f3333f96fe79615bf1bd1c5a5e41719ef066213e116a2a622"
+  },
+  {
+   "packId": "extra-voice-us-v1",
+   "file": "extra-voice-us-v1.zip",
+   "identity": "both",
+   "book": "extra",
+   "accent": "us",
+   "version": 1,
+   "count": 318,
+   "size": 1706401,
+   "sha256": "c94093aadcfc6e4cdf52756f5b8ac74cf1608b401e02c591ebb4deb1f14848ff"
   }
  ]
 }
