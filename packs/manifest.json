@@ -1,0 +1,211 @@
+{
+ "app": "tongbu-yingyu",
+ "version": 1,
+ "voices": {
+  "gb": {
+   "main": "en-GB-HollieNeural",
+   "peter": "en-GB-RyanNeural",
+   "yaming": "en-GB-MaisieNeural"
+  },
+  "us": {
+   "main": "en-US-AriaNeural",
+   "peter": "en-US-GuyNeural",
+   "yaming": "en-US-AnaNeural"
+  },
+  "zh": "zh-CN-XiaoxiaoNeural"
+ },
+ "packs": [
+  {
+   "packId": "g8x-u1-voice-gb-v1",
+   "file": "g8x-u1-voice-gb-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 1,
+   "accent": "gb",
+   "version": 1,
+   "count": 191,
+   "size": 2348815,
+   "sha256": "96b4f9a44fc14a9b5f25cd1a04cd0ea0bb5b2d97025d5ef180974162fe5069ad"
+  },
+  {
+   "packId": "g8x-u1-voice-us-v1",
+   "file": "g8x-u1-voice-us-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 1,
+   "accent": "us",
+   "version": 1,
+   "count": 191,
+   "size": 2334135,
+   "sha256": "0e43d08c2b505f95d09771db3077c685885021a1036e7e7cae69cb3e6f4fcb33"
+  },
+  {
+   "packId": "g8x-u2-voice-gb-v1",
+   "file": "g8x-u2-voice-gb-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 2,
+   "accent": "gb",
+   "version": 1,
+   "count": 150,
+   "size": 1110761,
+   "sha256": "e49f8e87cd2561da0fea298cbbaac4e669bb499f8c9984e271b2674cb9c40da8"
+  },
+  {
+   "packId": "g8x-u2-voice-us-v1",
+   "file": "g8x-u2-voice-us-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 2,
+   "accent": "us",
+   "version": 1,
+   "count": 150,
+   "size": 1104693,
+   "sha256": "a4cf5de7063e76e3bf742f77f79b8ab6fb7dab18d7f99f105a5d9aecd7f45112"
+  },
+  {
+   "packId": "g8x-u3-voice-gb-v1",
+   "file": "g8x-u3-voice-gb-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 3,
+   "accent": "gb",
+   "version": 1,
+   "count": 108,
+   "size": 796590,
+   "sha256": "0ab922ea868b86cd77a53b877d5cb3fa22628fc62c19e454c70f224d6381e14c"
+  },
+  {
+   "packId": "g8x-u3-voice-us-v1",
+   "file": "g8x-u3-voice-us-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 3,
+   "accent": "us",
+   "version": 1,
+   "count": 108,
+   "size": 801124,
+   "sha256": "b08e91a5a50ce556bd9c6f003ee9160f1f20b5702276c4a0475456fd1f99caf5"
+  },
+  {
+   "packId": "g8x-u4-voice-gb-v1",
+   "file": "g8x-u4-voice-gb-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 4,
+   "accent": "gb",
+   "version": 1,
+   "count": 130,
+   "size": 1143013,
+   "sha256": "fc4bf074d62fe79ab24c69c57a7ea94ab73da6656b9ea1cd56d69a1d2e00953f"
+  },
+  {
+   "packId": "g8x-u4-voice-us-v1",
+   "file": "g8x-u4-voice-us-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 4,
+   "accent": "us",
+   "version": 1,
+   "count": 130,
+   "size": 1132881,
+   "sha256": "242c4a72bd63855c9b572cf00a6d9af38076f2bb91baedfcbefcb859ac6d3948"
+  },
+  {
+   "packId": "g8x-u5-voice-gb-v1",
+   "file": "g8x-u5-voice-gb-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 5,
+   "accent": "gb",
+   "version": 1,
+   "count": 126,
+   "size": 1132247,
+   "sha256": "cf451863019c185a394240b2212c1ef5f797a00ad14c4fd1702f93c966091a02"
+  },
+  {
+   "packId": "g8x-u5-voice-us-v1",
+   "file": "g8x-u5-voice-us-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 5,
+   "accent": "us",
+   "version": 1,
+   "count": 126,
+   "size": 1127333,
+   "sha256": "ed6a97517968f7f206e8f95614a066aab243092c3a20603eb1ef5b81bfb43110"
+  },
+  {
+   "packId": "g8x-u6-voice-gb-v1",
+   "file": "g8x-u6-voice-gb-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 6,
+   "accent": "gb",
+   "version": 1,
+   "count": 128,
+   "size": 954800,
+   "sha256": "e76ac8b28809a2fe4529449d868442511fb6f7a856ca10427fdad6286a25ad76"
+  },
+  {
+   "packId": "g8x-u6-voice-us-v1",
+   "file": "g8x-u6-voice-us-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 6,
+   "accent": "us",
+   "version": 1,
+   "count": 128,
+   "size": 960763,
+   "sha256": "c45da60e78c049db300d470f67731e132ccf94bc5d3f8cde863c516b88f3cd7e"
+  },
+  {
+   "packId": "g8x-u7-voice-gb-v1",
+   "file": "g8x-u7-voice-gb-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 7,
+   "accent": "gb",
+   "version": 1,
+   "count": 114,
+   "size": 997160,
+   "sha256": "8c5edfd52d0753968af91d81f1e359d7fd11fec2e0795640a86c9782891163b3"
+  },
+  {
+   "packId": "g8x-u7-voice-us-v1",
+   "file": "g8x-u7-voice-us-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 7,
+   "accent": "us",
+   "version": 1,
+   "count": 114,
+   "size": 998206,
+   "sha256": "982cd792b8c74082fdad4df6cc8d0da903552760bd296210d562d2c9ca9aa526"
+  },
+  {
+   "packId": "g8x-u8-voice-gb-v1",
+   "file": "g8x-u8-voice-gb-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 8,
+   "accent": "gb",
+   "version": 1,
+   "count": 96,
+   "size": 829412,
+   "sha256": "e8c72936ad917066830471985a812b55d5b19771ace5e8ec7843b341f057d9e3"
+  },
+  {
+   "packId": "g8x-u8-voice-us-v1",
+   "file": "g8x-u8-voice-us-v1.zip",
+   "grade": 8,
+   "book": "下",
+   "unit": 8,
+   "accent": "us",
+   "version": 1,
+   "count": 96,
+   "size": 830971,
+   "sha256": "59973eae1cbac24ea3d756dfb84685637d473888a2ba298a5dfb2eeab80154c4"
+  }
+ ]
+}
