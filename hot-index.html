@@ -42,6 +42,8 @@ background:var(--surface-2);color:var(--ink);font-size:15px;font-weight:600;padd
 html[data-theme="dark"] .btn.primary,html[data-theme="dark"] .btn:not(.ghost):not(.gold):not(.danger):not(.light):not(.outline){background:linear-gradient(135deg,#1c7f53,#23855a)}
 .btn.ghost{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
 .btn.gold{background:linear-gradient(135deg,#f0b44c,#e9942c);color:#4a3200}
+.btn.listenbtn{background:linear-gradient(135deg,var(--brand),#23855a);color:#fff;font-weight:800}
+html[data-theme="dark"] .btn.listenbtn{background:linear-gradient(135deg,#1c7f53,#23855a)}
 .btn.danger{background:var(--danger);color:#fff}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.sm{padding:9px 13px;min-height:44px;font-size:13.5px;border-radius:12px}
@@ -131,6 +133,11 @@ background:#fff;color:#075c3b;font-size:15px;font-weight:900;line-height:17px;te
 .unitcount{font-size:13px;font-weight:800;white-space:nowrap;text-align:right}
 .hero-unitno{font-size:27px;font-weight:900;line-height:1.15;margin-top:8px}
 .hero-title{font-size:25px;font-weight:900;line-height:1.18;max-width:70%}
+html[data-fs="xl"] .hero-title{font-size:21px;max-width:82%}
+html[data-fs="xl"] .hero-unitno{font-size:22px}
+html[data-fs="xl"] .flowpill{max-width:92%;white-space:normal}
+html[data-fs="xl"] .hero-sub{max-width:88%;white-space:normal}
+html[data-fs="xl"] .home-bubble{display:none}
 .hero-sub{font-size:13px;color:rgba(255,255,255,.82);max-width:72%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .home-bubble{position:absolute;right:16px;border:1px solid rgba(255,255,255,.75);border-radius:14px;color:#fff;
 white-space:nowrap;z-index:2;text-align:left}
@@ -147,6 +154,19 @@ background:rgba(4,61,43,.4);border:1px solid rgba(255,255,255,.65)}
 .dot{width:30px;height:26px;display:flex;align-items:center;justify-content:center}
 .dot i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
 .dot.on i{width:28px;border-radius:99px;background:var(--brand)}
+.course-strip{margin:0 0 10px}
+.course-strip .cs-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 7px}
+.course-strip .cs-head b{font-size:15px}
+.course-strip .cs-head span{font-size:12px;color:var(--muted)}
+.cs-row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cs-row::-webkit-scrollbar{display:none}
+.cs-btn{flex:none;min-width:86px;min-height:52px;padding:7px 10px;border-radius:14px;text-align:left;
+background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:var(--shadow)}
+.cs-btn b{display:block;font-size:13.5px;line-height:1.25;white-space:nowrap}
+.cs-btn small{display:block;font-size:11px;color:var(--muted);line-height:1.3;white-space:nowrap}
+.cs-btn.cur{border-color:var(--brand);background:var(--brand-l)}
+.cs-btn.cur b{color:var(--brand-d)}
+.cs-btn.locked{opacity:.72}
 .today-head{display:flex;align-items:baseline;justify-content:space-between;margin:2px 2px 8px}
 .today-head h2{font-size:18px;font-weight:700;margin:0}
 .today-head .meta{font-size:12px;color:var(--muted);white-space:nowrap}
@@ -204,6 +224,8 @@ display:flex;align-items:center;justify-content:center;color:var(--brand-d)}
 .srsrow button{flex:1;height:44px;border-radius:12px;font-size:13.5px;font-weight:700;background:var(--surface-2);color:var(--ink2)}
 .srsrow button.again{background:var(--danger-l);color:var(--danger)}
 .srsrow button.good{background:var(--brand-l);color:var(--brand-d)}
+.srsrow button.sel{outline:2px solid var(--brand);outline-offset:-2px;font-weight:900}
+button.marked{color:var(--brand-d)!important;border-color:var(--brand)!important;font-weight:800}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .toolbar .btn svg{width:17px;height:17px}
 .avatar{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
@@ -434,6 +456,12 @@ html,body{overflow-x:hidden}
  border-radius:6px;min-height:32px}
 .tapwords button:active{background:var(--brand-l)}
 .tapwords button.weakw{color:var(--accent-t);font-weight:700}
+.tapwords button.neww{background:#fff0a6;border-radius:5px;padding:1px 3px}
+.tapwords button.hardw{color:#d96c00;font-weight:800;text-decoration:underline;text-decoration-color:#f2a03d;text-underline-offset:3px}
+.tapwords button.neww.hardw{background:#ffe1a8}
+html[data-theme="dark"] .tapwords button.neww{background:#5a4d12;color:#ffe9a8}
+html[data-theme="dark"] .tapwords button.hardw{color:#ffb35c}
+html[data-theme="dark"] .tapwords button.neww.hardw{background:#6b4a12}
 #repeat-hint{position:fixed;left:50%;transform:translateX(-50%);
  bottom:calc(92px + env(safe-area-inset-bottom));z-index:380;background:var(--toast-bg);
  color:var(--toast-ink);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;
@@ -922,7 +950,7 @@ window.UNIT_VOCAB = {
    原0.1.3：随身听照《口语王》控制台移植 + 课文库 + 听说读写练闭环，内容换教材。
    人教版八年级下册（2025年10月第1版，ISBN 978-7-107-38945-0）8单元目录/458词/Unit1完整课。
    阅读/对话按教材内容与核心句同步整理，不整段搬运课文原文。 */
-var LS_KEY="tby_state_v1",APP_VERSION="0.2.0",PAGE_VERSION="0.3.1";
+var LS_KEY="tby_state_v1",APP_VERSION="0.2.0",PAGE_VERSION="0.3.2";
 /* 真实安装包版本向原生取（漏洞9：旧热页盖新包）；APP_VERSION 是本页适配的安装包版本 */
 var REAL_APP_VERSION=APP_VERSION;
 try{if(window.TBNative&&TBNative.appVersion){
@@ -946,7 +974,7 @@ var UPDATE_SOURCES=[
  "https://raw.githubusercontent.com/"+PACK_REPO+"/main/update.json",
  "https://cdn.jsdelivr.net/gh/"+PACK_REPO+"@main/update.json"];
 /* 语音包目录（生成管线产出后填入真实大小/sha256/条数，勿手改） */
-var PACK_CATALOG=[{"packId": "g8x-u1-voice-gb-v1", "file": "g8x-u1-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 1, "accent": "gb", "version": 1, "count": 191, "size": 2348815, "sha256": "53f2142568542a1f2c20e2a656285f3ebbb4163fa24143a38ef7d1f98503ff74"}, {"packId": "g8x-u1-voice-us-v1", "file": "g8x-u1-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 1, "accent": "us", "version": 1, "count": 191, "size": 2334135, "sha256": "e427332ebc1ca5b5b80e1ca2723fdb36caffd962818a3dc70a5a203a4e212300"}, {"packId": "g8x-u2-voice-gb-v1", "file": "g8x-u2-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 2, "accent": "gb", "version": 1, "count": 152, "size": 1141196, "sha256": "e663b3571221c4ef977a87f7e5cda1cffc278f502bcb1fd01a62499e2e239cf9"}, {"packId": "g8x-u2-voice-us-v1", "file": "g8x-u2-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 2, "accent": "us", "version": 1, "count": 152, "size": 1135128, "sha256": "6e822cf81f9025e27ab2343935b30f4d75649f8d226cb900bd267d4951ca1be9"}, {"packId": "g8x-u3-voice-gb-v1", "file": "g8x-u3-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 3, "accent": "gb", "version": 1, "count": 110, "size": 816437, "sha256": "9debdcac496cd96e55785cbba78eb281c91addb0b54611a3f0b54b6cb6a0569c"}, {"packId": "g8x-u3-voice-us-v1", "file": "g8x-u3-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 3, "accent": "us", "version": 1, "count": 110, "size": 820971, "sha256": "6732c202740b8cf9655f7a9d248269bf9dceb6ddefefa84429708f6f4c935a08"}, {"packId": "g8x-u4-voice-gb-v1", "file": "g8x-u4-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 4, "accent": "gb", "version": 1, "count": 132, "size": 1170371, "sha256": "c1cb32cdcb8ec313daebc6fd8218c9035e4a83a2962526766b488c413707d841"}, {"packId": "g8x-u4-voice-us-v1", "file": "g8x-u4-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 4, "accent": "us", "version": 1, "count": 132, "size": 1160239, "sha256": "3aeb2f71234ebd58b7f505c90c451ef28bf86455a4554a528b033f0dd2f10ca5"}, {"packId": "g8x-u5-voice-gb-v1", "file": "g8x-u5-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 5, "accent": "gb", "version": 1, "count": 128, "size": 1167680, "sha256": "8667232c0c5b16f8df2319ef0d4f8aae67d3aa3036a1530713bba93ffc6e5624"}, {"packId": "g8x-u5-voice-us-v1", "file": "g8x-u5-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 5, "accent": "us", "version": 1, "count": 128, "size": 1162766, "sha256": "4fa16aa30af22f3e4875a536b22f1f000d6e584cc903b330cc1a7276ab68d0ad"}, {"packId": "g8x-u6-voice-gb-v1", "file": "g8x-u6-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 6, "accent": "gb", "version": 1, "count": 132, "size": 1011130, "sha256": "effe6f20e196fa040bd5d5b9ac6d70d0765a459b4123010c2ee0b98a680aa69b"}, {"packId": "g8x-u6-voice-us-v1", "file": "g8x-u6-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 6, "accent": "us", "version": 1, "count": 132, "size": 1017030, "sha256": "1c2bc519cfc85aed654c478faa993baa9fca3a9f9a647dca821644dcdabbdf5a"}, {"packId": "g8x-u7-voice-gb-v1", "file": "g8x-u7-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 7, "accent": "gb", "version": 1, "count": 116, "size": 1022784, "sha256": "bd9cbef68f95f6eb28dd3f80a1ceaf2a5fff9e7df5824a5ff8bd5891bd67232a"}, {"packId": "g8x-u7-voice-us-v1", "file": "g8x-u7-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 7, "accent": "us", "version": 1, "count": 116, "size": 1023830, "sha256": "1b27aaef2cecc50e0bb1cd706282b8bf4d995207121c2ac818f7a78fb6c4492d"}, {"packId": "g8x-u8-voice-gb-v1", "file": "g8x-u8-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 8, "accent": "gb", "version": 1, "count": 98, "size": 860021, "sha256": "c3e5c29da6c89d30bb275d3ec424859ef7a5c15da917ff3c2c9fc88078f5d327"}, {"packId": "g8x-u8-voice-us-v1", "file": "g8x-u8-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 8, "accent": "us", "version": 1, "count": 98, "size": 861580, "sha256": "0a45d7ac3a7700ba3543be1aefb74c5f5eb3d6fbbb8984dccd7e7488524bb057"},{"packId": "nb-b0-voice-gb-v1", "file": "nb-b0-voice-gb-v1.zip", "identity": "zero", "book": "B0", "accent": "gb", "version": 1, "count": 50, "size": 327315, "sha256": "e124d7dd98a6775909604a0f7dd5619a185dadb44d4d4f1ce7ba2a0bd3d9edd5"},{"packId": "nb-b0-voice-us-v1", "file": "nb-b0-voice-us-v1.zip", "identity": "zero", "book": "B0", "accent": "us", "version": 1, "count": 50, "size": 320304, "sha256": "5d16e965b88ec66e87eb5779733aeadc7c651324a371093977fe36e32cca0257"},{"packId": "nb-b1-voice-gb-v1", "file": "nb-b1-voice-gb-v1.zip", "identity": "zero", "book": "B1", "accent": "gb", "version": 1, "count": 84, "size": 950456, "sha256": "76de8437b0fead8e2ca2b19db5c67531f48b377cf1826640ce460837056f9931"},{"packId": "nb-b1-voice-us-v1", "file": "nb-b1-voice-us-v1.zip", "identity": "zero", "book": "B1", "accent": "us", "version": 1, "count": 84, "size": 923282, "sha256": "0c3afbd3690d2a44963d70b77094aa1fd8df43823e55562aebad4c004fd07ec2"},{"packId": "nb-b2-voice-gb-v1", "file": "nb-b2-voice-gb-v1.zip", "identity": "zero", "book": "B2", "accent": "gb", "version": 1, "count": 82, "size": 971367, "sha256": "37f92b6c514b926ffaced22b53185b9348b5093f726e49be2ba9c0593ee1ade9"},{"packId": "nb-b2-voice-us-v1", "file": "nb-b2-voice-us-v1.zip", "identity": "zero", "book": "B2", "accent": "us", "version": 1, "count": 82, "size": 932787, "sha256": "53bd537348086771e62e69a0a21e9861bef6801cb4830ad64556cb43575115ce"},{"packId": "nb-b3-voice-gb-v1", "file": "nb-b3-voice-gb-v1.zip", "identity": "zero", "book": "B3", "accent": "gb", "version": 1, "count": 80, "size": 952205, "sha256": "696eb86e8e3c2ad947931d276803b30068ae7045bbb4e88784714333d0db548f"},{"packId": "nb-b3-voice-us-v1", "file": "nb-b3-voice-us-v1.zip", "identity": "zero", "book": "B3", "accent": "us", "version": 1, "count": 80, "size": 951503, "sha256": "bb12f12aa613c1083751f9c82715479f141d106e6c25d2c67c98f14c60e39150"},{"packId": "nb-b4-voice-gb-v1", "file": "nb-b4-voice-gb-v1.zip", "identity": "zero", "book": "B4", "accent": "gb", "version": 1, "count": 91, "size": 943675, "sha256": "19568b2657f3d465596f2b24b0f602adf876f8b2a6076c68781d0f4c6994cf24"},{"packId": "nb-b4-voice-us-v1", "file": "nb-b4-voice-us-v1.zip", "identity": "zero", "book": "B4", "accent": "us", "version": 1, "count": 91, "size": 919031, "sha256": "87f7ee8436dfcef226fd1e4255aa3dfdc1b21c5163c19d07f8cbf45f405069a2"},{"packId": "nb-b5-voice-gb-v1", "file": "nb-b5-voice-gb-v1.zip", "identity": "zero", "book": "B5", "accent": "gb", "version": 1, "count": 87, "size": 1014052, "sha256": "c8386b7aecc35dff4768da28e0b2a133f75865f5db4b86e3bfa82f89520b0e51"},{"packId": "nb-b5-voice-us-v1", "file": "nb-b5-voice-us-v1.zip", "identity": "zero", "book": "B5", "accent": "us", "version": 1, "count": 87, "size": 943178, "sha256": "2928480c8157a9ed2ee242b6d8949f8d5418785baf2e439fab22cee7d6b64dbe"},{"packId": "nb-b6-voice-gb-v1", "file": "nb-b6-voice-gb-v1.zip", "identity": "zero", "book": "B6", "accent": "gb", "version": 1, "count": 88, "size": 1088072, "sha256": "9bf759f990178c10a9e6b8d372d862486885fab8b9b4f6c9fdd88dfd70a8b222"},{"packId": "nb-b6-voice-us-v1", "file": "nb-b6-voice-us-v1.zip", "identity": "zero", "book": "B6", "accent": "us", "version": 1, "count": 88, "size": 1067031, "sha256": "e4288685509c255be6281317b2b4974ea877e0bff3492355f4ece9190a6caf02"},{"packId": "nb-b7-voice-gb-v1", "file": "nb-b7-voice-gb-v1.zip", "identity": "zero", "book": "B7", "accent": "gb", "version": 1, "count": 78, "size": 1282081, "sha256": "a4aa59178083b167793b86311a2b30daa54ae6195a89ae78d6b9cfec0d1195d0"},{"packId": "nb-b7-voice-us-v1", "file": "nb-b7-voice-us-v1.zip", "identity": "zero", "book": "B7", "accent": "us", "version": 1, "count": 78, "size": 1204465, "sha256": "c10b621a1620445bdea4b3a5ad1880c4d5143108feb3a90c9e2ea34f731f9d34"},{"packId": "nb-b8-voice-gb-v1", "file": "nb-b8-voice-gb-v1.zip", "identity": "zero", "book": "B8", "accent": "gb", "version": 1, "count": 79, "size": 1434773, "sha256": "584f2110f94520dba2c1b72ec6b498c88374826a64f23b32571913fcf19c8f1e"},{"packId": "nb-b8-voice-us-v1", "file": "nb-b8-voice-us-v1.zip", "identity": "zero", "book": "B8", "accent": "us", "version": 1, "count": 79, "size": 1342377, "sha256": "c7ad9fb40a4aaee8d8a9a55a8190119008c0ab1afa92a7c09bb1bd3b5ef94f03"},{"packId": "nb-b9-voice-gb-v1", "file": "nb-b9-voice-gb-v1.zip", "identity": "zero", "book": "B9", "accent": "gb", "version": 1, "count": 88, "size": 1502714, "sha256": "47226e8ec0fd3c419a7cc5b03bff15656d23f848e7361ea119819acb50214a36"},{"packId": "nb-b9-voice-us-v1", "file": "nb-b9-voice-us-v1.zip", "identity": "zero", "book": "B9", "accent": "us", "version": 1, "count": 88, "size": 1456800, "sha256": "9a1947bb49d1f2c0fdcfa07e1b1a868890bbd96c57b8078808ddfb01d833316a"},{"packId": "nb-b10-voice-gb-v1", "file": "nb-b10-voice-gb-v1.zip", "identity": "zero", "book": "B10", "accent": "gb", "version": 1, "count": 88, "size": 1757726, "sha256": "717c5e2ebbaf550c35ec7aec54e1459cbf70fe3ab4959e8a0bb6f3d4a0179815"},{"packId": "nb-b10-voice-us-v1", "file": "nb-b10-voice-us-v1.zip", "identity": "zero", "book": "B10", "accent": "us", "version": 1, "count": 88, "size": 1648670, "sha256": "d8b80da3fe531f45376fa0b2fe0b117beb333520e8f429285d96111c5e285aed"},{"packId": "nb-b11-voice-gb-v1", "file": "nb-b11-voice-gb-v1.zip", "identity": "zero", "book": "B11", "accent": "gb", "version": 1, "count": 88, "size": 1756015, "sha256": "8ef55214a6d749f6d759972b5f78466fff8fae619ce0cdcb3a859a4f440adf26"},{"packId": "nb-b11-voice-us-v1", "file": "nb-b11-voice-us-v1.zip", "identity": "zero", "book": "B11", "accent": "us", "version": 1, "count": 88, "size": 1657858, "sha256": "bfd1459cc0b4a7208e1b7c0d35df82adc15901633d1e3d5021da02c91d25e10d"},{"packId": "nb-b12-voice-gb-v1", "file": "nb-b12-voice-gb-v1.zip", "identity": "zero", "book": "B12", "accent": "gb", "version": 1, "count": 56, "size": 836483, "sha256": "8bad9f3723ecf46403e23626d2195140e3b8a60d9d32d1e8324f3cea84996743"},{"packId": "nb-b12-voice-us-v1", "file": "nb-b12-voice-us-v1.zip", "identity": "zero", "book": "B12", "accent": "us", "version": 1, "count": 56, "size": 790413, "sha256": "843605712f3334e5c68140ee8dd0816cc48516d71ac6ef3b2f0f12aae9e225ab"},{"packId": "nb-b13-voice-gb-v1", "file": "nb-b13-voice-gb-v1.zip", "identity": "zero", "book": "B13", "accent": "gb", "version": 1, "count": 24, "size": 456530, "sha256": "e4654e92ccb328f6ffc181b8c918115da88ce98c235b72927b522020016cda11"},{"packId": "nb-b13-voice-us-v1", "file": "nb-b13-voice-us-v1.zip", "identity": "zero", "book": "B13", "accent": "us", "version": 1, "count": 24, "size": 427676, "sha256": "70375f602972c45e75f9e2de1c190a98237e03f1aaaa4bfb80ecf3a082f2743e"},{"packId": "nb-story-voice-gb-v1", "file": "nb-story-voice-gb-v1.zip", "identity": "zero", "book": "story", "accent": "gb", "version": 1, "count": 500, "size": 10631083, "sha256": "dd34d4524300ef083f1d3cc8d06804843ffe1428e78260d81b5036b230b63d23"},{"packId": "nb-story-voice-us-v1", "file": "nb-story-voice-us-v1.zip", "identity": "zero", "book": "story", "accent": "us", "version": 1, "count": 500, "size": 10016433, "sha256": "30bbdb587a5789134d629be6b31065c67e8456ed003af17b890982e1a1215f99"},{"packId": "nb-zh-voice-zh-v1", "file": "nb-zh-voice-zh-v1.zip", "identity": "zero", "book": "zh", "accent": "zh", "version": 1, "count": 1124, "size": 14282612, "sha256": "771cef09e3c2762dc66c9bc4777beb9a9b4ea4b92c0b1fb3ca0c9d820a81fc83"}];
+var PACK_CATALOG=[{"packId": "g8x-u1-voice-gb-v1", "file": "g8x-u1-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 1, "accent": "gb", "version": 1, "count": 191, "size": 2348815, "sha256": "53f2142568542a1f2c20e2a656285f3ebbb4163fa24143a38ef7d1f98503ff74"}, {"packId": "g8x-u1-voice-us-v1", "file": "g8x-u1-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 1, "accent": "us", "version": 1, "count": 191, "size": 2334135, "sha256": "e427332ebc1ca5b5b80e1ca2723fdb36caffd962818a3dc70a5a203a4e212300"}, {"packId": "g8x-u2-voice-gb-v1", "file": "g8x-u2-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 2, "accent": "gb", "version": 1, "count": 152, "size": 1141196, "sha256": "e663b3571221c4ef977a87f7e5cda1cffc278f502bcb1fd01a62499e2e239cf9"}, {"packId": "g8x-u2-voice-us-v1", "file": "g8x-u2-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 2, "accent": "us", "version": 1, "count": 152, "size": 1135128, "sha256": "6e822cf81f9025e27ab2343935b30f4d75649f8d226cb900bd267d4951ca1be9"}, {"packId": "g8x-u3-voice-gb-v1", "file": "g8x-u3-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 3, "accent": "gb", "version": 1, "count": 110, "size": 816437, "sha256": "9debdcac496cd96e55785cbba78eb281c91addb0b54611a3f0b54b6cb6a0569c"}, {"packId": "g8x-u3-voice-us-v1", "file": "g8x-u3-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 3, "accent": "us", "version": 1, "count": 110, "size": 820971, "sha256": "6732c202740b8cf9655f7a9d248269bf9dceb6ddefefa84429708f6f4c935a08"}, {"packId": "g8x-u4-voice-gb-v1", "file": "g8x-u4-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 4, "accent": "gb", "version": 1, "count": 132, "size": 1170371, "sha256": "c1cb32cdcb8ec313daebc6fd8218c9035e4a83a2962526766b488c413707d841"}, {"packId": "g8x-u4-voice-us-v1", "file": "g8x-u4-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 4, "accent": "us", "version": 1, "count": 132, "size": 1160239, "sha256": "3aeb2f71234ebd58b7f505c90c451ef28bf86455a4554a528b033f0dd2f10ca5"}, {"packId": "g8x-u5-voice-gb-v1", "file": "g8x-u5-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 5, "accent": "gb", "version": 1, "count": 128, "size": 1167680, "sha256": "8667232c0c5b16f8df2319ef0d4f8aae67d3aa3036a1530713bba93ffc6e5624"}, {"packId": "g8x-u5-voice-us-v1", "file": "g8x-u5-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 5, "accent": "us", "version": 1, "count": 128, "size": 1162766, "sha256": "4fa16aa30af22f3e4875a536b22f1f000d6e584cc903b330cc1a7276ab68d0ad"}, {"packId": "g8x-u6-voice-gb-v1", "file": "g8x-u6-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 6, "accent": "gb", "version": 1, "count": 132, "size": 1011130, "sha256": "effe6f20e196fa040bd5d5b9ac6d70d0765a459b4123010c2ee0b98a680aa69b"}, {"packId": "g8x-u6-voice-us-v1", "file": "g8x-u6-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 6, "accent": "us", "version": 1, "count": 132, "size": 1017030, "sha256": "1c2bc519cfc85aed654c478faa993baa9fca3a9f9a647dca821644dcdabbdf5a"}, {"packId": "g8x-u7-voice-gb-v1", "file": "g8x-u7-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 7, "accent": "gb", "version": 1, "count": 116, "size": 1022784, "sha256": "bd9cbef68f95f6eb28dd3f80a1ceaf2a5fff9e7df5824a5ff8bd5891bd67232a"}, {"packId": "g8x-u7-voice-us-v1", "file": "g8x-u7-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 7, "accent": "us", "version": 1, "count": 116, "size": 1023830, "sha256": "1b27aaef2cecc50e0bb1cd706282b8bf4d995207121c2ac818f7a78fb6c4492d"}, {"packId": "g8x-u8-voice-gb-v1", "file": "g8x-u8-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 8, "accent": "gb", "version": 1, "count": 98, "size": 860021, "sha256": "c3e5c29da6c89d30bb275d3ec424859ef7a5c15da917ff3c2c9fc88078f5d327"}, {"packId": "g8x-u8-voice-us-v1", "file": "g8x-u8-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 8, "accent": "us", "version": 1, "count": 98, "size": 861580, "sha256": "0a45d7ac3a7700ba3543be1aefb74c5f5eb3d6fbbb8984dccd7e7488524bb057"},{"packId": "nb-b0-voice-gb-v1", "file": "nb-b0-voice-gb-v1.zip", "identity": "zero", "book": "B0", "accent": "gb", "version": 1, "count": 50, "size": 327315, "sha256": "e124d7dd98a6775909604a0f7dd5619a185dadb44d4d4f1ce7ba2a0bd3d9edd5"},{"packId": "nb-b0-voice-us-v1", "file": "nb-b0-voice-us-v1.zip", "identity": "zero", "book": "B0", "accent": "us", "version": 1, "count": 50, "size": 320304, "sha256": "5d16e965b88ec66e87eb5779733aeadc7c651324a371093977fe36e32cca0257"},{"packId": "nb-b1-voice-gb-v1", "file": "nb-b1-voice-gb-v1.zip", "identity": "zero", "book": "B1", "accent": "gb", "version": 1, "count": 84, "size": 950456, "sha256": "76de8437b0fead8e2ca2b19db5c67531f48b377cf1826640ce460837056f9931"},{"packId": "nb-b1-voice-us-v1", "file": "nb-b1-voice-us-v1.zip", "identity": "zero", "book": "B1", "accent": "us", "version": 1, "count": 84, "size": 923282, "sha256": "0c3afbd3690d2a44963d70b77094aa1fd8df43823e55562aebad4c004fd07ec2"},{"packId": "nb-b2-voice-gb-v1", "file": "nb-b2-voice-gb-v1.zip", "identity": "zero", "book": "B2", "accent": "gb", "version": 1, "count": 82, "size": 971367, "sha256": "37f92b6c514b926ffaced22b53185b9348b5093f726e49be2ba9c0593ee1ade9"},{"packId": "nb-b2-voice-us-v1", "file": "nb-b2-voice-us-v1.zip", "identity": "zero", "book": "B2", "accent": "us", "version": 1, "count": 82, "size": 932787, "sha256": "53bd537348086771e62e69a0a21e9861bef6801cb4830ad64556cb43575115ce"},{"packId": "nb-b3-voice-gb-v1", "file": "nb-b3-voice-gb-v1.zip", "identity": "zero", "book": "B3", "accent": "gb", "version": 1, "count": 80, "size": 952205, "sha256": "696eb86e8e3c2ad947931d276803b30068ae7045bbb4e88784714333d0db548f"},{"packId": "nb-b3-voice-us-v1", "file": "nb-b3-voice-us-v1.zip", "identity": "zero", "book": "B3", "accent": "us", "version": 1, "count": 80, "size": 951503, "sha256": "bb12f12aa613c1083751f9c82715479f141d106e6c25d2c67c98f14c60e39150"},{"packId": "nb-b4-voice-gb-v1", "file": "nb-b4-voice-gb-v1.zip", "identity": "zero", "book": "B4", "accent": "gb", "version": 1, "count": 91, "size": 943675, "sha256": "19568b2657f3d465596f2b24b0f602adf876f8b2a6076c68781d0f4c6994cf24"},{"packId": "nb-b4-voice-us-v1", "file": "nb-b4-voice-us-v1.zip", "identity": "zero", "book": "B4", "accent": "us", "version": 1, "count": 91, "size": 919031, "sha256": "87f7ee8436dfcef226fd1e4255aa3dfdc1b21c5163c19d07f8cbf45f405069a2"},{"packId": "nb-b5-voice-gb-v1", "file": "nb-b5-voice-gb-v1.zip", "identity": "zero", "book": "B5", "accent": "gb", "version": 1, "count": 87, "size": 1014052, "sha256": "c8386b7aecc35dff4768da28e0b2a133f75865f5db4b86e3bfa82f89520b0e51"},{"packId": "nb-b5-voice-us-v1", "file": "nb-b5-voice-us-v1.zip", "identity": "zero", "book": "B5", "accent": "us", "version": 1, "count": 87, "size": 943178, "sha256": "2928480c8157a9ed2ee242b6d8949f8d5418785baf2e439fab22cee7d6b64dbe"},{"packId": "nb-b6-voice-gb-v1", "file": "nb-b6-voice-gb-v1.zip", "identity": "zero", "book": "B6", "accent": "gb", "version": 1, "count": 88, "size": 1088072, "sha256": "9bf759f990178c10a9e6b8d372d862486885fab8b9b4f6c9fdd88dfd70a8b222"},{"packId": "nb-b6-voice-us-v1", "file": "nb-b6-voice-us-v1.zip", "identity": "zero", "book": "B6", "accent": "us", "version": 1, "count": 88, "size": 1067031, "sha256": "e4288685509c255be6281317b2b4974ea877e0bff3492355f4ece9190a6caf02"},{"packId": "nb-b7-voice-gb-v1", "file": "nb-b7-voice-gb-v1.zip", "identity": "zero", "book": "B7", "accent": "gb", "version": 1, "count": 78, "size": 1282081, "sha256": "a4aa59178083b167793b86311a2b30daa54ae6195a89ae78d6b9cfec0d1195d0"},{"packId": "nb-b7-voice-us-v1", "file": "nb-b7-voice-us-v1.zip", "identity": "zero", "book": "B7", "accent": "us", "version": 1, "count": 78, "size": 1204465, "sha256": "c10b621a1620445bdea4b3a5ad1880c4d5143108feb3a90c9e2ea34f731f9d34"},{"packId": "nb-b8-voice-gb-v1", "file": "nb-b8-voice-gb-v1.zip", "identity": "zero", "book": "B8", "accent": "gb", "version": 1, "count": 79, "size": 1434773, "sha256": "584f2110f94520dba2c1b72ec6b498c88374826a64f23b32571913fcf19c8f1e"},{"packId": "nb-b8-voice-us-v1", "file": "nb-b8-voice-us-v1.zip", "identity": "zero", "book": "B8", "accent": "us", "version": 1, "count": 79, "size": 1342377, "sha256": "c7ad9fb40a4aaee8d8a9a55a8190119008c0ab1afa92a7c09bb1bd3b5ef94f03"},{"packId": "nb-b9-voice-gb-v1", "file": "nb-b9-voice-gb-v1.zip", "identity": "zero", "book": "B9", "accent": "gb", "version": 1, "count": 88, "size": 1502714, "sha256": "47226e8ec0fd3c419a7cc5b03bff15656d23f848e7361ea119819acb50214a36"},{"packId": "nb-b9-voice-us-v1", "file": "nb-b9-voice-us-v1.zip", "identity": "zero", "book": "B9", "accent": "us", "version": 1, "count": 88, "size": 1456800, "sha256": "9a1947bb49d1f2c0fdcfa07e1b1a868890bbd96c57b8078808ddfb01d833316a"},{"packId": "nb-b10-voice-gb-v1", "file": "nb-b10-voice-gb-v1.zip", "identity": "zero", "book": "B10", "accent": "gb", "version": 1, "count": 88, "size": 1757726, "sha256": "717c5e2ebbaf550c35ec7aec54e1459cbf70fe3ab4959e8a0bb6f3d4a0179815"},{"packId": "nb-b10-voice-us-v1", "file": "nb-b10-voice-us-v1.zip", "identity": "zero", "book": "B10", "accent": "us", "version": 1, "count": 88, "size": 1648670, "sha256": "d8b80da3fe531f45376fa0b2fe0b117beb333520e8f429285d96111c5e285aed"},{"packId": "nb-b11-voice-gb-v1", "file": "nb-b11-voice-gb-v1.zip", "identity": "zero", "book": "B11", "accent": "gb", "version": 1, "count": 88, "size": 1756015, "sha256": "8ef55214a6d749f6d759972b5f78466fff8fae619ce0cdcb3a859a4f440adf26"},{"packId": "nb-b11-voice-us-v1", "file": "nb-b11-voice-us-v1.zip", "identity": "zero", "book": "B11", "accent": "us", "version": 1, "count": 88, "size": 1657858, "sha256": "bfd1459cc0b4a7208e1b7c0d35df82adc15901633d1e3d5021da02c91d25e10d"},{"packId": "nb-b12-voice-gb-v1", "file": "nb-b12-voice-gb-v1.zip", "identity": "zero", "book": "B12", "accent": "gb", "version": 1, "count": 56, "size": 836483, "sha256": "8bad9f3723ecf46403e23626d2195140e3b8a60d9d32d1e8324f3cea84996743"},{"packId": "nb-b12-voice-us-v1", "file": "nb-b12-voice-us-v1.zip", "identity": "zero", "book": "B12", "accent": "us", "version": 1, "count": 56, "size": 790413, "sha256": "843605712f3334e5c68140ee8dd0816cc48516d71ac6ef3b2f0f12aae9e225ab"},{"packId": "nb-b13-voice-gb-v1", "file": "nb-b13-voice-gb-v1.zip", "identity": "zero", "book": "B13", "accent": "gb", "version": 1, "count": 24, "size": 456530, "sha256": "e4654e92ccb328f6ffc181b8c918115da88ce98c235b72927b522020016cda11"},{"packId": "nb-b13-voice-us-v1", "file": "nb-b13-voice-us-v1.zip", "identity": "zero", "book": "B13", "accent": "us", "version": 1, "count": 24, "size": 427676, "sha256": "70375f602972c45e75f9e2de1c190a98237e03f1aaaa4bfb80ecf3a082f2743e"},{"packId": "nb-story-voice-gb-v1", "file": "nb-story-voice-gb-v1.zip", "identity": "zero", "book": "story", "accent": "gb", "version": 1, "count": 500, "size": 10631083, "sha256": "dd34d4524300ef083f1d3cc8d06804843ffe1428e78260d81b5036b230b63d23"},{"packId": "nb-story-voice-us-v1", "file": "nb-story-voice-us-v1.zip", "identity": "zero", "book": "story", "accent": "us", "version": 1, "count": 500, "size": 10016433, "sha256": "30bbdb587a5789134d629be6b31065c67e8456ed003af17b890982e1a1215f99"},{"packId": "nb-zh-voice-zh-v1", "file": "nb-zh-voice-zh-v1.zip", "identity": "zero", "book": "zh", "accent": "zh", "version": 1, "count": 1124, "size": 14282612, "sha256": "771cef09e3c2762dc66c9bc4777beb9a9b4ea4b92c0b1fb3ca0c9d820a81fc83"},{"packId": "extra-voice-gb-v1", "file": "extra-voice-gb-v1.zip", "identity": "both", "book": "extra", "accent": "gb", "version": 1, "count": 318, "size": 1717705, "sha256": "89c141fbba783c4f3333f96fe79615bf1bd1c5a5e41719ef066213e116a2a622"},{"packId": "extra-voice-us-v1", "file": "extra-voice-us-v1.zip", "identity": "both", "book": "extra", "accent": "us", "version": 1, "count": 318, "size": 1706401, "sha256": "c94093aadcfc6e4cdf52756f5b8ac74cf1608b401e02c591ebb4deb1f14848ff"}];
 var GRADES=[7,8,9];
 var UNITS=[
  {n:1,name:"Time to Relax",zh:"放松时光",bq:"Why are free-time activities important?",
@@ -1132,7 +1160,7 @@ function allWords(units){var out=[];(units||[1,2,3,4,5,6,7,8]).forEach(function(
 /* ---------- 状态（0.1.1 存档兼容迁移，坏备份不砖机） ---------- */
 function defaultBook(){return{xp:0,xpLedger:{},tasks:{},examPassed:{},unlocked:[1],wrong:[],
  examHistory:[],listenHeard:{},srs:{},favSent:[],favWord:[],speakBest:{},studyMin:{},
- lastExamKeys:[],levelFloor:1,examBest:{},learnDays:{},unlockedLessons:[],passedLessons:{},firstPassClaimed:{}};}
+ lastExamKeys:[],levelFloor:1,examBest:{},learnDays:{},unlockedLessons:[],passedLessons:{},firstPassClaimed:{},examDay:{},wordBatch:{},studySec:{},wrongCleared:0,wrongAdded:0,readingDay:{}};}
 var SHOP_IMG_TOTAL_MAX=600000,SHOP_IMG_ONE_MAX=180000;
 function defaultWallet(){return{coins:0,coinLedger:{},coinDay:{},pendingCoins:[],
  shop:SHOP_DEFAULT.map(function(x){return{id:x.id,name:x.name,price:x.price,img:""};}),
@@ -1142,7 +1170,7 @@ function defaultState(){return{identity:"textbook",grade:8,book:"下",theme:"sys
  checkin:{days:{},makeupWeeks:{},legacyDays:0},books:{},zero:defaultBook(),packs:{},
  pinHash:"",pinRecoveryHash:"",pinSalt:"",pinFails:0,pinLockUntil:0,
  lastSeenDate:"",installDate:"",dateConfirmed:"",
- settings:{dailyGoal:3,hideZh:false,rate:1,accent:"gb",onlyWifi:true,
+ settings:{dailyGoal:3,hideZh:false,rate:1,accent:"gb",onlyWifi:false,wifiMigrated:true,schoolUnit:1,
   order:"en-cn",repeat:2,gap:1500,shuffle:false,listenUnits:[],listenBooks:[],
   slowRate:0.8,packBaseUrl:"",fs:"n",showIpa:true,challengeAll:false}};}
 function normLedger(x){var out={};if(!isObj(x))return out;
@@ -1222,7 +1250,7 @@ function normBook(x){var b=defaultBook();if(!isObj(x))return b;
     q:String(w.q||"").slice(0,300),options:Array.isArray(w.options)?w.options.map(String).slice(0,6):[],
     answer:String(w.answer||"").slice(0,300),explain:String(w.explain||"").slice(0,300),
     listen:String(w.listen||"").slice(0,300),speak:String(w.speak||"").slice(0,300),
-    due:String(w.due||""),cause:String(w.cause||"").slice(0,40)};});
+    due:String(w.due||""),cause:String(w.cause||"").slice(0,40),your:String(w.your||"").slice(0,300),qtype:String(w.qtype||"").slice(0,24),wordId:String(w.wordId||"").slice(0,40),sentId:String(w.sentId||"").slice(0,60)};});
  if(Array.isArray(x.examHistory))b.examHistory=x.examHistory.filter(isObj).slice(0,50).map(function(h){
    return{date:String(h.date||"").slice(0,10),unit:clampInt(h.unit,0,999,1),
     lessonId:String(h.lessonId||"").slice(0,24),
@@ -1238,7 +1266,7 @@ function normBook(x){var b=defaultBook();if(!isObj(x))return b;
  if(isObj(x.srs))Object.keys(x.srs).slice(0,2000).forEach(function(k){var v=x.srs[k];
   if(isObj(v))b.srs[k]={step:clampInt(v.step,0,8,0),due:clampNum(v.due,0,9999999999999,0),
    reps:clampInt(v.reps,0,100000,0),lapses:clampInt(v.lapses,0,100000,0),
-   lastRepDate:/^\d{4}-\d{2}-\d{2}$/.test(v.lastRepDate||"")?v.lastRepDate:"",
+   lastRepDate:/^\d{4}-\d{2}-\d{2}$/.test(v.lastRepDate||"")?v.lastRepDate:"",lastGradeDate:/^\d{4}-\d{2}-\d{2}$/.test(v.lastGradeDate||"")?v.lastGradeDate:"",lastStepDay:clampInt(v.lastStepDay,-1,8,-1),
    en:String(v.en||"").slice(0,300),zh:String(v.zh||"").slice(0,300),kind:String(v.kind||"sent").slice(0,10)};});
  ["favSent","favWord"].forEach(function(f){if(Array.isArray(x[f]))
   b[f]=x[f].filter(function(id){return typeof id==="string"&&id.length<60;}).slice(0,500);});
@@ -1252,6 +1280,21 @@ function normBook(x){var b=defaultBook();if(!isObj(x))return b;
  if(isObj(x.firstPassClaimed))Object.keys(x.firstPassClaimed).slice(0,60)
   .forEach(function(k){if(x.firstPassClaimed[k]&&String(k).length<40)
    b.firstPassClaimed[k]=true;});
+ if(isObj(x.examDay))Object.keys(x.examDay).slice(0,400).forEach(function(d){
+  if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&isObj(x.examDay[d])){b.examDay[d]={};
+   Object.keys(x.examDay[d]).slice(0,40).forEach(function(k){
+    b.examDay[d][k]=clampInt(x.examDay[d][k],0,99,0);});}});
+ if(isObj(x.wordBatch))Object.keys(x.wordBatch).slice(0,40).forEach(function(k){
+  b.wordBatch[k]=clampInt(x.wordBatch[k],0,9,0);});
+ if(isObj(x.studySec))Object.keys(x.studySec).slice(0,400).forEach(function(d){
+  if(/^\d{4}-\d{2}-\d{2}$/.test(d))b.studySec[d]=clampNum(x.studySec[d],0,86400,0);});
+ b.readingDay={};
+ if(isObj(x.readingDay)&&/^\d{4}-\d{2}-\d{2}$/.test(x.readingDay.date||""))
+  b.readingDay={date:x.readingDay.date,
+   heard:Array.isArray(x.readingDay.heard)?x.readingDay.heard.slice(0,40).map(function(v){return String(v).slice(0,60);}):[],
+   passed:!!x.readingDay.passed};
+ b.wrongCleared=clampInt(x.wrongCleared,0,100000,0);
+ b.wrongAdded=clampInt(x.wrongAdded,0,100000,0);
  /* 等级不倒退：旧 xp 按旧阈值算出的已显示等级记为下限 */
  var oldLv=1;OLD_LEVEL_XP.forEach(function(t,i){if(b.xp>=t)oldLv=i+1;});
  b.levelFloor=Math.max(clampInt(x.levelFloor,1,10,1),oldLv);
@@ -1314,8 +1357,11 @@ function normalizeState(x,preserve){if(!isObj(x)||!isObj(x.books))return null;
   s.settings.hideZh=!!st.hideZh;
   s.settings.rate=nearestRate(st.rate);
   s.settings.accent=st.accent==="us"?"us":"gb";
+  /* 0.3.2 流量口径：默认改流量先问；旧默认开的一次性迁为关，家长再开才保留 */
+  s.settings.wifiMigrated=true;
   s.settings.onlyWifi=preserve&&Object.prototype.hasOwnProperty
-   .call(preserve,"onlyWifi")?!!preserve.onlyWifi:st.onlyWifi!==false;
+   .call(preserve,"onlyWifi")?!!preserve.onlyWifi:(st.wifiMigrated?!!st.onlyWifi:false);
+  s.settings.schoolUnit=clampInt(st.schoolUnit,1,8,1);
   s.settings.order=st.order==="cn-en"?"cn-en":"en-cn";
   s.settings.repeat=clampInt(st.repeat,1,10,2);
   s.settings.gap=[900,1500,2500,4000,6000].indexOf(st.gap)>=0?st.gap:1500;
@@ -1477,14 +1523,25 @@ function confirmDateJump(){
 function touchDate(){var t=todayStr();
  if(dateBlocked())return; /* 未确认不推进基准，证据不抹掉 */
  if(!S.lastSeenDate||t>S.lastSeenDate){S.lastSeenDate=t;save();}}
-function addStudyMin(m){if(!hasContent())return;var b=curBook(),d=todayStr();
- b.studyMin[d]=Math.round(((b.studyMin[d]||0)+m)*10)/10;save();}
+function addStudyMin(m){/* 0.3.2 真实计时后估算分钟停用，防虚记 */return;}
+var lastActivityAt=0,studyClockTimer=null;
+function markActivity(){lastActivityAt=Date.now();
+ if(!studyClockTimer)studyClockTimer=setInterval(function(){
+  if(document.hidden||!lastActivityAt||Date.now()-lastActivityAt>90000)return;
+  if(!hasContent()||dateBlocked())return;
+  var b=curBook(),d=todayStr();if(!b.studySec)b.studySec={};
+  b.studySec[d]=(b.studySec[d]||0)+10;
+  b.studyMin[d]=Math.round(b.studySec[d]/6)/10;save();},10000);}
+function studyMinutes(b,d){b=b||curBook();
+ if(d)return Math.round(((b.studySec||{})[d]||0)/60);
+ var sec=0;Object.keys(b.studySec||{}).forEach(function(k){sec+=b.studySec[k];});
+ return Math.round(sec/60);}
 
 /* ---------- 金币：双钱包各一份，分类封顶/重复递减10次/待领封顶过期/考试独立 ---------- */
 var COIN_CAPS={speak:20,review:20,quiz:15,wrong:7.5,new:10,read:10,listen:10,write:10,task:5};
 var COIN_CAT_NAMES={speak:"开口",review:"复习",quiz:"刷题",wrong:"错题",new:"新学",
  read:"读演",listen:"听力",write:"书写",task:"任务",exam:"考试"};
-var DAILY_COIN_CAP=60,EXAM_COIN_CAP=150,PENDING_CAP=60,PENDING_EXPIRE_DAYS=7;
+var DAILY_COIN_CAP=60,EXAM_COIN_CAP=30,PENDING_CAP=60,PENDING_EXPIRE_DAYS=7;
 var REPEAT_RATES=[1,0.6,0.4,0.25,0.15,0.10,0.08,0.05,0.03,0.01];
 function coinDay(date,w){date=date||todayStr();w=w||W();
  if(!w.coinDay[date])w.coinDay[date]={cats:{},exam:0,keys:{},repeats:{},hintShown:false};
@@ -1680,7 +1737,7 @@ function touchTask(id){
  if(taskState(id)!=="done")setTask(id,"doing");}
 function setTask(id,st){var b=curBook(),d=todayStr();
  if(!b.tasks[d])b.tasks[d]={};b.tasks[d][id]=st;save();}
-function touchLearning(what){ /* 任一学习动作自动打卡，任务币只进当前钱包且一天只发一次 */
+function touchLearning(what){ markActivity();
  if(!hasContent()||dateBlocked())return;
  touchDate();
  var b=curBook();
@@ -1688,7 +1745,11 @@ function touchLearning(what){ /* 任一学习动作自动打卡，任务币只�
  b.learnDays[todayStr()]=true;
  if(!S.checkin.days[todayStr()]){
   S.checkin.days[todayStr()]=true;save();
-  var got=awardCat("task",5,"task-checkin",null,true);
+  /* 打卡币两钱包各2.5，不因先学哪个身份吃亏 */
+  var got=awardCat("task",2.5,"task-checkin",null,true);
+  var _curId=S.identity,_other=_curId==="zero"?"textbook":"zero";
+  S.identity=_other;var got2=awardCat("task",2.5,"task-checkin",null,true);
+  S.identity=_curId;got=Math.round((got+got2)*10)/10;save();
   var wi=weekInfo();
   toast(wi.complete?("本周打卡完成，连续 "+streakWeeks()+" 周"+
     (got?" · +"+fmtCoin(got)+" 任务金币":""))
@@ -1737,6 +1798,12 @@ function srsTouch(id,en,zh,kind){var b=curBook();
  if(!b.srs[id])b.srs[id]={step:0,due:Date.now(),reps:0,lapses:0,en:en||"",zh:zh||"",kind:kind||"sent"};
  else{if(en)b.srs[id].en=en;if(zh)b.srs[id].zh=zh;}
  return b.srs[id];}
+function snapWeekendDue(ts){ /* 到期吸附最近周六：周末在家才学，不挤工作日 */
+ var d=new Date(ts);d.setHours(8,0,0,0);
+ var dow=d.getDay(); /* 0日6六 */
+ if(dow===6||dow===0)return ts;
+ var add=(6-dow+7)%7;if(add===0)add=7;
+ d.setDate(d.getDate()+add);return d.getTime();}
 function srsGrade(id,grade,en,zh,kind){ /* again/hard/good */
  var it=srsTouch(id,en,zh,kind);
  /* XP 防连点刷（漏洞6）：只计判定前已到期且同项当日未计过，每日最多计30次 */
@@ -1745,18 +1812,35 @@ function srsGrade(id,grade,en,zh,kind){ /* again/hard/good */
  if(it.due<=Date.now()&&it.lastRepDate!==td&&(b0.xpLedger[td].review||0)<30){
   it.reps++;it.lastRepDate=td;
   b0.xpLedger[td].review=(b0.xpLedger[td].review||0)+1;}
- if(grade==="again"){it.step=0;it.lapses++;it.due=Date.now()+SRS_INTERVALS[0];}
- else if(grade==="hard"){it.due=Date.now()+Math.round(SRS_INTERVALS[it.step]*0.5);}
- else{it.step=Math.min(8,it.step+1);it.due=Date.now()+SRS_INTERVALS[it.step];}
+ var _td=todayStr();
+ if(grade==="again"){it.step=Math.max(0,it.step-2);it.lapses++;
+  it.due=Date.now()+SRS_INTERVALS[0];it.lastGradeDate=_td;it.lastStepDay=-1;}
+ else if(grade==="hard"){it.due=snapWeekendDue(Date.now()+
+  Math.round(SRS_INTERVALS[it.step]*0.5));it.lastGradeDate=_td;}
+ else{ /* 同项每日最多升1级：同日再对只顺延到期，不再跳级 */
+  if(!(it.lastGradeDate===_td&&it.lastStepDay>=0))
+   it.step=Math.min(8,it.step+1);
+  it.lastGradeDate=_td;it.lastStepDay=it.step;
+  it.due=snapWeekendDue(Date.now()+SRS_INTERVALS[it.step]);}
  save();return it;}
 function srsDue(b){b=b||curBook();var now=Date.now();
  return Object.keys(b.srs).filter(function(k){return b.srs[k].due<=now;})
   .sort(function(a,c){return b.srs[a].due-b.srs[c].due;});}
 function srsDueCount(){return hasContent()?srsDue().length:0;}
-function toggleFav(kind,id){var b=curBook(),arr=kind==="word"?b.favWord:b.favSent;
- var i=arr.indexOf(id);
- if(i>=0){arr.splice(i,1);toast("已取消收藏");}else{arr.push(id);toast("已收藏到我的本子");}
- save();render();}
+function renderKeepScroll(){var y=window.scrollY||0;render();
+ if(Math.abs((window.scrollY||0)-y)>1)window.scrollTo(0,y);}
+function toggleFav(kind,id,btn){var b=curBook(),arr=kind==="word"?b.favWord:b.favSent;
+ var i=arr.indexOf(id),on;
+ if(i>=0){arr.splice(i,1);on=false;toast("已取消收藏");}
+ else{arr.push(id);on=true;toast("已收藏到我的本子");}
+ save();
+ /* 原地更新星标，不重渲染、画面不动 */
+ document.querySelectorAll('[data-fav="'+kind+":"+id+'"]').forEach(function(el){
+  el.classList.toggle("on",on);el.textContent=on?"★":"☆";});
+ if(btn&&btn.getAttribute("data-fav")!==kind+":"+id){
+  btn.classList.toggle("on",on);
+  if(btn.textContent.trim()==="★"||btn.textContent.trim()==="☆")
+   btn.textContent=on?"★":"☆";}}
 function isFav(kind,id){var b=curBook();
  return (kind==="word"?b.favWord:b.favSent).indexOf(id)>=0;}
 
@@ -1765,8 +1849,11 @@ var toastTimer=null;
 function toast(msg){var el=document.getElementById("toast");if(!el)return;
  el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);
  toastTimer=setTimeout(function(){el.classList.remove("show");},2200);}
-var modalOpen=false,modalLocked=false;
-function openModal(html,locked){modalOpen=true;modalLocked=!!locked;
+var modalOpen=false,modalLocked=false,modalStack=[];
+function openModal(html,locked){
+ if(modalOpen&&!locked)modalStack.push({html:document.getElementById("modal-card")?
+  document.getElementById("modal-card").innerHTML:"",locked:modalLocked});
+ modalOpen=true;modalLocked=!!locked;
  var root=document.getElementById("modal-root");
  root.innerHTML='<div class="overlay" id="overlay"><div class="modal" id="modal-card">'+
   '<div class="grab"></div>'+html+'</div></div>';
@@ -1789,7 +1876,11 @@ function openModal(html,locked){modalOpen=true;modalLocked=!!locked;
  card.addEventListener("touchcancel",function(){ok=false;},{passive:true});
  var inp=card.querySelector("input:not([type=file])");
  if(inp&&inp.type!=="password")setTimeout(function(){try{inp.focus();}catch(e){}},80);}
-function closeModal(force){if(modalLocked&&!force)return;modalOpen=false;modalLocked=false;document.getElementById("modal-root").innerHTML="";}
+function closeModal(force){if(modalLocked&&!force)return;
+ if(!force&&modalStack.length){var prev=modalStack.pop();
+  modalOpen=false;openModal(prev.html.replace(/^<div class="grab"><\/div>/,""),prev.locked);return;}
+ modalStack=[];modalOpen=false;modalLocked=false;
+ document.getElementById("modal-root").innerHTML="";}
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&modalOpen&&!modalLocked)closeModal();});
 function confirmModal(title,body,okText,onOk){
  window.__confirmOk=function(){onOk();};
@@ -1811,6 +1902,16 @@ window.__ttsError=function(id,msg){id=String(id);
    if(!zhMissingToasted){zhMissingToasted=true;
     toast("没有中文声音，中文段跳过，只读英文");}
    p.res("nozh");return;}
+  /* 包内音频损坏/播失败：同句系统女声重读一次，不无声不中断连播 */
+  if(p.lang==="en"&&!p._fb&&window.speechSynthesis){
+   p._fb=true;var u=new SpeechSynthesisUtterance(p.text);
+   u.lang=S.settings.accent==="us"?"en-US":"en-GB";
+   var v=pickVoice();if(v)u.voice=v;u.rate=p.rate||1;u.pitch=p.pitch||1;
+   pendingSpeak=p;p.timer=setTimeout(function(){
+    if(pendingSpeak&&pendingSpeak.id===id){pendingSpeak=null;p.res(false);}},30000);
+   u.onend=function(){window.__ttsDone(id);};
+   u.onerror=function(){window.__ttsDone(id);};
+   try{speechSynthesis.speak(u);return;}catch(e){}}
   lastSpeakFail={text:p.text,rate:p.rate,pitch:p.pitch,lang:p.lang};
   toast("朗读失败："+(msg||"请再试一次"));p.res(false);}};
 /* 面板外打断（点别的句子/跟读/停播）时同步随身听状态，不留假播放图标 */
@@ -1843,12 +1944,16 @@ function pickZhVoice(){if(!window.speechSynthesis)return null;
    绝不无声、不走网络 TTS。无中文声 resolve "nozh"，不卡死、不重复弹提示 */
 function speak(text,rate,pitch,lang,role){
  lang=lang==="zh"?"zh":"en";
+ text=String(text||"").replace(/[↗↘→←↑↓]/g,"").replace(/\s+/g," ").trim();
+ if(!text)return Promise.resolve(false);
  if(lang==="en"&&isZero()&&typeof NB_KEY_BY_EN!=="undefined"&&NB_KEY_BY_EN[text])
   text=NB_KEY_BY_EN[text]; /* 零基础语音包按 key 命中，没包走系统女声 */
  if(lang==="zh"&&zhVoiceMissing)return Promise.resolve("nozh");
  if(!listenSpeakGuard)listenExternalStop();
  if(typeof stopIpaAudio==="function"&&!ipaSpeaking)stopIpaAudio();
  if(pendingSpeak){var old=pendingSpeak;pendingSpeak=null;clearTimeout(old.timer);old.res("stopped");}
+ /* 单声音：包声/系统声两个方向都先停旧声 */
+ try{if(window.TBNative&&TBNative.stopSpeak)TBNative.stopSpeak();}catch(e){}
  try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
  var id="s"+(++speakSeq);
  return new Promise(function(res){
@@ -1975,7 +2080,8 @@ function downloadAsrPack(){
      toast("离线识别包已就绪，断网也能跟读评分");}
     else toast("识别包下载失败，可重试："+(msg||""));
     if(view==="packs")render();}});});}
-function importAsrPack(){
+function importAsrPack(){parentGate(importAsrPackInner);}
+function importAsrPackInner(){
  if(!window.TBNative||typeof TBNative.asrPackImport!=="function"){
   toast("这版安装包不支持导入识别包，先检查更新");return;}
  queueDownload({kind:"asr-import",packId:ASR_PACK.packId,
@@ -1993,14 +2099,15 @@ function cancelAsrPack(){
  if(dlActive&&(dlActive.kind==="asr"||dlActive.kind==="asr-import")){
   var id=dlActive.id;delete dlJobs[id];dlActive=null;processDlQueue();}
  toast("已取消下载，断点保留，下次续传");render();}
-function deleteAsrPack(){
+function deleteAsrPack(){parentGate(function(){
  confirmModal("删除离线识别包","删掉后跟读要重新下载约 39.3MB 才能离线评分。"+
   "学习进度、金币、错题都不删。","删除",function(){
   closeModal();var ok=false;
   try{if(window.TBNative&&TBNative.asrPackDelete){TBNative.asrPackDelete();ok=true;}}catch(e){}
   try{if(window.TBNative&&TBNative.deletePack)ok=!!TBNative.deletePack(ASR_PACK.packId)||ok;}catch(e){}
-  delete S.packs[ASR_PACK.packId];save();
-  toast(ok?"离线识别包已删除":"删除没成功");render();});}
+  var still=asrPackState().state==="ready";
+  if(ok&&!still){delete S.packs[ASR_PACK.packId];save();}
+  toast(ok&&!still?"离线识别包已删除":"删除没成功，识别包还在");render();});});}
 function scoreFailText(reason){
  if(reason==="no-pack")return"还没下离线识别包（约 39.3MB，全年级共用只下一次）。"+
   "下好后断网也能跟读评分，不用联网。";
@@ -2232,7 +2339,7 @@ function recordSpeak(id,en,r,noCoin){
  var b=curBook();
  if(!b.speakBest[id]||r.score>b.speakBest[id])b.speakBest[id]=r.score;
  save();touchLearning("speak");addStudyMin(0.5);
- if(!noCoin&&r.score>=85)return awardCat("speak",speakPrice(en),null,"speak-"+id);
+ if(!noCoin&&r.score>=85&&(r.completeness===undefined||r.completeness>=85))return awardCat("speak",speakPrice(en),null,"speak-"+id);
  return 0;}
 
 /* ---------- 图标/顶栏/底栏 ---------- */
@@ -2355,10 +2462,6 @@ function render(){
  renderTopbar();renderNav();lastRenderDate=todayStr();
  var el=document.getElementById("app");
  var banner="";
- if(!S.pinHash)banner+='<div class="notice" style="border-color:var(--danger)">'+
-  '<b>请家长先设 PIN</b>：没设 PIN 前物品库兑换、导入备份都不能用，'+
-  '不要让孩子先设。<button class="btn sm primary" style="margin-left:8px" '+
-  'onclick="openSetPin(null,true)">家长设置 PIN</button></div>';
  if(dateBlocked()&&!dateRolledBack())banner+='<div class="notice" '+
   'style="border-color:var(--danger)"><b>手机日期变了</b>：上次学习 '+
   esc(S.lastSeenDate)+'，今天 '+todayStr()+'，相差 '+dateJumpDays()+
@@ -2386,6 +2489,13 @@ function render(){
  else if(view==="nbstory")el.innerHTML=nbViewStory();
  else if(view==="nbgrammar")el.innerHTML=nbViewGrammar();
  else if(view==="nbquick")el.innerHTML=nbViewQuick();
+ else if(view==="reading")el.innerHTML=viewReading();
+ else if(view==="dict")el.innerHTML=viewDict();
+ else if(view==="breakdown")el.innerHTML=viewBreakdown();
+ else if(view==="pron")el.innerHTML=viewPronRules();
+ else if(view==="grammarbook")el.innerHTML=viewGrammarBook();
+ else if(view==="quicktb")el.innerHTML=viewQuickTb();
+ else if(view==="bargain")el.innerHTML=viewBargain();
  if(banner)el.innerHTML=banner+el.innerHTML;
  Object.keys(saved).forEach(function(id){var n=document.getElementById(id);
   if(n&&saved[id]&&document.activeElement!==n)n.value=saved[id];});
@@ -2488,7 +2598,7 @@ function heroHtml(){
    '<div><span class="flowpill">○ 听→读→说→写→练→复 · ≥80解锁</span></div>'+
    '<div class="hero-btns"><button class="hero-mainbtn" onclick="lessonTab=\'read\';go(\'lesson\')">'+
    ICONS.play.replace("<svg",'<svg width="17" height="17"')+' 开始练习 ›</button>'+
-   '</div>';
+   '<button class="hero-subbtn" onclick="scrollCourseStrip()">8 单元 ›</button></div>';
  }else if(carouselIdx===1){
   body=   '<div class="hero-unitno">到期复习</div>'+
    '<div class="hero-title">'+(due+wrongN>0?(due+wrongN)+" 项待清":"今天没有到期")+'</div>'+
@@ -2519,12 +2629,54 @@ function heroListenSub(){
  return txt+" · 听满10句+1金币";}
 function speakBubble(i){touchLearning("listen");
  speak(i===0?"I do calligraphy to relax.":"Do not give up. Give it a go!",S.settings.rate,1);}
+function scrollCourseStrip(){var el=document.getElementById("course-strip");
+ if(el)el.scrollIntoView({behavior:"smooth",block:"center"});}
+function openUnitCourse(n){
+ if(n===1){lessonTab="read";go("lesson");return;}
+ libUnit=n;libSeg="sent";libIdx=0;go("lib",true);
+ toast("Unit "+n+" 课文待补齐，先看词表和主题句预习");}
+function textbookCourseStrip(){
+ if(!hasContent())return "";
+ var b=curBook(),school=S.settings.schoolUnit||1;
+ return '<section class="course-strip" id="course-strip"><div class="cs-head">'+
+  '<b>课程 · 八下 8 单元</b><span>点单元进课程</span></div>'+
+  '<div class="cs-row" data-noswipe>'+UNITS.map(function(u){
+   var passed=!!b.examPassed[u.n],open=b.unlocked.indexOf(u.n)>=0;
+   var st=passed?"已过关 ✓":u.n===1?"正在学":open?"已解锁":"未解锁 · 可预习";
+   if(u.n===school)st+=" · 学校在学";
+   return '<button class="cs-btn'+(u.n===1?" cur":"")+(open?"":" locked")+
+    '" onclick="openUnitCourse('+u.n+')"><b>Unit '+u.n+'</b><small>'+
+    esc(u.zh)+' · '+st+'</small></button>';}).join("")+'</div></section>';}
+function nbOpenBook(bookId){
+ var recs=NB_LESSONS.filter(function(r){return r.book.id===bookId;});
+ if(!recs.length)return;
+ var target=recs.filter(function(r){
+  return nbLessonUnlocked(r.lesson.id)&&!nbLessonPassed(r.lesson.id);})[0]||
+  recs.filter(function(r){return nbLessonUnlocked(r.lesson.id);})[0]||recs[0];
+ nbOpenLesson(target.lesson.id);}
+function zeroCourseStrip(){
+ if(!NB_READY||!NB.books)return "";
+ var cur=nbCurrentLesson(),curBookId=cur?cur.book.id:"";
+ return '<section class="course-strip" id="course-strip"><div class="cs-head">'+
+  '<b>课程 · 零基础 14 册</b><span>点册进课程</span></div>'+
+  '<div class="cs-row" data-noswipe>'+NB.books.map(function(book){
+   var recs=NB_LESSONS.filter(function(r){return r.book.id===book.id;});
+   var passed=recs.filter(function(r){return nbLessonPassed(r.lesson.id);}).length;
+   var open=recs.some(function(r){return nbLessonUnlocked(r.lesson.id);});
+   var st=passed+"/"+recs.length+" 课"+(book.id===curBookId?" · 正在学":open?"":" · 未解锁");
+   return '<button class="cs-btn'+(book.id===curBookId?" cur":"")+(open?"":" locked")+
+    '" onclick="nbOpenBook(\''+book.id+'\')"><b>'+esc(book.id)+' '+esc(book.title)+
+    '</b><small>'+st+'</small></button>';}).join("")+'</div></section>';}
 function viewToday(){
  if(isZero())return nbViewToday();
  var b=curBook(),content=hasContent();
  var wrongN=content?b.wrong.length:0;
+ if(content&&srsDueCount()+wrongN===0&&taskState("review")!=="done")
+  setTask("review","done"); /* 无到期复自动完成，不永远差一件 */
  var doneN=["listen","read","speak","write","practice","review"].filter(
   function(t){return taskState(t)==="done";}).length;
+ var dow=new Date().getDay();
+ var weekendPlan=dow===6?"周六学新 · ":dow===0?"周日巩固 · ":"";
  var bestExam=b.examHistory.reduce(function(m,h){return Math.max(m,h.score);},0);
  var u2open=b.unlocked.indexOf(2)>=0;
  var firstEver=Object.keys(S.checkin.days).length===0;
@@ -2535,12 +2687,13 @@ function viewToday(){
    :st==="doing"?'<span class="pill goldp st">进行中 ›</span>':'<span class="pill st">待完成 ›</span>';
   return '<button class="task" onclick="'+target+'"><span class="ic">'+ICONS[icon]+'</span>'+
    '<span class="grow"><b>'+title+'</b><span class="sub">'+sub+'</span></span>'+pill+'</button>';}
- var html=heroHtml()+dotsHtml();
+ var html=heroHtml()+dotsHtml()+textbookCourseStrip();
  if(firstEver&&content)html+='<div class="card"><div class="row between"><div class="grow">'+
   '<b>先听一句课文</b><div class="small muted">点右边听 Unit 1 第一句，听完就自动打卡</div></div>'+
   '<button class="btn sm primary" onclick="speakBubble(0);setTimeout(render,300)">'+ICONS.play+' 听一句</button></div></div>';
- html+='<div class="today-head"><h2>今天六件事</h2><span class="meta">已完成 '+doneN+'/6 · '+
-  esc(weekStatusText())+' · 今日金币 '+
+ html+='<div class="today-head"><h2>今天六件事</h2><span class="meta">'+doneN+'/6'+
+  (doneN>=(S.settings.dailyGoal||3)?' · 目标达成 ✓':'')+
+  ' · '+weekendPlan+'本周 '+weekInfo().days+'/2 天 · 金币 '+
   fmtCoin(coinsTodayCap())+'/60</span></div>';
  html+='<div class="card tasklist">'+
   taskRow("listen","listen","听 · 磨耳朵","随身听连播 / 听音选意思",
@@ -2618,7 +2771,7 @@ function viewLevel(){var b=curBook(),info=levelInfo(b),lv=info.lv;
 function viewGrowth(){var b=curBook(),info=levelInfo(b);
  var html=pageHead("成长记录","打卡、金币和考试都在这里",true);
  var totalDays=Object.keys(S.checkin.days).length;
- var mins=0;Object.keys(b.studyMin).forEach(function(d){mins+=b.studyMin[d];});
+ var mins=studyMinutes(b);
  html+='<div class="card"><div class="row between"><h2 style="margin:0">周打卡</h2>'+
   '<button class="btn sm ghost" onclick="openMakeup()">周一览/补周</button></div>'+
   '<div class="small muted" style="margin:6px 0 10px">'+esc(weekStatusText())+
@@ -2632,13 +2785,13 @@ function viewGrowth(){var b=curBook(),info=levelInfo(b);
    '<span>'+(done?"✓":pre?"装前":i===0?"今天":"·")+'</span></div>';}
  html+='</div></div>';
  html+='<div class="card"><h3>学习量</h3>'+
-  '<div class="setrow"><span class="grow"><b>学习分钟</b><span class="desc">读、演、听、考累计估算</span></span>'+
+  '<div class="setrow"><span class="grow"><b>学习分钟</b><span class="desc">前台活跃真实计时（停手90秒不计）</span></span>'+
   '<span class="valpill">'+Math.round(mins)+' 分钟</span></div>'+
   '<div class="setrow"><span class="grow"><b>已掌握句子</b><span class="desc">跟读 85 分以上</span></span>'+
   '<span class="valpill">'+info.derived.mastered+' 句</span></div>'+
   '<div class="setrow"><span class="grow"><b>复习次数</b><span class="desc">SRS 到期复习累计</span></span>'+
   '<span class="valpill">'+info.derived.reps+' 次</span></div>'+
-  '<div class="setrow"><span class="grow"><b>今日金币</b><span class="desc">分类封顶，考试另算（今日考试 '+fmtCoin(coinDay().exam)+'/150）</span></span>'+
+  '<div class="setrow"><span class="grow"><b>今日金币</b><span class="desc">分类封顶，考试另算（今日考试 '+fmtCoin(coinDay().exam)+'/30）</span></span>'+
   '<span class="valpill">'+fmtCoin(coinsTodayCap())+'/60</span></div>'+
   (function(){var pi=pendingInfo();
    return pi.total>0?'<div class="setrow"><span class="grow"><b>待领金币（'+identityLabel()+'钱包）</b>'+
@@ -2737,35 +2890,42 @@ function lessonRead(){
  if(!hasNative)html+='<div class="tiny muted" style="margin-bottom:9px">当前是浏览器预览：朗读用浏览器声音，跟读为模拟评分。手机 App 里下好离线识别包后断网真评分。</div>';
  html+='<div class="sent big-sent" id="ps-'+lessonIdx+'" onclick="tapSentence('+lessonIdx+')">'+
   '<span class="pill green">第 '+(lessonIdx+1)+' / '+PASSAGE.sentences.length+' 句</span>'+
-  '<div class="en" style="margin-top:8px">'+esc(s.en)+'</div>'+
-  zhHtml(id,s.zh)+
+  '<div class="en" style="margin-top:8px">'+richSentHtml({id:id,en:s.en,zh:s.zh})+'</div>'+
+  '<div class="ipa">'+esc(sentIpa(s.en))+'</div>'+zhHtml(id,s.zh)+
   triRow(s.en,id)+
-  '<div class="srsrow"><button class="again" onclick="event.stopPropagation();gradeSent(\''+id+'\',\'again\')">忘了</button>'+
-  '<button onclick="event.stopPropagation();gradeSent(\''+id+'\',\'hard\')">模糊</button>'+
-  '<button class="good" onclick="event.stopPropagation();gradeSent(\''+id+'\',\'good\')">记得</button></div>'+
+  '<div class="srsrow"><button class="again" onclick="event.stopPropagation();gradeSent(\''+id+'\',\'again\',this)">忘了</button>'+
+  '<button onclick="event.stopPropagation();gradeSent(\''+id+'\',\'hard\',this)">模糊</button>'+
+  '<button class="good" onclick="event.stopPropagation();gradeSent(\''+id+'\',\'good\',this)">记得</button></div>'+
   '<div id="score-'+id+'">'+(passageState.scores[lessonIdx]?scoreHtml(passageState.scores[lessonIdx],s.en):"")+'</div></div>';
  html+='<div class="card"><h3>句子清单</h3>';
  PASSAGE.sentences.forEach(function(x,i){
-  html+='<button class="word" onclick="lessonIdx='+i+';render();window.scrollTo(0,0)">'+
+  html+='<button class="word" onclick="lessonIdx='+i+';renderKeepScroll()">'+
    '<span class="unitnum" style="width:30px;height:30px;font-size:12px">'+(i+1)+'</span>'+
    '<span class="grow"><span class="en">'+esc(x.en)+'</span>'+
    (S.settings.hideZh?"":'<br><span class="small muted">'+esc(x.zh)+'</span>')+'</span>'+
    (passageState.scores[i]?'<span class="pill green">'+passageState.scores[i].score+'分</span>':"")+'</button>';});
- html+='</div>'+grammarCard();
+ html+='</div>'+difficultyCard(PASSAGE.sentences,'这篇难在哪')+grammarCard();
  return html;}
-function gradeSent(id,grade){var s=sentById(id);if(!s)return;
+function gradeSent(id,grade,btn){var s=sentById(id);if(!s)return;
  srsGrade(id,grade,s.en,s.zh,"sent");touchLearning("review");
  awardCat("review",0.5,null,"srs-"+id);
  toast(grade==="again"?"已标记忘了，10 分钟后再复习":grade==="hard"?"模糊，间隔减半再见":"记得，下次间隔拉长");
+ /* 原地标选中，不重渲染、画面不动 */
+ if(btn&&btn.parentElement)btn.parentElement.querySelectorAll("button")
+  .forEach(function(el){el.classList.toggle("sel",el===btn);});
  renderTopbar();}
 var zhRevealed={};
 function zhHtml(id,zh){
  if(!S.settings.hideZh)return '<div class="zh">'+esc(zh)+'</div>';
- if(zhRevealed[id])return '<div class="zh" onclick="event.stopPropagation();zhRevealed[\''+id+
-  '\']=false;render()">'+esc(zh)+' <span class="small muted">（点回藏）</span></div>';
- return '<div class="zh zhblur" onclick="event.stopPropagation();zhRevealed[\''+id+
-  '\']=true;render()">'+esc(zh)+'</div>'+
-  '<div class="small muted">中文藏着，点一下看</div>';}
+ if(zhRevealed[id])return '<div class="zh" onclick="event.stopPropagation();toggleZh(this,\''+id+
+  '\')">'+esc(zh)+' <span class="small muted">（点回藏）</span></div>';
+ return '<div class="zh zhblur" onclick="event.stopPropagation();toggleZh(this,\''+id+
+  '\')">'+esc(zh)+'</div>'+
+  '<div class="small muted zh-hint">中文藏着，点一下看</div>';}
+function toggleZh(el,id){zhRevealed[id]=!zhRevealed[id];
+ el.classList.toggle("zhblur",!zhRevealed[id]);
+ var hint=el.parentElement?el.parentElement.querySelector(".zh-hint"):null;
+ if(hint)hint.style.display=zhRevealed[id]?"none":"";}
 function toggleHideZh(btn){S.settings.hideZh=!S.settings.hideZh;save();
  if(btn)btn.textContent=S.settings.hideZh?"看中文":"藏中文";
  document.querySelectorAll(".sent .zh").forEach(function(el){
@@ -2775,7 +2935,8 @@ function grammarCard(){
   '<p class="small muted">'+esc(GRAMMAR.body)+'</p>';
  GRAMMAR.examples.forEach(function(e,i){
   html+='<div class="sent" style="box-shadow:none;border:1px solid var(--line)" onclick="speakGrammar('+i+')">'+
-   '<span class="en">'+esc(e.en)+'</span><div class="zh">'+esc(e.zh)+'</div>'+
+   '<span class="en">'+richSentHtml({id:"g8u1-g"+i,en:e.en,zh:e.zh})+'</span>'+
+   '<div class="ipa">'+esc(sentIpa(e.en))+'</div><div class="zh">'+esc(e.zh)+'</div>'+
    '<button class="btn sm ghost" style="margin-top:8px" '+
    'onclick="event.stopPropagation();speakGrammar('+i+',true)">慢速 '+slowRate()+'×</button></div>';});
  return html+'</div>';}
@@ -2790,6 +2951,7 @@ async function playPassage(){
  touchLearning("read");passageState.playing=true;
  setTask("read",taskState("read")==="done"?"done":"doing");
  var okCount=0,failCount=0;
+ var _startIdx=passageState.idx;
  for(var i=passageState.idx;i<PASSAGE.sentences.length;i++){
   if(!passageState.playing)return;
   passageState.idx=i;lessonIdx=i;render();highlightSent("ps-",i);
@@ -2798,7 +2960,8 @@ async function playPassage(){
   if(r)okCount++;else failCount++;
  }
  passageState.playing=false;passageState.idx=0;addStudyMin(2);
- if(failCount===0&&okCount>0)completeRead();
+ if(failCount===0&&okCount>0&&_startIdx===0)completeRead();
+ else if(failCount===0&&okCount>0)toast("连读完成（从中间接的，整篇从头读完才算读任务完成）");
  else toast("有 "+failCount+" 句没读出来，检查声音后再连读一次");
  render();}
 function pausePassage(){
@@ -2867,10 +3030,11 @@ function lessonDialogue(){
    '<div class="row"><span class="avatar '+(s.who==="Peter"?"av-peter":"av-yaming")+'">'+
    s.who.charAt(0)+'</span><div class="grow"><b>'+s.who+'</b>'+
    (mine?' <span class="pill goldp">你演</span>':'')+
-   '<div class="en">'+esc(s.en)+'</div>'+
-   zhHtml(id,s.zh)+
+   '<div class="en">'+richSentHtml({id:id,en:s.en,zh:s.zh,who:s.who})+'</div>'+
+   '<div class="ipa">'+esc(sentIpa(s.en))+'</div>'+zhHtml(id,s.zh)+
    '<div id="score-'+id+'">'+(sc?scoreHtml(sc,s.en):"")+'</div>'+
    '</div></div>'+triRow(s.en,id)+'</div>';});
+ html+=difficultyCard(DIALOGUE,'这段对话难在哪');
  return html;}
 function setRole(r){stopAll(true);myRole=r;roleState={playing:false,idx:-1,scores:{}};render();}
 function swapRole(){setRole(myRole==="Peter"?"Yaming":"Peter");toast("换好了，你现在演 "+myRole);}
@@ -2922,10 +3086,11 @@ async function startRolePlay(){
  document.querySelectorAll(".sent.playing").forEach(function(el){el.classList.remove("playing");});
  var vals=Object.keys(roleState.scores).map(function(k){return roleState.scores[k].score;});
  var avg=vals.length?Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length):0;
- if(avg>=60){setTask("dialogue","done");setTask("speak","done");
+ var _myTotal=DIALOGUE.filter(function(x){return x.who===myRole;}).length;
+ if(avg>=60&&vals.length>=Math.ceil(_myTotal/2)){setTask("dialogue","done");setTask("speak","done");
   awardCat("read",5,bookKey()+"-dialogue-done",null);
   toast("对话演完啦，你的句子平均 "+avg+" 分");}
- else toast("对话演完啦，平均 "+avg+" 分，还差一点到 60，再演一次");
+ else toast("对话演完啦，平均 "+avg+" 分（评了 "+vals.length+"/"+_myTotal+" 句），评满半数且≥60才算完成");
  render();}
 
 /* ---------- 词句库整页：句子库 / 单词库 / 课文库 ---------- */
@@ -3045,8 +3210,7 @@ function libListHtml(){
  if(libSeg!=="text"){
   var btn='<div class="toolbar"><button class="btn sm primary" onclick="'+
    (libSeg==="word"?"listenLibWords()":"listenLibUnit()")+'">'+ICONS.play+
-   (libSeg==="word"?" 连听本单元单词":" 连听本单元")+'</button>'+
-   '<button class="btn sm ghost" onclick="go(\'ipa\')">48 音标表</button></div>';
+   (libSeg==="word"?" 连听本单元单词":" 连听本单元")+'</button></div>';
   return btn+libListBody();}
  return libListBody();}
 function libListBody(){
@@ -3067,18 +3231,18 @@ function libListBody(){
   var s=sents[libIdx];
   html+='<div class="sent big-sent"><span class="pill green">'+esc(s.src)+'</span> '+
    '<span class="pill">'+(libIdx+1)+' / '+sents.length+'</span>'+
-   '<div class="en" style="margin-top:8px;font-size:23px">'+esc(s.en)+'</div>'+
-   zhHtml(s.id,s.zh)+triRow(s.en,s.id)+
+   '<div class="en" style="margin-top:8px;font-size:23px">'+richSentHtml(s)+'</div>'+
+   '<div class="ipa">'+esc(sentIpa(s.en))+'</div>'+zhHtml(s.id,s.zh)+triRow(s.en,s.id)+
    '<div class="row" style="margin-top:9px">'+
-   '<button class="btn sm ghost grow" onclick="libIdx=Math.max(0,libIdx-1);renderLibList()">上一句</button>'+
-   '<button class="btn sm ghost grow" onclick="libIdx=Math.min('+(sents.length-1)+',libIdx+1);renderLibList()">下一句</button>'+
-   '<button class="iconbtn'+(isFav("sent",s.id)?" on":"")+'" onclick="toggleFav(\'sent\',\''+s.id+'\')" aria-label="收藏">'+
+   '<button class="btn sm ghost grow" onclick="libMove(-1,'+sents.length+')">上一句</button>'+
+   '<button class="btn sm ghost grow" onclick="libMove(1,'+sents.length+')">下一句</button>'+
+   '<button class="iconbtn'+(isFav("sent",s.id)?" on":"")+'" onclick="toggleFav(\'sent\',\''+s.id+'\',this)" data-fav="sent:'+s.id+'" aria-label="收藏">'+
    (isFav("sent",s.id)?"★":"☆")+'</button>'+
-   '<button class="btn sm ghost" onclick="markHard(\''+s.id+'\')">标记不熟</button></div>'+
+   '<button class="btn sm ghost" onclick="markHard(\''+s.id+'\',this)">标记不熟</button></div>'+
    '<div id="score-'+s.id+'"></div></div>';
   html+='<div class="card"><h3>本类清单（'+sents.length+' 句）</h3>'+
    sents.map(function(x,i){
-    return '<button class="word" onclick="libIdx='+i+';renderLibList();window.scrollTo(0,0)">'+
+    return '<button class="word" onclick="libIdx='+i+';renderLibList()">'+
      '<span class="grow"><span class="en">'+esc(x.en)+'</span><br>'+
      '<span class="small muted">'+esc(x.src)+' · '+esc(x.zh)+'</span></span>'+
      (isFav("sent",x.id)?'<span class="pill goldp">★</span>':"")+'</button>';}).join("")+'</div>';
@@ -3087,15 +3251,23 @@ function libListBody(){
    return{id:"w"+libUnit+"-"+i,en:w[0],ipa:w[1]||"",zh:w[2]||""};})
    .filter(function(w){return !q||w.en.toLowerCase().indexOf(q)>=0||w.zh.indexOf(q)>=0;});
   html+='<div class="card"><h3>Unit '+u.n+' 单词（'+vocab.length+' 个，点词听发音）</h3>'+
+   '<div class="small muted">新词分3批引入（当前第 '+(((peekBook(8,"下").wordBatch||{})["u"+libUnit]||0)+1)+'/3 批，未引入不进拼写/听写）'+
+   '<button class="btn sm ghost" style="margin-left:8px" onclick="advanceWordBatch('+libUnit+')">引入下一批</button></div>'+
+   (libUnit===1?'<div class="small" style="margin:8px 0"><b>短语搭配</b>：'+PHRASES.map(function(ph){
+     return '<button class="chip" onclick="speak(\''+esc(ph[0])+'\',0.92,1)">'+esc(ph[0])+' '+esc(ph[1])+'</button>';}).join(" ")+'</div>'+
+    '<div class="small muted">词形变化：express→expression，manage→manager，collect→collection，achieve→achievement（点单词听原形，例句在课文句里）</div>'
+    :'<div class="small muted" style="margin:8px 0">短语/例句随本单元补课一起补齐，先用主题句和词表，不编造。</div>')+
    vocab.map(function(w){
     return '<div class="word"><button class="grow" style="text-align:left" '+
      'onclick="speakWord(\''+w.id+'\')"><span class="en">'+esc(w.en)+'</span> '+
      '<span class="ipa">'+esc(w.ipa)+'</span> <b class="small">'+esc(w.zh)+'</b></button>'+
-     '<button class="iconbtn'+(isFav("word",w.id)?" on":"")+'" onclick="toggleFav(\'word\',\''+w.id+'\')" aria-label="收藏">'+
+     '<button class="iconbtn'+(isFav("word",w.id)?" on":"")+'" onclick="toggleFav(\'word\',\''+w.id+'\',this)" data-fav="word:'+w.id+'" aria-label="收藏">'+
      (isFav("word",w.id)?"★":"☆")+'</button>'+
      '<button class="iconbtn" style="width:auto;padding:0 8px;font-size:11px;font-weight:700" '+
      'onclick="speakWordSlow(\''+w.id+'\')">慢速 '+slowRate()+'×</button>'+
-     '<button class="iconbtn" onclick="markHardWord(\''+w.id+'\')" aria-label="标记不熟">!</button></div>';
+     '<button class="iconbtn" style="width:auto;padding:0 8px;font-size:11px;font-weight:700" '+
+     'onclick="openWordPopupById(\''+w.id+'\')">详情 ›</button>'+
+     '<button class="iconbtn" onclick="markHardWord(\''+w.id+'\',this)" aria-label="标记不熟">!</button></div>';
    }).join("")+'</div>';
   if(libUnit===1)html+='<div class="card"><h3>Unit 1 短语（16 个）</h3>'+
    PHRASES.map(function(p,i){
@@ -3107,8 +3279,9 @@ function libListBody(){
    }).join("")+'</div>'+grammarCard();
  }
  return html;}
-function markHard(id){var s=sentById(id)||libSentences().filter(function(x){return x.id===id;})[0];
- if(s){srsGrade(id,"again",s.en,s.zh,"sent");toast("已标记不熟，进到期复习");}}
+function markHard(id,btn){var s=sentById(id)||libSentences().filter(function(x){return x.id===id;})[0];
+ if(s){srsGrade(id,"again",s.en,s.zh,"sent");toast("已标记不熟，进到期复习");
+  if(btn){btn.classList.add("marked");btn.textContent="已标记不熟 ✓";}}}
 function wordById(id){
  if(id&&id.indexOf("nb-")===0&&typeof NB_WORD!=="undefined"&&NB_WORD[id])
   return NB_WORD[id];
@@ -3119,8 +3292,9 @@ function speakWord(id){var w=wordById(id);if(!w)return;
  touchLearning("read");speak(w.speakText||w.en,0.92,1);}
 function speakWordSlow(id){var w=wordById(id);if(!w)return;
  touchLearning("read");speak(w.speakText||w.en,slowRate(),1);}
-function markHardWord(id){var w=wordById(id);if(!w)return;
- srsGrade(id,"again",w.en,w.zh,"word");toast("已标记不熟，进到期复习");}
+function markHardWord(id,btn){var w=wordById(id);if(!w)return;
+ srsGrade(id,"again",w.en,w.zh,"word");toast("已标记不熟，进到期复习");
+ if(btn){btn.classList.add("marked");btn.textContent="✓";}}
 function speakVocab(u,i){speakWord("w"+u+"-"+i);}
 function speakPhrase(i){touchLearning("read");speak(PHRASES[i][0],0.92,1);}
 function speakPhraseSlow(i){touchLearning("read");speak(PHRASES[i][0],slowRate(),1);}
@@ -3150,7 +3324,10 @@ function listenQueueFor(scope){
  if(scope==="fav")return favQueue();
  if(scope==="wrong")return wrongQueue();
  if(isZero())return nbListenQueue(scope);
- if(scope==="today")return LISTEN_SENTS.slice();
+ if(scope==="today"){var su=S.settings.schoolUnit||1;
+  if(su===1)return LISTEN_SENTS.slice();
+  return libSentencesFor(su).concat(unitWords(su).map(function(w){
+   return{id:w.id,en:w.en,zh:w.zh,ipa:w.ipa,kind:"word",src:"Unit "+su+" 单词"};}));}
  return unitPool(S.settings.listenUnits);}
 function listenSrcLabel(){
  if(LP.scope==="single")return "单句";
@@ -3194,8 +3371,7 @@ function listenLibUnit(){
  if(libUnit===1)items=LISTEN_SENTS.filter(function(s){
   return s.id.indexOf("lib-")!==0;});
  else{
-  items=LISTEN_SENTS.filter(function(s){
-   return s.id.indexOf("lib-u"+libUnit+"-")===0;});
+  items=libSentencesFor(libUnit).slice();
   items=items.concat(unitWords(libUnit).map(function(w){
    return{id:w.id,en:w.en,zh:w.zh,ipa:w.ipa,kind:"word"};}));}
  if(!items.length){toast("这一类还没有可听的");return;}
@@ -3514,7 +3690,7 @@ window.__listenControl=function(action){
  else if(action==="play"){if(!LP.playing)toggleListenPlay();}
  else if(action==="next")listenStep(1,true);
  else if(action==="close")closeListen();};
-function markHeard(id){
+function markHeard(id,kind){
  var b=curBook(),d=todayStr();
  if(!b.listenHeard[d])b.listenHeard[d]=[];
  if(b.listenHeard[d].indexOf(id)>=0)return;
@@ -3522,7 +3698,9 @@ function markHeard(id){
  var n=b.listenHeard[d].length;
  if(n>=10){if(taskState("listen")!=="done")setTask("listen","done");}
  else if(taskState("listen")!=="done")setTask("listen","doing");
- if(n%10===0)awardCat("listen",1,bookKey()+"-listen-"+(n/10),null);}
+ /* 挂机防刷：单词队列降权，20个词=1币；句子10句=1币 */
+ var need=kind==="word"?20:10;
+ if(n%need===0)awardCat("listen",1,bookKey()+"-listen-"+kind+"-"+(n/need),null);}
 function waitMs(ms,token){
  return new Promise(function(res){
   var t0=Date.now();
@@ -3543,7 +3721,7 @@ async function playListenSentence(s,token){
    if(k<reps-1){
     await waitMs(Math.max(260,Math.min(1600,Math.round(800/Math.max(0.25,rate)))),token);
     if(!alive())return "stopped";}}
-  markHeard(s.id);/* 学习分钟在 markHeard 新听时计，防循环刷 */ /* 英文段读完才计数，中文段不重复计 */
+  markHeard(s.id,s.kind);/* 学习分钟在 markHeard 新听时计，防循环刷 */ /* 英文段读完才计数，中文段不重复计 */
   return "ok";};
  var sayCn=async function(){
   if(!alive())return "stopped";
@@ -3640,13 +3818,16 @@ function viewPractice(){
   '</button></div></div>';
  var groups=[
   ["听",["ear","听力练习","听音选意思","startTool('listen')"],
-   ["num","数字听读","0–100 · 数字规律","startTool('number')"]],
+   ["num","数字与钱","0–100 · 数字规律","startTool('number')"]],
   ["读",["book","课文朗读","Unit 1 阅读","lessonTab='read';go('lesson')"],
    ["book","阅读理解","按课文出题","startTool('readQ')"],
-   ["sound","48音标","先音标后例词","go('ipa')"]],
+   ["sound","48音标","先音标后例词","go('ipa')"],
+   ["book","阅读故事","Today篇·生词标黄","go('reading')"],
+   ["puzzle","句子拆解","每个词干嘛","go('breakdown')"]],
   ["说",["mic","跟读评分","开口评分","startTool('speak')"],
    ["chat","看中文说","主动回忆","startTool('recall')"],
-   ["puzzle","句型替换","to do 造句","startTool('build')"],
+   ["puzzle","换词造句","自己拼·to do","startTool('build')"],
+   ["chat","现场速查","一句就能说","go('quicktb')"],
    ["chat","对话扮演","Peter/Yaming","lessonTab='dialogue';go('lesson')"]],
   ["写",["pen","挖空拼写","拼单词","startTool('spell')"],
    ["listen","听写","听词听句写","startTool('dictation')"],
@@ -3654,6 +3835,9 @@ function viewPractice(){
   ["练",["practice","四角度专项","16题一轮","startTool('sq')"],
    ["abc","单词问答",(S.settings.challengeAll?"全册 458 词":"已解锁 "+allWords(pu).length+" 词"),"startTool('word')"],
    ["puzzle","语法","to do","startTool('grammar')"],
+   ["sound","发音规则","弱读·连读·重音","go('pron')"],
+   ["book","语法手册","8单元语法线","go('grammarbook')"],
+   ["abc","翻译互查","离线词典","go('dict')"],
    ["practice","考试中心","单元/单词综合考","go('examcenter')"]],
   ["复",["refresh","到期复习",srsDueCount()>20?("积压 "+srsDueCount()+" 项，先清一点"):
     srsDueCount()+" 项到期","go('review')"],
@@ -3734,19 +3918,47 @@ var BUILD_GROUPS=[
 function isListenQ(q){return q.type==="listenMeaning"||q.type==="listenSentence"||
  q.type==="sqListen";}
 function makeOptions(answer,pool,n){
- var others=shuffle(pool.filter(function(x){return x!==answer;}));
+ /* 干扰项加强：优先形近/义近（同首字母、长度接近、含相同汉字/词根） */
+ var scored=pool.filter(function(x){return x!==answer;}).map(function(x){
+  var sc=Math.random()*2;
+  if(String(x).charAt(0)===String(answer).charAt(0))sc+=3;
+  sc+=Math.max(0,3-Math.abs(String(x).length-String(answer).length)/3);
+  String(answer).split("").forEach(function(c){
+   if(c.trim()&&String(x).indexOf(c)>=0)sc+=0.4;});
+  return{x:x,sc:sc};}).sort(function(a,b){return b.sc-a.sc;});
+ var others=scored.slice(0,12).map(function(o){return o.x;});
+ others=shuffle(others);
  var opts=[answer];for(var i=0;i<others.length&&opts.length<(n||4);i++)
   if(opts.indexOf(others[i])<0)opts.push(others[i]);
  return shuffle(opts);}
 function practiceUnits(){
  if(S.settings.challengeAll)return[1,2,3,4,5,6,7,8];
  var open=curBook().unlocked.filter(function(u){return u>=1&&u<=8;});
+ var su=S.settings.schoolUnit||1;
+ if(open.indexOf(su)<0)open=open.concat([su]); /* 学校当前单元跟随 */
  return open.length?open:[1];}
+function wordBatchOf(w){var m=/^w(\d+)-(\d+)$/.exec(w.id||"");
+ if(!m)return 0;var total=(unitVocab(+m[1])||[]).length||45;
+ return Math.min(2,Math.floor((+m[2])/(total/3)));}
+function introducedWords(words){
+ /* 新词分3批：未引入批次不进拼写/听写；学过/到期/错过的算已引入 */
+ var b=curBook(),out=words.filter(function(w){
+  var batch=wordBatchOf(w),open=(b.wordBatch||{})["u"+w.unit]||0;
+  return batch<=open||b.srs[w.id]||b.wrong.some(function(x){return x.wordId===w.id;});});
+ return out.length>=8?out:words;}
+function advanceWordBatch(unit){var b=curBook();if(!b.wordBatch)b.wordBatch={};
+ var k="u"+(unit||S.settings.schoolUnit||1);
+ b.wordBatch[k]=Math.min(2,(b.wordBatch[k]||0)+1);save();
+ toast("新词第 "+(b.wordBatch[k]+1)+"/3 批已引入");renderKeepScroll();}
 function isProperWord(w){
  if(!w||!w.en)return false;
  return /^[A-Z]/.test(w.en)||/（人名）|（.*首都）/.test(w.zh||"");}
 function genQuestions(kind,units,quota,fixedSent){
- var words=allWords(units),sents=LISTEN_SENTS;
+ var words=introducedWords(allWords(units));
+ var sents=LISTEN_SENTS.slice();
+ (units||[1]).forEach(function(u){if(u>1)libSentencesFor(u).forEach(function(x){sents.push(x);});});
+ if((units||[1]).indexOf(1)>=0)PHRASES.forEach(function(ph,i){
+  sents.push({id:"ph-u1-"+i,en:ph[0],zh:ph[1],src:"Unit 1 短语"});});
  var wrong=curBook().wrong.slice();
  var qs=[],used={},usedSent={},usedWord={};
  function sentKeyOf(q){
@@ -3762,7 +3974,7 @@ function genQuestions(kind,units,quota,fixedSent){
   used[q.key]=1;if(sk)usedSent[sk]=1;if(q.wordId)usedWord[q.wordId]=1;
   qs.push(q);return true;}
  /* 错题优先：把旧错题转回同类题（最多占 1/3） */
- var wrongCap=Math.floor(Object.keys(quota).reduce(function(a,k){return a+quota[k];},0)/3);
+ var wrongCap=kind==="section"?2:Math.floor(Object.keys(quota).reduce(function(a,k){return a+quota[k];},0)/3);
  shuffle(wrong).slice(0,wrongCap).forEach(function(w){
   if(w.speak)push({key:"wrong-"+w.id,type:"speak",q:"跟读这句话，开口读出来评分。",
    speak:w.speak,options:[],answer:"__speak__",explain:w.explain||"",fromWrong:w.id});
@@ -3915,12 +4127,15 @@ function genQuestions(kind,units,quota,fixedSent){
   qs.splice(idx>=0?idx:qs.length-1,1);}
  return shuffle(qs);}
 function examQuota(kind){
- if(kind==="section"||kind==="today")return{listenMeaning:2,listenSentence:1,zhEn:2,
-  blankWrite:1,spell:1,order:1,speak:1,recall:1}; /* 共10 */
+ if(kind==="today")return{listenMeaning:2,listenSentence:1,zhEn:2,
+  blankWrite:1,spell:1,order:1,speak:1,recall:1}; /* 共10 今日混合 */
+ if(kind==="section")return{listenSentence:3,listenMeaning:2,recall:2,
+  blankWrite:1,order:1,speak:1}; /* Section A 对话听辨为主，与今日考不同卷 */
  return{listenMeaning:5,listenSentence:4,speak:2,recall:1,readQ:3,spell:3,
   blankWrite:3,zhEn:5,order:2,judge:2};} /* 共30，听力9题门槛75 */
-function examUnits(kind){return kind==="mid"?[1,2,3,4]:kind==="final"?[1,2,3,4,5,6,7,8]:[1];}
-var EXAM_FIRST_PASS={today:5,section:10,unit:20,mid:50,final:100,"nb-lesson":10,"nb-book":20,"nb-today":5};
+function examUnits(kind){return kind==="mid"?[1,2,3,4]:kind==="final"?[1,2,3,4,5,6,7,8]:
+ kind==="section"?[S.settings.schoolUnit||1]:kind==="today"?practiceUnits():[1];}
+var EXAM_FIRST_PASS={today:5,section:10,unit:20,mid:30,final:30,"nb-lesson":10,"nb-book":20,"nb-today":5};
 function viewExamCenter(){
  if(examResult)return examResultView();
  if(isZero())return nbViewExamCenter();
@@ -3933,10 +4148,10 @@ function viewExamCenter(){
   '<button class="btn sm primary" style="margin-left:8px" onclick="resumeExam()">继续本卷</button></div>';
  var cards=[
   {kind:"today",t:"今日考",d:"10 题 · 听读说写练复全覆盖 · 首过 +5 金币"},
-  {kind:"section",t:"Section 小测",d:"10 题 · 听/选/填/判/跟读 · 首过 +10 金币"},
+  {kind:"section",t:"Section 小测",d:"10 题 · 学校当前单元听辨/回忆为主，与今日考不同卷 · 首过 +10 金币"},
   {kind:"unit",t:"Unit 1 单元考",d:"30 题 · 过线解锁 Unit 2 · 首过 +20 金币"},
-  {kind:"mid",t:"单词综合考（U1–4）",d:"30 题 · 单词按 U1–4，课文句仍只有 Unit 1（预演）· 首过 +50 金币"},
-  {kind:"final",t:"单词综合考（U1–8）",d:"30 题 · 单词按 U1–8，课文句仍只有 Unit 1（预演）· 首过 +100 金币"}];
+  {kind:"mid",t:"单词综合考（U1–4）",d:"30 题 · 单词按 U1–4，课文句仍只有 Unit 1（预演）· 首过 +30 金币"},
+  {kind:"final",t:"单词综合考（U1–8）",d:"30 题 · 单词按 U1–8，课文句仍只有 Unit 1（预演）· 首过 +30 金币"}];
  cards.forEach(function(c){
   var best=b.examBest[c.kind],passed=best>=80;
   html+='<div class="card"><div class="row between"><div class="grow"><h3 style="margin:0">'+c.t+'</h3>'+
@@ -3949,9 +4164,17 @@ function viewExamCenter(){
 function startExam(kind,lessonId){
  if(kind&&kind.indexOf("nb-")===0){nbStartExam(kind,lessonId);return;}
  if(!hasContent())return;
+ var _b=curBook(),_d=todayStr();
+ if(!_b.examDay)_b.examDay={};if(!_b.examDay[_d])_b.examDay[_d]={};
+ if((_b.examDay[_d][kind]||0)>=2){
+  toast("今天这卷已考 2 次，先清错题复习，明天再考（防背答案）");return;}
+ if(_b.wrong.length>=8&&(_b.examDay[_d][kind]||0)>=1){
+  toast("错题还有 "+_b.wrong.length+" 道，先清一轮错题再重考");
+  go("review");return;}
  if(LP.playing)pauseListen(); /* 考试开始停随身听 */
  touchLearning("exam");
  var qs=genQuestions(kind,examUnits(kind),examQuota(kind));
+ _b.lastExamKeys=qs.map(function(q){return q.key;});save();
  examResult=null;
  examState={book:bookKey(),kind:kind,idx:0,answers:{},speakScores:{},
   speakTries:{},submitting:false,tainted:false,questions:qs,startedAt:Date.now()};
@@ -3970,8 +4193,12 @@ function qCoinCat(q){
  return "quiz";}
 function addWrongQ(q){
  var b=curBook(),wid="quiz-"+q.key;
- if(b.wrong.some(function(w){return w.id===wid;}))return;
- b.wrong.unshift({id:wid,type:QTYPE_NAMES[q.type]||q.type,q:q.q,
+ /* 同条目去重：同词/同句只留一条，考试错与练习错合并 */
+ var base=q.wordId||q.sentId||q.key;
+ if(b.wrong.some(function(w){return w.wordId===base||w.sentId===base||w.id===wid;}))return;
+ b.wrongAdded=(b.wrongAdded||0)+1;
+ b.wrong.unshift({id:wid,type:QTYPE_NAMES[q.type]||q.type,q:q.q,qtype:q.type,
+  wordId:q.wordId||"",sentId:q.sentId||"",your:q._your||q._picked||q._input||"",
   options:q.options||[],answer:q.answer,explain:q.explain||"",
   listen:q.resultEn||q.listen||"",speak:(q.type==="speak"||q.type==="recall")?q.speak:"",
   due:todayStr(),cause:isListenQ(q)?"听力":
@@ -3986,7 +4213,8 @@ function judgeQ(q,ok,grade){ /* 练习判定统一：金币→SRS→错题，每
  q._ok=realOk;
  var b=curBook();
  if(realOk&&qCoinCat(q)!=="speak"){
-  var amt=(q.type==="dictation"&&normAns(q.answer).split(" ").length>5)?2:1;
+  var amt=q.type==="judge"||q.type==="judge2"?0.5:
+   (q.type==="dictation"&&normAns(q.answer).split(" ").length>5)?2:1;
   awardCat(qCoinCat(q),amt,null,q.type+"-"+q.key);}
  var g=grade||(ok?"good":"again");
  if(assisted&&g==="good")g="hard";
@@ -3995,9 +4223,15 @@ function judgeQ(q,ok,grade){ /* 练习判定统一：金币→SRS→错题，每
   if(w)srsGrade(q.wordId,g,w.en,w.zh,"word");}
  else if(q.sentId&&q.type!=="readQ"){var s=sentById(q.sentId);
   if(s)srsGrade(q.sentId,g,s.en,s.zh,"sent");}
+ if(realOk&&(q.wordId||q.sentId)){var _before=b.wrong.length;
+  b.wrong=b.wrong.filter(function(w){
+   return !(w.wordId&&w.wordId===q.wordId)&&!(w.sentId&&w.sentId===q.sentId);});
+  if(b.wrong.length<_before){b.wrongCleared=(b.wrongCleared||0)+(_before-b.wrong.length);save();}}
  if(q.fromWrong){
-  if(realOk){b.wrong=b.wrong.filter(function(w){return w.id!==q.fromWrong;});save();
-   awardCat("wrong",1,null,"wrong-"+q.fromWrong);}
+  if(realOk){var _b2=b.wrong.length;
+   b.wrong=b.wrong.filter(function(w){return w.id!==q.fromWrong;});
+   if(b.wrong.length<_b2)b.wrongCleared=(b.wrongCleared||0)+1;
+   save();awardCat("wrong",1,null,"wrong-"+q.fromWrong);}
   else if(!assisted)srsGrade(q.fromWrong,"again");}
  if(!realOk&&!assisted&&quizState&&quizState.mode!=="review")addWrongQ(q);
  if(realOk)quizState.right++;
@@ -4255,7 +4489,7 @@ async function speakQScore(mode){
  if(r.self){q._peeked=true;q._revealed=true;
   finishQ(mode,q,r.selfGrade!=="again",r.selfGrade);return;}
  if(q.sentId)recordSpeak(q.sentId,q.speak,r);
- else if(r.score>=85&&!q._peeked&&!q._hint)
+ else if(r.score>=85&&(r.completeness===undefined||r.completeness>=85)&&!q._peeked&&!q._hint)
   awardCat("speak",speakPrice(q.speak),null,q.type+"-"+q.key);
  if(quizState.scores)quizState.scores.push(r.score);
  q._revealed=true;
@@ -4352,10 +4586,8 @@ function finishExam(){
     .every(function(r){return nbLessonPassed(r.lesson.id);});}
   return true;}
  var eligible=firstPassEligible();
- var firstPass=pass&&!tainted&&eligible&&!b.firstPassClaimed[bestKey]&&
-  !(b.examBest[bestKey]>=80&&!eligible);
- if(pass&&eligible&&!tainted&&b.examBest[bestKey]>=80&&
-    !b.firstPassClaimed[bestKey])firstPass=true; /* 先考高分后达门槛可补领 */
+ /* 首过只认真过线（总分+听力都过）：听力没过线不吃首过资格 */
+ var firstPass=pass&&!tainted&&eligible&&!b.firstPassClaimed[bestKey];
  if(b.examBest[bestKey]===undefined||score>b.examBest[bestKey])b.examBest[bestKey]=score;
  if(kind==="unit"&&pass&&!tainted){b.examPassed[1]=true;
   if(b.unlocked.indexOf(2)<0)b.unlocked.push(2);}
@@ -4364,9 +4596,11 @@ function finishExam(){
   nbUnlockedTitle=nbOnExamPass(kind,examState.lessonId)||"";
  /* 错题回写 SRS + 错题本 */
  wrongQs.forEach(function(q){
-  var wid="exam-"+q.key;
-  if(!b.wrong.some(function(w){return w.id===wid;})){
-   b.wrong.unshift({id:wid,type:QTYPE_NAMES[q.type],q:q.q,
+  var wid="exam-"+q.key,base=q.wordId||q.sentId||q.key;
+  if(!b.wrong.some(function(w){return w.id===wid||w.wordId===base||w.sentId===base;})){
+   b.wrongAdded=(b.wrongAdded||0)+1;
+   b.wrong.unshift({id:wid,type:QTYPE_NAMES[q.type],q:q.q,qtype:q.type,
+    wordId:q.wordId||"",sentId:q.sentId||"",your:q._your||q._picked||q._input||"",
     options:q.options||[],answer:q.answer,explain:q.explain,
     listen:q.resultEn||q.listen||"",speak:q.speak||"",due:todayStr(),
     cause:isListenQ(q)?"听力":q.type==="speak"?"开口":"词句"});}
@@ -4378,12 +4612,15 @@ function finishExam(){
  if(firstPass){coinGot=awardCat("exam",EXAM_FIRST_PASS[kind]||10,
   bookKey()+"-exam-"+bestKey+"-first-pass",null,true);
   b.firstPassClaimed[bestKey]=true;}
- else if(pass&&!tainted)coinGot=awardCat("exam",5,null,"exam-"+bestKey,true);
+ else if(pass&&!tainted)coinGot=awardCat("exam",5,
+  bookKey()+"-exam-"+bestKey+"-repeat-"+todayStr(),null,true); /* 重复过线每日每种一次 */
+ if(!b.examDay)b.examDay={};if(!b.examDay[todayStr()])b.examDay[todayStr()]={};
+ b.examDay[todayStr()][kind]=(b.examDay[todayStr()][kind]||0)+1;
  b.examHistory.unshift({date:todayStr(),unit:examState.unit||1,
   lessonId:examState.lessonId||"",kind:kind,score:score,
   listen:listenScore,speak:speakScore,use:useScore,pass:pass,
   wrongN:wrongQs.length,total:total,coins:coinGot,answered:answered,
-  tainted:tainted,sub:{}});
+  tainted:tainted,sub:{causes:causes}});
  b.examHistory=b.examHistory.slice(0,50);
  setTask("review",taskState("review")==="done"?"done":"doing");
  if(answered>0)addStudyMin(5);save();
@@ -4461,18 +4698,31 @@ function startReview(){
  touchLearning("review");
  var b=curBook(),qs=[];
  /* 到期复习一次最多 30 项，其余顺延（到期项不消失，下次接着清） */
- srsDue().slice(0,30).forEach(function(id){
+ srsDue().slice(0,30).forEach(function(id,idx){
   var it=b.srs[id];
   if(it.kind==="word"){var w=wordById(id);
-   if(w){
-    var pool=isZero()&&typeof nbWordPool==="function"
-     ?nbWordPool().map(function(x){return x.en;})
-     :allWords(practiceUnits()).map(function(x){return x.en;});
-    qs.push({key:"srs-"+id,type:"zhEn",q:"“"+w.zh+"”的英文是？",
-     options:makeOptions(w.en,pool),
-     answer:w.en,explain:w.en+" "+(w.ipa||"")+" "+w.zh+"。",srsId:id,wordId:id});}}
-  else if(it.en)qs.push({key:"srs-"+id,type:"speak",q:"跟读这句话，开口读出来评分。",
-   speak:it.en,options:[],answer:"__speak__",explain:it.zh||"",srsId:id,sentId:id});});
+   if(w){var rot=idx%3;
+    if(rot===1&&/^[a-z][a-z-]*$/.test(w.en)&&!isProperWord(w))
+     qs.push({key:"srs-"+id,type:"spell",q:"看中文和音标，把单词拼出来。",
+      mask:w.en.split("").map(function(c,i){return i>0&&i<w.en.length-1&&i%2?"_":c;}).join(""),
+      ipa:w.ipa,zh:w.zh,answer:w.en,explain:w.en+" "+(w.ipa||"")+" "+w.zh+"。",srsId:id,wordId:id});
+    else if(rot===2&&/^[a-z][a-z-]*$/.test(w.en)&&!isProperWord(w))
+     qs.push({key:"srs-"+id,type:"dictation",q:"听单词，把它写出来。",listen:w.en,
+      zh:w.zh,answer:w.en,accept:[w.en],explain:w.en+" "+(w.ipa||"")+" "+w.zh+"。",srsId:id,wordId:id});
+    else{var pool=isZero()&&typeof nbWordPool==="function"
+      ?nbWordPool().map(function(x){return x.en;})
+      :allWords(practiceUnits()).map(function(x){return x.en;});
+     qs.push({key:"srs-"+id,type:"zhEn",q:"“"+w.zh+"”的英文是？",
+      options:makeOptions(w.en,pool),
+      answer:w.en,explain:w.en+" "+(w.ipa||"")+" "+w.zh+"。",srsId:id,wordId:id});}}}
+  else if(it.en){var r2=idx%3;
+   if(r2===1)qs.push({key:"srs-"+id,type:"recall",q:"看中文，开口说出英文。",zh:it.zh,
+    speak:it.en,hint:it.en.split(/\s+/)[0],answer:"__speak__",explain:it.en,srsId:id,sentId:id,resultEn:it.en,resultZh:it.zh});
+   else if(r2===2)qs.push({key:"srs-"+id,type:"sqListen",q:"听句子，选出它的意思。",listen:it.en,
+    options:makeOptions(it.zh,LISTEN_SENTS.map(function(x){return x.zh;}).concat([it.zh])),
+    answer:it.zh,explain:"原句："+it.en,srsId:id,sentId:id,resultEn:it.en,resultZh:it.zh});
+   else qs.push({key:"srs-"+id,type:"speak",q:"跟读这句话，开口读出来评分。",
+    speak:it.en,options:[],answer:"__speak__",explain:it.zh||"",srsId:id,sentId:id});}});
  /* 错题转题，补满到 30 为止 */
  shuffle(b.wrong).forEach(function(w){
   if(qs.length>=30)return;
@@ -4598,7 +4848,7 @@ function numCell(n,note){
   (note?' <span class="small muted">'+esc(note)+'</span>':"")+
   '<span class="en">'+esc(en)+'</span>'+
   '<div class="row" style="gap:6px;margin-top:6px">'+
-  '<button class="btn sm ghost grow" data-en="'+esc(en)+
+  '<button class="btn sm listenbtn grow" data-en="'+esc(en)+
   '" onclick="speak(this.getAttribute(\'data-en\'),0.9,1)">听</button>'+
   '<button class="btn sm gold grow" data-en="'+esc(en)+
   '" onclick="followNumber(this.getAttribute(\'data-en\'),this)">跟读</button></div>'+
@@ -4757,12 +5007,12 @@ function nextQuiz(){
  var ratio=quizState.total?quizState.right/quizState.total:0;
  var skill=quizState.skill,total=quizState.total;
  if(quizState.mode==="review"){
-  if(ratio>=0.6){setTask("review","done");
+  if(ratio>=0.6&&(total>=5||srsDueCount()+curBook().wrong.length===0)){setTask("review","done");
    awardCat("review",3,bookKey()+"-review-done",null);}
   else setTask("review","doing");}
  else if(skill==="listen"&&total>=8&&ratio>=0.6)setTask("listen","done");
  else if(skill==="speak"&&total>=4&&ratio>=0.6)setTask("speak","done");
- else if(skill==="read"&&total>=3&&quizState.right>=2)setTask("read","done");
+ else if(skill==="read"&&total>=5&&ratio>=0.6)setTask("read","done");
  else if(skill==="write"&&total>=6&&ratio>=0.6)setTask("write","done");
  else if(skill==="practice"&&ratio>=0.6)setTask("practice","done");
  render();renderTopbar();}
@@ -4793,7 +5043,7 @@ function viewNotebook(){
     '<b class="small">'+esc(w.zh)+'</b></button>'+
     '<button class="iconbtn" style="width:auto;padding:0 8px;font-size:11px;font-weight:700" '+
     'onclick="speakWordSlow(\''+w.id+'\')">慢速 '+slowRate()+'×</button>'+
-    '<button class="iconbtn on" onclick="toggleFav(\'word\',\''+w.id+'\')">★</button></div>';
+    '<button class="iconbtn on" onclick="toggleFav(\'word\',\''+w.id+'\',this)" data-fav="word:'+w.id+'">★</button></div>';
   }).join("")+'</div>';
  }else{
   if(!b.wrong.length)
@@ -4805,21 +5055,23 @@ function viewNotebook(){
    html+='<div class="card"><span class="pill redp">'+esc(w.type)+'</span>'+
     (w.cause?' <span class="pill">'+esc(w.cause)+'</span>':"")+
     '<p class="small" style="margin:8px 0 4px">'+esc(w.q)+'</p>'+
-    '<div class="small muted">讲解：'+esc(w.explain)+'</div></div>';});
+    (w.your?'<div class="small muted">你答的：'+esc(w.your)+'</div>':"")+
+    '<details class="small muted" style="margin-top:6px"><summary>看答案讲解</summary>'+
+    '正确答案：'+esc(w.answer)+'<br>讲解：'+esc(w.explain)+'</details></div>';});
  }
  return html;}
 
 /* ---------- 我的：学习资产 / 设置 / 关于 三组横滑 ---------- */
-var MINE_GROUPS=["学习资产","设置","关于"];
+var MINE_GROUPS=["孩子常用","家长设置","系统维护"];
 function viewMine(){
  var b=curBook(),info=levelInfo(b);
  var html=pageHead("我的",(isZero()?"零基础":gradeLabel())+" · Lv."+info.lv.lv+" "+info.lv.title,false);
  html+='<div class="seg mine-seg">'+MINE_GROUPS.map(function(g,i){
   return '<button class="'+(mineGroup===i?"on":"")+'" onclick="mineGroup='+i+';render()">'+g+'</button>';
  }).join("")+'</div>';
- html+='<p class="groupdesc">'+["金币、物品库、家长进度和备份",
-  "每日目标、中文、深浅、年级册、语速、口音",
-  "版本、检查更新、离线包和声音排查"][mineGroup]+' · 左右划换组</p>';
+ html+='<p class="groupdesc">'+["钱包物品库、本子、家长周小结",
+  "身份年级、口音语速、显示",
+  "检查更新、离线包、备份、PIN"][mineGroup]+' · 左右划换组</p>';
  if(mineGroup===0)html+=mineAssets(b,info);
  else if(mineGroup===1)html+=mineSettings();
  else html+=mineAbout();
@@ -4842,6 +5094,14 @@ function mineAssets(b,info){
   '<div class="small muted">两身份金币和物品库各一份，不串。待领每钱包最多 60，'+
   '7 天过期，学一下次日补发。</div>'+
   walletRowHtml("textbook")+walletRowHtml("zero")+'</div>';
+ html+='<div class="card"><h3>我的本子</h3>'+
+  '<button class="setrow" onclick="noteTab=\'fav\';go(\'notebook\')"><span class="grow"><b>收藏</b>'+
+  '<span class="desc">收藏的句和词</span></span><span class="valpill">'+
+  (b.favSent.length+b.favWord.length)+' 项 ›</span></button>'+
+  '<button class="setrow" onclick="noteTab=\'wrong\';go(\'notebook\')"><span class="grow"><b>错题本</b>'+
+  '<span class="desc">先清错题再学新</span></span><span class="valpill">'+b.wrong.length+' 道 ›</span></button>'+
+  '<button class="setrow" onclick="go(\'growth\')"><span class="grow"><b>成长记录</b>'+
+  '<span class="desc">打卡、分钟、考试趋势</span></span><span class="valpill">查看 ›</span></button></div>';
  html+='<div class="card"><h3>家长看进度（'+identityLabel()+'）</h3>'+
   '<div class="setrow"><span class="grow"><b>周打卡</b><span class="desc">'+
   esc(weekStatusText())+'</span></span>'+
@@ -4851,29 +5111,23 @@ function mineAssets(b,info){
   '（两身份分开）· 点看等级页</span></span>'+
   '<span class="valpill">Lv.'+info.lv.lv+' '+info.lv.title+' ›</span></button>'+
   '<div class="progress" style="margin:2px 0 8px"><i style="width:'+info.pct+'%;background:'+badgeXpColor(isZero()?"zero":"textbook",info.lv.lv)+'"></i></div>'+
-  '<div class="setrow"><span class="grow"><b>最近学习日期</b><span class="desc">日期被改过这里一眼能看出来</span></span>'+
   '<span class="valpill">'+esc(S.lastSeenDate||"—")+'</span></div>'+
-  '<div class="setrow"><span class="grow"><b>考试</b><span class="desc">共 '+b.examHistory.length+' 次</span></span>'+
   '<span class="valpill">最高 '+(best||"—")+' 分</span></div>'+
   '<div class="setrow"><span class="grow"><b>错题 / 到期</b><span class="desc">先清错题再学新，一次最多清 30 项</span></span>'+
   '<span class="valpill">'+b.wrong.length+' 道 / '+srsDueCount()+' 项</span></div>'+
-  '<div class="setrow"><span class="grow"><b>今日六件事</b><span class="desc">听→读→说→写→练→复</span></span>'+
-  '<span class="valpill">'+["listen","read","speak","write","practice","review"].filter(function(t){
-   return taskState(t)==="done";}).length+'/6</span></div>'+
-  '<div class="small muted" style="margin-top:8px">教材各年级册分开记：'+
-  (Object.keys(S.books).length?Object.keys(S.books).map(function(k){
-   var bb=S.books[k];
-   return k+"（过关 "+Object.keys(bb.examPassed).filter(function(u){
-    return bb.examPassed[u];}).length+" 单元，错题 "+bb.wrong.length+"）";
-  }).join("；"):"还没有记录")+
-  '；零基础已过 '+Object.keys(S.zero.passedLessons||{}).length+'/94 课，错题 '+
-  S.zero.wrong.length+' 道。</div></div>';
- html+='<div class="card"><h3>备份</h3><p class="small muted">'+
-  '自动备份留上一版和最近 3 天；也可以导出备份换手机导入。两身份进度、双钱包都在备份里，备份不含 PIN。</p>'+
-  '<div class="btngrid">'+
-  '<button class="btn sm primary" onclick="parentGate(exportBackup)">导出备份</button>'+
-  '<button class="btn sm ghost" onclick="go(\'backup\')">导入 / 自动备份</button>'+
-  '<button class="btn sm ghost" onclick="go(\'growth\')">成长记录</button></div></div>';
+  '<div class="small muted" style="margin-top:8px">零基础已过 '+
+  Object.keys(S.zero.passedLessons||{}).length+'/94 课 · 最近学习 '+esc(S.lastSeenDate||"—")+'</div></div>';
+ html+=(function(){var ws=weekStartOf(todayStr());
+  function wkMin(bb){var m=0;for(var i=0;i<7;i++)m+=studyMinutes(bb,offsetDay(ws,i));return m;}
+  var tb=peekBook(8,"下"),zb=S.zero;
+  var wkExams=tb.examHistory.concat(zb.examHistory).filter(function(h){
+   return h.date>=ws&&h.date<=offsetDay(ws,6);});
+  return '<div class="card"><h3>家长周小结（本周）</h3>'+
+   '<div class="setrow"><span class="grow"><b>学了几天</b><span class="desc">'+esc(weekStatusText())+'</span></span><span class="valpill">'+weekInfo().days+' 天</span></div>'+
+   '<div class="setrow"><span class="grow"><b>真实学习分钟</b><span class="desc">教材 '+wkMin(tb)+' 分 · 零基础 '+wkMin(zb)+' 分（前台活跃计时）</span></span><span class="valpill">合计 '+(wkMin(tb)+wkMin(zb))+' 分</span></div>'+
+   '<div class="setrow"><span class="grow"><b>本周考试</b><span class="desc">'+(wkExams.length?wkExams.map(function(h){return examKindName(h.kind,h.unit,h.lessonId)+" "+h.score+"分";}).join("；"):"还没考")+'</span></span><span class="valpill">'+wkExams.length+' 次</span></div>'+
+   '<div class="setrow"><span class="grow"><b>错题</b><span class="desc">教材待清 '+tb.wrong.length+' · 零基础待清 '+zb.wrong.length+' · 累计清掉 '+((tb.wrongCleared||0)+(zb.wrongCleared||0))+'</span></span><span class="valpill">到期 '+(srsDue(tb).length+srsDue(zb).length)+' 项</span></div>'+
+   '<div class="small muted">零基础定位 10–15 分钟热身/睡前听，教材为主；两身份合计时长看这里，不双倍加码。</div></div>';})();
  return html;}
 function setRow(title,desc,val,act,id){
  return '<button class="setrow" onclick="'+act+'"><span class="grow"><b>'+title+'</b>'+
@@ -4881,64 +5135,67 @@ function setRow(title,desc,val,act,id){
   '<span class="valpill"'+(id?' id="'+id+'"':"")+'>'+val+'</span></button>';}
 function mineSettings(){
  var st=S.settings;
- var html='<div class="card">';
- html+=setRow("每日目标","今天六件事完成几件算达标",st.dailyGoal+" 件",
-  "pickSetting('dailyGoal')","val-dailyGoal");
- html+=setRow("先藏中文","课文/对话默认藏中文，自己先想",st.hideZh?"藏中文":"看中文",
-  "toggleSetting('hideZh')","val-hideZh");
- html+=setRow("字大小","只放大内容区，看不清就调大",
-  st.fs==="xl"?"特大":st.fs==="l"?"大":"标准","pickSetting('fs')","val-fs");
- html+=setRow("显示音标","单词/随身听显示英式音标（美音模式音标仍为英式）",
-  st.showIpa?"显示":"隐藏","toggleSetting('showIpa')","val-showIpa");
- html+=setRow("外观","跟随系统 / 浅色 / 深色",
-  S.theme==="system"?"跟随系统":S.theme==="dark"?"深色":"浅色",
-  "pickSetting('theme')","val-theme");
+ var html='<div class="card"><h3>身份与进度（家长）</h3>';
  html+=setRow("当前身份","同步教材 / 零基础，进度金币各一份",identityLabel(),
   "openIdentityPicker()");
  html+=setRow("年级册","七、八、九年级，进度分开记",gradeLabel(),
   "openGradePicker()");
- html+=setRow("默认语速","原速朗读的倍速",st.rate+"x",
-  "pickSetting('rate')","val-rate");
- html+=setRow("慢速倍率","句卡/课文/对话/单词点慢速时读多慢",st.slowRate+"×",
-  "pickSetting('slowRate')","val-slowRate");
+ html+=setRow("学校当前单元","在校学到哪，练习范围跟到哪",
+  "Unit "+(st.schoolUnit||1),"pickSetting('schoolUnit')","val-schoolUnit");
+ html+=setRow("每日目标","今天六件事完成几件算达标",st.dailyGoal+" 件",
+  "pickSetting('dailyGoal')","val-dailyGoal");
+ html+='</div><div class="card"><h3>声音</h3>';
  html+='<div style="padding:10px 0;border-bottom:1px solid var(--line)">'+
   '<b>朗读口音</b><div class="small muted">点哪个就用哪个口音读，整套不混</div>'+
   '<div class="accentbtns">'+
   '<button class="accentbtn'+(st.accent!=="us"?" on":"")+'" onclick="setAccentUi(\'gb\')">英音<small>Hollie 女声</small></button>'+
   '<button class="accentbtn'+(st.accent==="us"?" on":"")+'" onclick="setAccentUi(\'us\')">美音<small>Aria 女声</small></button>'+
   '</div></div>';
- html+=setRow("仅 Wi-Fi 下载","离线包/更新只在 Wi-Fi 下（接源后生效）",
-  st.onlyWifi?"开":"关","toggleSetting('onlyWifi')","val-onlyWifi");
+ html+=setRow("默认语速","原速朗读的倍速",st.rate+"x",
+  "pickSetting('rate')","val-rate");
+ html+=setRow("慢速倍率","句卡/课文/对话/单词点慢速时读多慢",st.slowRate+"×",
+  "pickSetting('slowRate')","val-slowRate");
+ html+=setRow("仅 Wi-Fi 下载","默认关=流量先问确认就下；开=流量硬拦（家长 PIN 改）",
+  st.onlyWifi?"开":"关","toggleOnlyWifi()","val-onlyWifi");
+ html+='</div><div class="card"><h3>显示</h3>';
+ html+=setRow("先藏中文","课文/对话默认藏中文，自己先想",st.hideZh?"藏中文":"看中文",
+  "toggleSetting('hideZh')","val-hideZh");
+ html+=setRow("显示音标","单词/随身听显示英式音标（美音模式音标仍为英式）",
+  st.showIpa?"显示":"隐藏","toggleSetting('showIpa')","val-showIpa");
+ html+=setRow("字大小","只放大内容区，看不清就调大",
+  st.fs==="xl"?"特大":st.fs==="l"?"大":"标准","pickSetting('fs')","val-fs");
+ html+=setRow("外观","跟随系统 / 浅色 / 深色",
+  S.theme==="system"?"跟随系统":S.theme==="dark"?"深色":"浅色",
+  "pickSetting('theme')","val-theme");
  html+='</div>';
- html+='<div class="card"><h3>系统</h3>'+
-  setRow("检查更新","手动点才检查，流量先问，不偷偷下载",
-   "安装包 "+REAL_APP_VERSION+" · 页面 "+PAGE_VERSION,"checkUpdate()")+
-  setRow("自动备份","上一版 + 每日留 3 份，坏档自动恢复","查看","openAutoBackup()")+
-  setRow("回退上一版页面","页面更新有问题时退回上一版热更新页，进度不动","回退",
-   "restorePrevHotPage()")+
-  setRow("恢复出厂页面","清掉热更新页回到 App 内置页面，进度不动","恢复",
-   "restoreFactoryPage()")+
-  setRow("声音排查","没声音三连检：试听/语音设置/权限","去排查","openSoundHelp()")+
-  setRow("家长 PIN",S.pinHash?"兑换、物品、备份都要 PIN":"请家长先设置，不要让孩子先设",
-   S.pinHash?"管理":"设置","openPinManage()")+
-  '</div>';
  return html;}
 function mineAbout(){
- var html='<div class="card"><h3>同步英语</h3>'+
-  '<p class="small muted">安装包版本 <b>'+REAL_APP_VERSION+'</b> · 页面版本 <b>'+
-  PAGE_VERSION+'</b></p>'+
-  '<p class="small muted">双身份：同步教材（七到九年级）+ 零基础（14 册 94 课 828 句，'+
-  '故事/快捷句/词句库/语法）。进度、考试、错题、金币钱包、物品库两身份各一份；'+
-  '周打卡共用（自然周学满 2 天）。八下教材：人教版 2025年10月第1版，'+
-  'ISBN 978-7-107-38945-0。8 单元目录、458 词、Unit 1 完整课已装；'+
-  '其余单元课文和七/九年级内容待补齐，不拿别的内容冒充。</p>'+
-  '<p class="small muted">更新源已接入（手动点检查更新才联网，流量先问）；'+
-  '语音包按单元/口音可选下载；离线识别包约 39.3MB，全年级共用只下一次，'+
-  '下好后跟读断网也能评分。当前识别包：'+esc(asrPackLabel())+'。</p>'+
-  setRow("离线包","语音包和离线识别包在这里选下","查看","go('packs')")+
+ var html='<div class="card"><h3>更新与离线包</h3>'+
+  setRow("检查更新","手动点才检查，流量先问，不偷偷下载",
+   "安装包 "+REAL_APP_VERSION+" · 页面 "+PAGE_VERSION,"checkUpdate()")+
+  setRow("离线包","语音包、补录包和离线识别包在这里选下","查看","go('packs')")+
+  setRow("离线识别包","跟读断网评分，全年级共用只下一次",esc(asrPackLabel()),"go('packs')")+
   '</div>';
- html+='<div class="tiny muted" style="text-align:center">朗读优先已下载的离线语音包，'+
-  '没下包回退系统女声；跟读优先离线识别，没下识别包会引导下载。</div>';
+ html+='<div class="card"><h3>备份与家长</h3>'+
+  '<p class="small muted">自动备份留上一版和最近 3 天；导出备份换手机导入。'+
+  '两身份进度、双钱包都在备份里，备份不含 PIN。</p>'+
+  '<div class="btngrid">'+
+  '<button class="btn sm primary" onclick="parentGate(exportBackup)">导出备份</button>'+
+  '<button class="btn sm ghost" onclick="go(\'backup\')">导入 / 自动备份</button></div>'+
+  setRow("家长 PIN（可选）",S.pinHash?"兑换、物品、备份、删包、更新都要 PIN":"没设学习全正常；家长功能触发时再设，别让孩子先设",
+   S.pinHash?"管理":"设置","openPinManage()")+
+  setRow("声音排查","没声音三连检：试听/语音设置/权限","去排查","openSoundHelp()")+
+  '</div>';
+ html+='<div class="card"><h3>页面修复（少用）</h3>'+
+  setRow("回退上一版页面","页面更新有问题时退回上一版，进度不动","回退",
+   "restorePrevHotPage()")+
+  setRow("恢复出厂页面","清掉热更新页回到内置页面，进度不动","恢复",
+   "restoreFactoryPage()")+'</div>';
+ html+='<div class="card"><h3>关于同步英语</h3>'+
+  '<p class="small muted">安装包 <b>'+REAL_APP_VERSION+'</b> · 页面 <b>'+PAGE_VERSION+
+  '</b>。同步教材（七到九年级）+ 零基础（14 册 94 课），进度金币两身份各一份，'+
+  '周打卡共用。八下：人教版 2025年10月第1版，ISBN 978-7-107-38945-0，'+
+  'Unit 1 完整课已装，其余单元待补齐不冒充。</p></div>';
  return html;}
 function pickSetting(key){
  var opts={
@@ -4947,8 +5204,9 @@ function pickSetting(key){
   rate:[[0.5,"0.5x 慢"],[0.8,"0.8x"],[1,"1x 原速"],[1.5,"1.5x 快"],[2,"2x"]],
   slowRate:[[0.2,"0.2× 最慢"],[0.4,"0.4×"],[0.6,"0.6×"],[0.8,"0.8×"]],
   fs:[["n","标准"],["l","大"],["xl","特大"]],
-  accent:[["gb","英式"],["us","美式"]]}[key];
- var titles={dailyGoal:"每日目标",theme:"外观",rate:"默认语速",slowRate:"慢速倍率",fs:"字大小",
+  accent:[["gb","英式"],["us","美式"]],
+  schoolUnit:[[1,"Unit 1"],[2,"Unit 2"],[3,"Unit 3"],[4,"Unit 4"],[5,"Unit 5"],[6,"Unit 6"],[7,"Unit 7"],[8,"Unit 8"]]}[key];
+ var titles={dailyGoal:"每日目标",theme:"外观",rate:"默认语速",slowRate:"慢速倍率",fs:"字大小",schoolUnit:"学校当前单元",
   accent:"系统语音口音"};
  var cur=key==="theme"?S.theme:S.settings[key];
  var html='<h2>'+titles[key]+'</h2>'+opts.map(function(o){
@@ -4964,6 +5222,7 @@ function applySetting(key,val){ /* 原地更新，不整页重绘不抖 */
   else if(key==="slowRate"){
    S.settings.slowRate=[0.2,0.4,0.6,0.8].indexOf(parseFloat(val))>=0?parseFloat(val):0.8;}
   else if(key==="fs"){S.settings.fs=val;applyFs();}
+  else if(key==="schoolUnit"){S.settings.schoolUnit=clampInt(val,1,8,1);}
   else if(key==="accent"){S.settings.accent=val;
    try{if(window.TBNative&&TBNative.setAccent)TBNative.setAccent(val);}catch(e){}}
   save();}
@@ -4972,13 +5231,19 @@ function applySetting(key,val){ /* 原地更新，不整页重绘不抖 */
   fs:S.settings.fs==="xl"?"特大":S.settings.fs==="l"?"大":"标准",
   theme:S.theme==="system"?"跟随系统":S.theme==="dark"?"深色":"浅色",
   rate:S.settings.rate+"x",slowRate:S.settings.slowRate+"×",
-  accent:S.settings.accent==="us"?"美式":"英式"};
+  accent:S.settings.accent==="us"?"美式":"英式",schoolUnit:"Unit "+(S.settings.schoolUnit||1)};
  var el=document.getElementById("val-"+key);
  if(el)el.textContent=labels[key];
  toast("已保存");}
-function setAccentUi(a){S.settings.accent=a==="us"?"us":"gb";save();
+function setAccentUi(a){stopSpeak();zhVoiceMissing=false;zhMissingToasted=false;
+ S.settings.accent=a==="us"?"us":"gb";save();
  try{if(window.TBNative&&TBNative.setAccent)TBNative.setAccent(S.settings.accent);}catch(e){}
  render();toast(S.settings.accent==="us"?"已切美音":"已切英音");}
+function toggleOnlyWifi(){parentGate(function(){
+ S.settings.onlyWifi=!S.settings.onlyWifi;S.settings.wifiMigrated=true;save();
+ var el=document.getElementById("val-onlyWifi");
+ if(el)el.textContent=S.settings.onlyWifi?"开":"关";
+ toast(S.settings.onlyWifi?"已开仅 Wi-Fi":"已关：流量先问，确认就下");});}
 function toggleSetting(key){
  S.settings[key]=!S.settings[key];save();
  var el=document.getElementById("val-"+key);
@@ -5069,7 +5334,7 @@ function deleteShopItem(id){
    W().shop=W().shop.filter(function(i){return i.id!==id;});save();closeModal();render();
    toast("已删除");});});}
 function redeem(itemId){
- if(!S.pinHash){toast("请家长先设置 PIN，再兑换");openSetPin(null,true);return;}
+ if(!S.pinHash){toast("请家长先设置 PIN，再兑换");openSetPin(null);return;}
  var item=W().shop.filter(function(i){return i.id===itemId;})[0];if(!item)return;
  var pendingSum=W().redemptions.filter(function(r){return r.status==="pending";})
   .reduce(function(a,r){return a+r.price;},0);
@@ -5167,8 +5432,7 @@ function checkPin(pin){
   save();return true;}
  toast("PIN 不对，请家长再输一次");pinFail();return false;}
 function parentGate(action){
- if(!S.pinHash){toast("请家长先设置 PIN");
-  openSetPin(function(){toast("PIN 已设好，请再点一次刚才的操作");},true);return;}
+ if(!S.pinHash){openSetPin(function(pin){if(action)action(pin);});return;}
  window.__gateAction=action;
  openModal('<h2>家长确认</h2><p class="muted small">这一步要家长输 PIN。</p>'+
   '<input id="pin1" type="password" inputmode="numeric" data-noswipe placeholder="家长 PIN">'+
@@ -5181,12 +5445,11 @@ function verifyGate(){
  var a=window.__gateAction;window.__gateAction=null;closeModal();if(a)a(pin);}
 function openSetPin(after,forced){
  window.__afterPin=after||null;
- openModal('<h2>家长先设置 PIN</h2><p class="muted small">请家长来设置，不要让孩子先设。PIN 至少 6 位数字，兑换核销、添加物品、导入导出都要用它。设置后会给一个恢复码，请家长抄下来收好。</p>'+
+ openModal('<h2>家长设置 PIN（可选）</h2><p class="muted small">PIN 不强制：没设时学习全正常。这一步是家长功能（兑换核销、导入导出、删包、更新），要用 PIN 才请家长来设。注意：如果孩子先设了 PIN，孩子就知道 PIN，能自己兑换和改家长设置，所以请家长本人设置、不要告诉孩子。PIN 至少 6 位数字，设置后会给一个恢复码，请家长抄下来收好。</p>'+
   '<input id="pin1" type="password" inputmode="numeric" data-noswipe placeholder="设置 PIN（6 位以上数字）">'+
   '<input id="pin2" type="password" inputmode="numeric" data-noswipe placeholder="再输一次" style="margin-top:9px">'+
   '<button class="btn primary" style="width:100%;margin-top:13px" onclick="doSetPin()">设置 PIN</button>'+
-  (forced?"":'<button class="btn ghost" style="width:100%;margin-top:9px" onclick="closeModal()">取消</button>'),
-  forced);}
+  '<button class="btn ghost" style="width:100%;margin-top:9px" onclick="closeModal()">先不设，取消</button>');}
 function weakPin(p){
  if(!/^\d{6,}$/.test(p))return true;
  if(/^(\d)\1+$/.test(p))return true;
@@ -5314,6 +5577,18 @@ function packUrls(file){
   if(b.charAt(b.length-1)!=="/")b+="/";
   bases.unshift(b);}
  return bases.map(function(base){return base+file;});}
+function rootUrls(file){ /* hot-index.html/update.json 在仓根目录，不在 packs/（真机404教训） */
+ var urls=["https://raw.githubusercontent.com/"+PACK_REPO+"/main/"+file,
+  "https://cdn.jsdelivr.net/gh/"+PACK_REPO+"@main/"+file];
+ if(S.settings.packBaseUrl){
+  var b=S.settings.packBaseUrl.replace(/packs\/?$/,"");
+  if(b.charAt(b.length-1)!=="/")b+="/";
+  urls.unshift(b+file);}
+ return urls;}
+function updatePartUrls(part,kind){
+ if(part&&part.urls&&part.urls.length)return part.urls;
+ if(!part||!part.file)return [];
+ return kind==="hot"?rootUrls(part.file):packUrls(part.file);}
 function installedPacks(){
  var map={};
  try{
@@ -5326,22 +5601,24 @@ function installedPacks(){
  return map;}
 function voiceSourceLabel(){
  var inst=installedPacks(),accent=S.settings.accent;
- var has=Object.keys(inst).some(function(k){
-  return inst[k].accent===accent;});
- if(has)return "离线语音包（"+(accent==="us"?"美音":"英音")+
-  " · Opus 64kbps，缺句回退系统女声）";
+ var mine=PACK_CATALOG.filter(function(c){return c.accent===accent;});
+ var got=mine.filter(function(c){return inst[c.packId];}).length;
+ if(got)return "离线语音包 "+got+"/"+mine.length+"（"+(accent==="us"?"美音 Aria":"英音 Hollie")+
+  " · Opus 64kbps，没下包的句回退同口音系统女声）";
  return "系统女声（还没下"+(accent==="us"?"美音":"英音")+"包，下载后自动用离线包）";}
 function confirmNet(size,label,onOk){
  var net=netType();
  if(net==="none"){toast("现在没网，连上网再下载");return;}
  if(S.settings.onlyWifi&&net!=="wifi"){
   confirmModal("已开仅 Wi-Fi 下载",
-   "现在用的是流量，设置里开了仅 Wi-Fi 下载，所以先不下。"+
-   "连 Wi-Fi 再下，或者去设置关掉仅 Wi-Fi。","知道了",function(){closeModal();});
+   label+" 大小约 "+fmtSize(size)+"。现在用流量，家长输 PIN 可这一次用流量下。",
+   "家长确认用流量",function(){parentGate(function(){
+    confirmModal("用流量下载？",label+" 大小约 "+fmtSize(size)+"，确认？",
+     "用流量下载",function(){closeModal();onOk();});});});
   return;}
  if(net==="mobile"){
   confirmModal("用流量下载？",
-   label+" 大小 "+fmtSize(size)+"。现在用手机流量，确认要下载吗？",
+   label+" 大小约 "+fmtSize(size)+"。现在用手机流量，确认要下载吗？",
    "用流量下载",function(){closeModal();onOk();});
   return;}
  onOk();}
@@ -5444,6 +5721,7 @@ window.__dlDone=function(id,ok,msg){
   processDlQueue();render();return;}
  try{
   if(job.kind==="pack"&&ok){
+   zhVoiceMissing=false;zhMissingToasted=false;
    S.packs[job.packId]={version:job.version,count:job.count,
     accent:job.accent,unit:job.unit||1,identity:job.identity||"",
     book:job.book||""};
@@ -5457,15 +5735,25 @@ function cancelDl(id){
  var queued=dlQueue.filter(function(j){return j.id===id;})[0];
  if(queued){dlQueue=dlQueue.filter(function(j){return j.id!==id;});
   toast("已取消排队下载");render();return;}
- if(dlActive&&dlActive.id===id)cancelNativeDl(dlActive);
- toast("已取消，断点保留，下次续传");}
+ if(dlActive&&dlActive.id===id){dlActive.stage="正在取消…";cancelNativeDl(dlActive);
+  toast("正在取消，等原生确认停下（断点保留）");render();}}
 function packLabel(cat){
  if(cat.identity==="zero"){
   if(cat.book==="zh")return "零基础中文语音包";
+  if(cat.book==="extra")return "补录包（数字/音标例词/弱读/零基础缺句）"+(cat.accent==="us"?"美音":"英音");
   if(cat.book==="story")return "零基础故事"+(cat.accent==="us"?"美音":"英音")+"语音包";
   return "零基础 "+cat.book+" "+(cat.accent==="us"?"美音":"英音")+"语音包";}
  return "Unit "+cat.unit+" "+(cat.accent==="us"?"美音":"英音")+"语音包";}
 function downloadPackUi(packId){
+ var cat=PACK_CATALOG.filter(function(c){return c.packId===packId;})[0];
+ if(!cat)return;
+ var _inst=installedPacks()[packId];
+ if(_inst&&_inst.version>=cat.version){
+  confirmModal("已生效","这个包已经下好生效了，重新下载白费约 "+fmtSize(cat.size)+
+   " 流量。包坏了才重下。","包坏了，重新下载",function(){
+   closeModal();downloadPackUiForce(packId);});return;}
+ downloadPackUiForce(packId);}
+function downloadPackUiForce(packId){
  var cat=PACK_CATALOG.filter(function(c){return c.packId===packId;})[0];
  if(!cat)return;
  if(!window.TBNative||!TBNative.downloadPack){
@@ -5476,14 +5764,17 @@ function downloadPackUi(packId){
    accent:cat.accent,unit:cat.unit||1,identity:cat.identity||"",
    book:cat.book||""});});}
 function setPackAccent(a){packAccent=a==="us"?"us":"gb";render();}
-function selectAllPackAccent(a,on,identity){PACK_CATALOG.forEach(function(c){
- if(c.accent===a&&(!identity||(c.identity||"textbook")===identity))
-  packSel[c.packId]=!!on;});render();}
+function selectAllPackAccent(a,on,identity){var inst=installedPacks();
+ PACK_CATALOG.forEach(function(c){
+  if(c.accent===a&&(!identity||(c.identity||"textbook")===identity))
+   packSel[c.packId]=on?!inst[c.packId]:false;});render();}
 function downloadSelectedPacks(accent,identity){
  var ids=Object.keys(packSel).filter(function(k){return packSel[k];});
  if(!ids.length){toast("先勾选要下载的语音包");return;}
- var cats=PACK_CATALOG.filter(function(c){return ids.indexOf(c.packId)>=0&&
+ var _inst2=installedPacks();
+ var cats=PACK_CATALOG.filter(function(c){return ids.indexOf(c.packId)>=0&&!_inst2[c.packId]&&
   (!accent||c.accent===accent)&&(!identity||(c.identity||"textbook")===identity);});
+ if(!cats.length){toast("选的都已生效，不用重复下载费流量");return;}
  var total=cats.reduce(function(a,c){return a+c.size;},0);
  if(!window.TBNative||!TBNative.downloadPack){
   toast("浏览器预览不能下载语音包，手机 App 里可以");return;}
@@ -5494,25 +5785,25 @@ function downloadSelectedPacks(accent,identity){
     accent:cat.accent,unit:cat.unit||1,identity:cat.identity||"",
     book:cat.book||""});});
   packSel={};});}
-function deletePackUi(packId){
+function deletePackUi(packId){parentGate(function(){
  confirmModal("删除语音包","删掉这个语音包？学习进度、金币、错题都不删，"+
   "朗读会回退系统女声。","删除",function(){
   closeModal();
   var ok=false;
   try{ok=!!(window.TBNative&&TBNative.deletePack(packId));}catch(e){}
-  delete S.packs[packId];save();
-  toast(ok?"语音包已删除":"删除失败");
-  render();});}
+  if(ok){delete S.packs[packId];save();}
+  toast(ok?"语音包已删除":"删除没成功，包还在");
+  render();});});}
 function clearPackPart(packId){
  confirmModal("清下载断点","下载一直失败时清掉断点再下。已装好的包和进度都不动。",
   "清断点",function(){
   closeModal();var ok=false;
   try{ok=!!(window.TBNative&&TBNative.deletePack(packId));}catch(e){}
   toast(ok?"断点已清，重新点下载":"清断点没成功");render();});}
-function importPackUi(){
+function importPackUi(){parentGate(function(){
  if(!window.TBNative||!TBNative.importPack){
   toast("浏览器预览不能导入，手机 App 里可以");return;}
- queueDownload({kind:"import",accent:S.settings.accent,unit:1});}
+ queueDownload({kind:"import",accent:S.settings.accent,unit:1});});}
 function editPackBase(){
  parentGate(function(){editPackBaseInner();});}
 function editPackBaseInner(){
@@ -5648,14 +5939,17 @@ function viewPacks(){
   if(!cat)return;
   html+=packRow(cat,"Unit "+u.n+" · "+(pa==="us"?"美音 Aria":"英音 Hollie"),
    "（含中文轨"+(u.n===1?"和对话角色声":"")+"）");});
+ var extraCat=PACK_CATALOG.filter(function(c){return c.book==="extra"&&c.accent===pa;})[0];
+ if(extraCat)html+=packRow(extraCat,"补录包 · 数字/音标例词/弱读/缺句","（两身份共用，下一次）");
  html+='</div>';
  html+='<div class="card"><h3>语音包（零基础 · 按册选下 · '+(pa==="us"?"美音":"英音")+'）</h3>'+
   '<div class="small muted">B0–B13 每册一个包（约 0.3–1.7MB），学哪册下哪册；'+
-  '故事包是角色声台词。缺的少数句走系统女声兜底，不会没声。</div>'+
+  '故事包目前是主女声台词（角色声待补）。补录包含数字、音标例词、弱读形和零基础缺句，两身份共用。</div>'+
   selBar("zero");
  PACK_CATALOG.filter(function(c){
-  return c.identity==="zero"&&c.accent===pa;}).forEach(function(cat){
-  var title=cat.book==="story"?"故事包 · 角色声"
+  return (c.identity==="zero"||c.identity==="both")&&c.accent===pa;}).forEach(function(cat){
+  var title=cat.book==="extra"?"补录包 · 数字/音标/弱读/缺句"
+   :cat.book==="story"?"故事包 · 主女声（角色声待补）"
    :cat.book+" · "+(typeof nbBookTitle==="function"?nbBookTitle(cat.book):"");
   html+=packRow(cat,title+" · "+(pa==="us"?"美音":"英音"),
    cat.book==="story"?"（故事/快捷/词句库句）":"");});
@@ -5684,11 +5978,11 @@ function updateUrls(){
   if(base.charAt(base.length-1)!=="/")base+="/";
   urls.unshift(base+"update.json");}
  return urls;}
-function validUpdatePart(part){
+function validUpdatePart(part,kind){
  if(!part||typeof part!=="object")return false;
  if(!/^[0-9a-f]{64}$/i.test(String(part.sha256||"")))return false;
  if(!(parseInt(part.size,10)>0))return false;
- var urls=part.urls&&part.urls.length?part.urls:(part.file?packUrls(part.file):[]);
+ var urls=updatePartUrls(part,kind);
  return urls.length>0&&urls.every(function(u){return /^https:\/\//.test(u);});}
 function checkUpdate(){
  if(dlActive){toast("正在下载，下载完再检查更新");return;}
@@ -5741,8 +6035,8 @@ window.__httpDone=function(id,ok,text){
   ' · 页面版本 '+PAGE_VERSION+'<br>线上版本：安装包 '+(onlineApp||"—")+
   ' · 页面 '+(onlinePage||"—")+'</p>';
  var hot=info.hot,apk=info.apk;
- if(((hot&&onlinePage&&verCmp(onlinePage,PAGE_VERSION)>0&&!validUpdatePart(hot))||
-     (apk&&info.appVersionCode>APP_VERSION_CODE&&!validUpdatePart(apk)))){
+ if(((hot&&onlinePage&&verCmp(onlinePage,PAGE_VERSION)>0&&!validUpdatePart(hot,'hot'))||
+     (apk&&info.appVersionCode>APP_VERSION_CODE&&!validUpdatePart(apk,'apk')))){
   openModal(head+'<p>版本清单缺校验值（sha256/大小），为安全已保留旧版本，'+
    '不下载。稍后再检查，或联系家长。</p>'+
    '<button class="btn primary" style="width:100%" onclick="closeModal()">知道了</button>');
@@ -5773,13 +6067,14 @@ window.__httpDone=function(id,ok,text){
   openModal(head+'<p>已是最新版本，不用更新。</p>'+
     '<button class="btn primary" style="width:100%" onclick="closeModal()">知道了</button>');
   }};
-function startUpdateDownload(){
+function startUpdateDownload(){parentGate(startUpdateDownloadInner);}
+function startUpdateDownloadInner(){
  var p=window.__pendingUpdate;if(!p)return;
  if(!window.TBNative||typeof TBNative.downloadUpdate!=="function"){
   toast("这版安装包不支持在线更新，先手动装新版");return;}
  var part=p.kind==="hot"?p.info.hot:p.info.apk;
- if(!validUpdatePart(part)){toast("版本清单缺校验值，已保留旧版本");return;}
- var urls=part.urls&&part.urls.length?part.urls:packUrls(part.file||"");
+ if(!validUpdatePart(part,p.kind)){toast("版本清单缺校验值，已保留旧版本");return;}
+ var urls=updatePartUrls(part,p.kind);
  confirmNet(part.size,p.kind==="hot"?"页面更新":"新版安装包",function(){
   openModal('<h2>'+(p.kind==="hot"?"下载页面更新":"下载新版")+'</h2>'+
    '<div class="progress"><i id="upd-bar" style="width:0%"></i></div>'+
@@ -5792,7 +6087,7 @@ function startUpdateDownload(){
     if(!ok){
      openModal('<h2>更新没成功</h2><p class="muted small">'+esc(msg)+
       '<br>旧版本照常能用，断点保留，可重试。</p>'+
-      '<button class="btn primary" style="width:100%" onclick="startUpdateDownload()">重试</button>'+
+      '<button class="btn primary" style="width:100%" onclick="window.__pendingUpdate=null;checkUpdate()">重新检查再下载</button>'+
       '<button class="btn ghost" style="width:100%;margin-top:9px" onclick="closeModal()">关闭</button>');
      return;}
     if(p.kind==="hot"){
@@ -5811,11 +6106,12 @@ function cancelUpdateDownload(){
   .forEach(function(j){cancelDl(j.id);});
  if(dlActive&&dlActive.kind==="update")cancelDl(dlActive.id);
  closeModal();}
-function installApkUi(){
+function installApkUi(){parentGate(installApkInner);}
+function installApkInner(){
  var msg="";
  try{msg=TBNative.installApk()||"";}catch(e){msg="打开安装界面失败";}
  if(msg)toast(msg);else closeModal();}
-function restorePrevHotPage(){
+function restorePrevHotPage(){parentGate(function(){
  confirmModal("回退上一版页面","退回上一版热更新页面？学习进度、金币、语音包都不动。",
   "回退",function(){
   closeModal();
@@ -5825,12 +6121,12 @@ function restorePrevHotPage(){
     if(TBNative.requestRollback("manual"))return;
     toast("没有上一版页面可退回");return;}
    toast("这版安装包不支持回退上一版，可用恢复出厂页面");
-  }catch(e){toast("回退没成功，可用恢复出厂页面");}});}
-function restoreFactoryPage(){
+  }catch(e){toast("回退没成功，可用恢复出厂页面");}});});}
+function restoreFactoryPage(){parentGate(function(){
  confirmModal("恢复出厂页面","清掉下载的页面更新，回到 App 内置页面？"+
   "学习进度、金币、语音包都不动。","恢复",function(){
   closeModal();
-  try{TBNative.clearHotAndReload();}catch(e){toast("浏览器预览没有热更新页");}});}
+  try{TBNative.clearHotAndReload();}catch(e){toast("浏览器预览没有热更新页");}});});}
 
 /* ---------- 备份 ---------- */
 function viewBackup(){
@@ -5913,7 +6209,7 @@ function importBackupFile(){
   catch(e){delete pendingFile[id];}}
  toast("请在备份页点「导入备份」选文件，或粘贴文字导入");}
 function applyImport(text){
- if(!S.pinHash){toast("请家长先设置 PIN，再导入备份");openSetPin(null,true);return;}
+ if(!S.pinHash){toast("请家长先设置 PIN，再导入备份");openSetPin(null);return;}
  var parsed;
  try{parsed=JSON.parse(text);}catch(e){toast("导入失败：这不是有效的备份");return;}
  if(!isObj(parsed)||!isObj(parsed._backup)||
@@ -5969,9 +6265,11 @@ function importBackupText(){
 /* ---------- 主题 ---------- */
 function applyFs(){
  var zoom=S.settings.fs==="xl"?1.25:S.settings.fs==="l"?1.12:1;
- document.body.style.zoom=""; /* 只放大内容区，顶栏/底栏不放大防溢出 */
+ document.body.style.zoom="";
  var app=document.getElementById("app");
  if(app)app.style.zoom=zoom;
+ var mr=document.getElementById("modal-root");if(mr)mr.style.zoom=zoom;
+ document.documentElement.setAttribute("data-fs",S.settings.fs||"n");
  document.body.classList.toggle("no-ipa",!S.settings.showIpa);}
 function effectiveDark(){
  return S.theme==="dark"||(S.theme==="system"&&window.matchMedia&&
@@ -6253,25 +6551,29 @@ function nbSentCardHtml(s){
  html+='<span class="pill green">'+esc(s.src||"零基础")+'</span>';
  if(s.who)html+=' <span class="pill">'+esc(s.who)+'</span>';
  html+='<div class="en'+(covered?" covered-en":"")+'" style="margin-top:8px;font-size:23px">'+
-  nbTapWordsHtml(s)+'</div>';
+  richSentHtml(s)+'</div>';
  html+='<div id="nb-word-note" class="small" style="color:var(--brand-d);min-height:18px"></div>';
  html+='<div class="ipa">'+esc(nbIpaOf(s))+'</div>';
  html+=zhHtml(s.id,s.zh);
  html+=triRow(s.en,s.id);
  html+='<div class="row" style="margin-top:9px;gap:8px">'+
-  '<button class="btn sm ghost grow" onclick="event.stopPropagation();nbToggleCover(\''+s.id+'\')">'+
+  '<button class="btn sm ghost grow" onclick="event.stopPropagation();nbToggleCover(\''+s.id+'\',this)">'+
   (covered?"显示英文":"遮盖英文回忆")+'</button>'+
   '<button class="iconbtn'+(isFav("sent",s.id)?" on":"")+
-  '" onclick="event.stopPropagation();toggleFav(\'sent\',\''+s.id+'\')" aria-label="收藏">'+
+  '" onclick="event.stopPropagation();toggleFav(\'sent\',\''+s.id+'\',this)" data-fav="sent:'+s.id+'" aria-label="收藏">'+
   (isFav("sent",s.id)?"★":"☆")+'</button>'+
-  '<button class="btn sm ghost" onclick="event.stopPropagation();markHard(\''+s.id+'\')">标记不熟</button></div>';
- html+='<div class="srsrow"><button class="again" onclick="event.stopPropagation();gradeSent(\''+s.id+'\',\'again\')">忘了</button>'+
-  '<button onclick="event.stopPropagation();gradeSent(\''+s.id+'\',\'hard\')">模糊</button>'+
-  '<button class="good" onclick="event.stopPropagation();gradeSent(\''+s.id+'\',\'good\')">记得</button></div>';
+  '<button class="btn sm ghost" onclick="event.stopPropagation();markHard(\''+s.id+'\',this)">标记不熟</button></div>';
+ html+='<div class="srsrow"><button class="again" onclick="event.stopPropagation();gradeSent(\''+s.id+'\',\'again\',this)">忘了</button>'+
+  '<button onclick="event.stopPropagation();gradeSent(\''+s.id+'\',\'hard\',this)">模糊</button>'+
+  '<button class="good" onclick="event.stopPropagation();gradeSent(\''+s.id+'\',\'good\',this)">记得</button></div>';
  html+='<div id="score-'+s.id+'"></div></div>';
  return html;
 }
-function nbToggleCover(id){nbCover[id]=!nbCover[id];render();}
+function nbToggleCover(id,btn){nbCover[id]=!nbCover[id];
+ var card=btn?btn.closest(".sent"):null;
+ if(card){var en=card.querySelector(".en");
+  if(en)en.classList.toggle("covered-en",!!nbCover[id]);
+  btn.textContent=nbCover[id]?"显示英文":"遮盖英文回忆";}}
 
 /* ---------- 零基础今日 ---------- */
 function nbHeroHeadHtml(unitText){
@@ -6302,7 +6604,7 @@ function nbHeroHtml(){
    '<div><span class="flowpill">○ 听→读→说→写→练→复 · ≥80解锁</span></div>'+
    '<div class="hero-btns"><button class="hero-mainbtn" onclick="nbOpenLesson(\''+(cur?cur.lesson.id:"")+'\')">'+
    ICONS.play.replace("<svg",'<svg width="17" height="17"')+' 开始练习 ›</button>'+
-   '<button class="hero-subbtn" onclick="libSeg=\'text\';go(\'lib\',true)">课文库</button></div>';
+   '<button class="hero-subbtn" onclick="scrollCourseStrip()">14 册 ›</button></div>';
  }else if(carouselIdx===1){
   cls="hero-review";
   body='<div class="hero-unitno">到期复习</div>'+
@@ -6335,9 +6637,9 @@ function nbViewToday(){
    :st==="doing"?'<span class="pill goldp st">进行中 ›</span>':'<span class="pill st">待完成 ›</span>';
   return '<button class="task" onclick="'+target+'"><span class="ic">'+ICONS[icon]+'</span>'+
    '<span class="grow"><b>'+title+'</b><span class="sub">'+sub+'</span></span>'+pill+'</button>';}
- var html=nbHeroHtml()+dotsHtml();
- html+='<div class="today-head"><h2>今天六件事</h2><span class="meta">已完成 '+doneN+'/6 · '+
-  esc(weekStatusText())+' · 今日金币 '+fmtCoin(coinsTodayCap())+'/60</span></div>';
+ var html=nbHeroHtml()+dotsHtml()+zeroCourseStrip();
+ html+='<div class="today-head"><h2>今天六件事</h2><span class="meta">'+doneN+'/6'+
+  ' · 本周 '+weekInfo().days+'/2 天 · 金币 '+fmtCoin(coinsTodayCap())+'/60</span></div>';
  html+='<div class="card tasklist">'+
   taskRow("listen","listen","听 · 磨耳朵","随身听连播本课 / 听音选意思","openListen('today')")+
   taskRow("read","book","读 · 逐句读",cur?("读《"+esc(cur.lesson.title)+"》"):"","nbOpenCurrentLesson()")+
@@ -6395,8 +6697,7 @@ function nbViewLib(){
  }
  html+='<div class="toolbar"><button class="btn sm primary" onclick="'+
   (isWord?"nbListenLibWords()":"nbListenLib()")+'">'+ICONS.play+
-  (isWord?" 连听单词":" 连听本类")+'</button>'+
-  '<button class="btn sm ghost" onclick="go(\'ipa\')">48 音标表</button></div>';
+  (isWord?" 连听单词":" 连听本类")+'</button></div>';
  html+='<div id="nb-lib-list">'+nbLibListHtml()+'</div>';
  return html;
 }
@@ -6424,11 +6725,11 @@ function nbLibListHtml(){
     return '<div class="word"><button class="grow" style="text-align:left" onclick="speakWord(\''+w.id+'\')">'+
      '<span class="en">'+esc(w.en)+'</span> <span class="ipa">'+esc(w.ipa)+'</span> '+
      '<b class="small">'+esc(w.zh)+'</b></button>'+
-     '<button class="iconbtn'+(isFav("word",w.id)?" on":"")+'" onclick="toggleFav(\'word\',\''+w.id+'\')" aria-label="收藏">'+
+     '<button class="iconbtn'+(isFav("word",w.id)?" on":"")+'" onclick="toggleFav(\'word\',\''+w.id+'\',this)" data-fav="word:'+w.id+'" aria-label="收藏">'+
      (isFav("word",w.id)?"★":"☆")+'</button>'+
      '<button class="iconbtn" style="width:auto;padding:0 8px;font-size:11px;font-weight:700" '+
      'onclick="speakWordSlow(\''+w.id+'\')">慢速 '+slowRate()+'×</button>'+
-     '<button class="iconbtn" onclick="markHardWord(\''+w.id+'\')" aria-label="标记不熟">!</button></div>';
+     '<button class="iconbtn" onclick="markHardWord(\''+w.id+'\',this)" aria-label="标记不熟">!</button></div>';
    }).join("");
   if(words.length>150)html+='<div class="small muted" style="margin-top:8px">先显示前 150 个，用搜索找后面的。</div>';
   return html+'</div>';
@@ -6445,7 +6746,7 @@ function nbLibListHtml(){
  html+='<div class="card"><h3>本类清单（'+ids.length+' 句）</h3>'+
   ids.slice(0,120).map(function(id,i){
    var x=NB_SENT[id];
-   return '<button class="word" onclick="nbLibIdx='+i+';renderNbLibList();window.scrollTo(0,0)">'+
+   return '<button class="word" onclick="nbLibIdx='+i+';renderNbLibList()">'+
     '<span class="grow"><span class="en">'+esc(x.en)+'</span><br>'+
     '<span class="small muted">'+esc(x.zh)+'</span></span>'+
     (isFav("sent",id)?'<span class="pill goldp">★</span>':"")+'</button>';}).join("");
@@ -6456,8 +6757,19 @@ function nbLibMove(d){
  var n=nbLibIds().length;
  if(!n)return;
  nbLibIdx=(nbLibIdx+d+n)%n;
- renderNbLibList();window.scrollTo(0,0);
+ var el=document.getElementById("nb-lib-list"),y=window.scrollY||0;
+ if(el)el.style.minHeight=el.offsetHeight+"px";
+ renderNbLibList();
+ if(Math.abs((window.scrollY||0)-y)>1)window.scrollTo(0,y);
+ setTimeout(function(){if(el)el.style.minHeight="";},60);
 }
+function libMove(d,total){
+ libIdx=Math.max(0,Math.min(total-1,libIdx+d));
+ var el=document.getElementById("lib-list"),y=window.scrollY||0;
+ if(el)el.style.minHeight=el.offsetHeight+"px";
+ renderLibList();
+ if(Math.abs((window.scrollY||0)-y)>1)window.scrollTo(0,y);
+ setTimeout(function(){if(el)el.style.minHeight="";},60);}
 function nbLibTextHtml(){
  var html='<div class="nbbookgrid">'+NB.books.map(function(book){
   var passed=book.lessons.filter(function(l){return nbLessonPassed(l.id);}).length;
@@ -6559,7 +6871,7 @@ function nbViewLesson(){
    return '<div class="word"><button class="grow" style="text-align:left" onclick="speakWord(\''+w.id+'\')">'+
     '<span class="en">'+esc(w.en)+'</span> <span class="ipa">'+esc(w.ipa)+'</span> '+
     '<b class="small">'+esc(w.zh)+'</b></button>'+
-    '<button class="iconbtn'+(isFav("word",w.id)?" on":"")+'" onclick="toggleFav(\'word\',\''+w.id+'\')" aria-label="收藏">'+
+    '<button class="iconbtn'+(isFav("word",w.id)?" on":"")+'" onclick="toggleFav(\'word\',\''+w.id+'\',this)" data-fav="word:'+w.id+'" aria-label="收藏">'+
     (isFav("word",w.id)?"★":"☆")+'</button>'+
     '<button class="iconbtn" style="width:auto;padding:0 8px;font-size:11px;font-weight:700" '+
     'onclick="speakWordSlow(\''+w.id+'\')">慢速 '+slowRate()+'×</button></div>';
@@ -6643,7 +6955,7 @@ function nbViewStory(){
   var mine=nbStoryRole&&l.speaker===nbStoryRole;
   return '<div class="sent'+(mine?" mine":"")+'" onclick="speakSent(\''+s.id+'\',1)">'+
    '<span class="pill '+(mine?"goldp":"green")+'">'+esc(l.speaker||"")+(mine?"（你）":"")+'</span>'+
-   '<div class="en" style="margin-top:6px">'+nbTapWordsHtml(s)+'</div>'+
+   '<div class="en" style="margin-top:6px">'+richSentHtml(s)+'</div>'+
    '<div class="ipa">'+esc(nbIpaOf(s))+'</div>'+zhHtml(s.id,s.zh)+
    triRow(s.en,s.id)+'<div id="score-'+s.id+'"></div></div>';
  }).join("");
@@ -6654,7 +6966,8 @@ function nbViewStory(){
     return '<button class="chip" onclick="speakWord(\''+o.id+'\')">'+esc(w.en)+" "+esc(w.zh)+'</button>';
    }).join("")+'</div></div>';
  }
- html+='<button class="btn primary" style="width:100%;margin:12px 0" onclick="nbStartTool(\'storyQ\','+st.id+')">故事理解题（'+(st.questions||[]).length+' 题）</button>';
+ html+=difficultyCard(st.lines.map(function(l,i){return NB_SENT["nb-story-"+st.id+"-"+i];}).filter(Boolean),'这篇难在哪');
+ html+='<button class="btn primary" style="width:100%;margin:12px 0" onclick="nbStartTool(\'storyQ\','+st.id+')">读完了 · 故事理解题（'+(st.questions||[]).length+' 题）</button>';
  return html;
 }
 async function nbPlayStory(rolePlay){
@@ -6709,7 +7022,7 @@ function nbViewGrammar(){
  html+='<div class="card"><h3>例句</h3>'+(g.examples||[]).map(function(s,i){
   var o=NB_SENT["nb-gr-"+g.id+"-"+i];
   return '<div class="sent" style="box-shadow:none;border:1px solid var(--line)" onclick="speakSent(\''+o.id+'\',1)">'+
-   '<div class="en">'+nbTapWordsHtml(o)+'</div><div class="ipa">'+esc(nbIpaOf(o))+'</div>'+
+   '<div class="en">'+richSentHtml(o)+'</div><div class="ipa">'+esc(sentIpa(o.en))+'</div>'+
    zhHtml(o.id,o.zh)+triRow(o.en,o.id)+'</div>';
  }).join("")+'</div>';
  html+='<button class="btn primary" style="width:100%;margin:12px 0" onclick="nbStartTool(\'grammarOne\',\''+g.id+'\')">练这一讲（'+
@@ -6737,6 +7050,359 @@ function nbListenQuick(){
  listenPlayQueue("cats",q,"快捷句·"+g.title+"（"+q.length+" 句）");
 }
 
+
+/* ---------- 口语王借鉴：点词弹窗/生词标黄/难点橙词/阅读/拆解/互查 ---------- */
+var RICH_SENTS={},DICT_CACHE=null,BD_IDX=0,DICT_Q="";
+function dictEntries(){
+ if(DICT_CACHE)return DICT_CACHE;
+ var out=[],seen={};
+ allWords([1,2,3,4,5,6,7,8]).forEach(function(w){
+  var k=w.en.toLowerCase();if(seen[k])return;seen[k]=1;
+  out.push({id:w.id,en:w.en,ipa:w.ipa,zh:w.zh,unit:w.unit,src:"Unit "+w.unit+" 词表"});});
+ PHRASES.forEach(function(ph,i){out.push({id:"ph-u1-"+i,en:ph[0],ipa:"",zh:ph[1],unit:1,src:"Unit 1 短语"});});
+ if(typeof NB_READY!=="undefined"&&NB_READY&&typeof NB_WORD!=="undefined")
+  Object.keys(NB_WORD).forEach(function(id){var w=NB_WORD[id],k=String(w.en).toLowerCase();
+   if(seen[k])return;seen[k]=1;
+   out.push({id:id,en:w.en,ipa:w.ipa||"",zh:w.zh||"",unit:0,src:w.src||"零基础"});});
+ DICT_CACHE=out;return out;}
+function stemVariants(w){
+ var v=[w];
+ if(/ies$/.test(w))v.push(w.slice(0,-3)+"y");
+ if(/es$/.test(w))v.push(w.slice(0,-2));
+ if(/s$/.test(w))v.push(w.slice(0,-1));
+ if(/ing$/.test(w)){v.push(w.slice(0,-3));v.push(w.slice(0,-3)+"e");
+  if(w.length>4&&w[w.length-4]===w[w.length-5])v.push(w.slice(0,-4));}
+ if(/ed$/.test(w)){v.push(w.slice(0,-2));v.push(w.slice(0,-1));
+  if(w.length>3&&w[w.length-3]===w[w.length-4])v.push(w.slice(0,-3));}
+ if(/er$|est$/.test(w)){v.push(w.replace(/(er|est)$/,""));v.push(w.replace(/(er|est)$/,"e"));}
+ if(/ly$/.test(w))v.push(w.slice(0,-2));
+ return v;}
+function dictLookup(word){
+ var w=String(word||"").toLowerCase().replace(/[^a-z'-]/g,"");
+ if(!w)return null;
+ var entries=dictEntries(),vars=stemVariants(w);
+ for(var i=0;i<vars.length;i++)
+  for(var j=0;j<entries.length;j++)
+   if(entries[j].en.toLowerCase()===vars[i])return entries[j];
+ return null;}
+function posOf(entry,word){
+ var zh=entry?entry.zh:"";
+ var m=/^(n|v|adj|adv|pron|prep|conj|num|art|interj|aux|modal)\./.exec(zh);
+ if(m)return {n:"名词",v:"动词",adj:"形容词",adv:"副词",pron:"代词",prep:"介词",
+  conj:"连词",num:"数词",art:"冠词",interj:"感叹词",aux:"助动词",modal:"情态动词"}[m[1]];
+ var w=String(word||"").toLowerCase();
+ if(WEAK_FORMS[w])return "功能词（弱读）";
+ if(/ly$/.test(w))return "副词（词形）";
+ if(/tion|sion|ness|ment|ity$/.test(w))return "名词（词形）";
+ if(/ous|ful|less|ive|al$/.test(w))return "形容词（词形）";
+ if(/ing$|ed$/.test(w))return "动词形式（词形）";
+ return entry?"词表词":"生词";}
+function isHardWord(w){
+ return w.length>=9||/th|ch|sh|ph|ough|augh|tion|sion|ight|ious|eous/.test(w)||
+  (w.length>=8&&!!dictLookup(w));}
+var EXTRA_IPA={hobbies:"hɒbiz",people:"piːpl",relax:"rɪˈlæks",after:"ɑːftə",work:"wɜːk",school:"skuːl",help:"help",busy:"bɪzi",day:"deɪ",music:"mjuːzɪk",reading:"riːdɪŋ",books:"bʊks",family:"fæməli",time:"taɪm",free:"friː",important:"ɪmˈpɔːtnt",activities:"ækˈtɪvətiz",life:"laɪf",great:"ɡreɪt",beautiful:"bjuːtɪfl",difficult:"dɪfɪkəlt",first:"fɜːst",hours:"aʊəz",grandmother:"ɡrænmʌðə",guitar:"ɡɪˈtɑː",learn:"lɜːn",like:"laɪk",looks:"lʊks",make:"meɪk",makes:"meɪks",now:"naʊ",other:"ʌðə",others:"ʌðəz",over:"əʊvə",places:"pleɪsɪz",positive:"pɒzətɪv",postcards:"pəʊstkɑːdz",read:"riːd",show:"ʃəʊ",showed:"ʃəʊd",song:"sɒŋ",spend:"spend",stamps:"stæmps",start:"stɑːt",started:"stɑːtɪd",stay:"steɪ",swimming:"swɪmɪŋ",take:"teɪk",taught:"tɔːt",teach:"tiːtʃ",teaching:"tiːtʃɪŋ",tells:"telz",tennis:"tenɪs",those:"ðəʊz",together:"təˈɡeðə",told:"təʊld",travelling:"trævlɪŋ",well:"wel",what:"wɒt",when:"wen",while:"waɪl",why:"waɪ",with:"wɪð",write:"raɪt",writing:"raɪtɪŋ",how:"haʊ",keep:"kiːp",fit:"fɪt",get:"ɡet",give:"ɡɪv",go:"ɡəʊ",not:"nɒt",up:"ʌp",down:"daʊn",calm:"kɑːm",care:"keə",creative:"kriˈeɪtɪv",dad:"dæd",dream:"driːm",dreams:"driːmz",easily:"iːzəli",encourages:"ɪnˈkʌrɪdʒɪz",feel:"fiːl",find:"faɪnd",helps:"helps",into:"ɪntə",means:"miːnz",mobile:"məʊbaɪl",nature:"neɪtʃə",partners:"pɑːtnəz",perfect:"pɜːfɪkt",phone:"fəʊn",physical:"fɪzɪkl",prepare:"prɪˈpeə",safe:"seɪf",sign:"saɪn",skating:"skeɪtɪŋ",smell:"smel",about:"əˈbaʊt",amazing:"əˈmeɪzɪŋ",app:"æp",build:"bɪld",caves:"keɪvz",character:"kærəktə",coins:"kɔɪnz",collects:"kəˈlekts",communicate:"kəˈmjuːnɪkeɪt",connect:"kəˈnekt",cultures:"kʌltʃəz",difference:"dɪfrəns",different:"dɪfrənt",disaster:"dɪˈzɑːstə",disasters:"dɪˈzɑːstəz",during:"djʊərɪŋ",emotions:"ɪˈməʊʃnz",expects:"ɪkˈspekts",explore:"ɪkˈsplɔː",feelings:"fiːlɪŋz",happens:"hæpnz",helping:"helpɪŋ",instead:"ɪnˈsted",lives:"lɪvz",metre:"miːtə",once:"wʌns",practised:"præktɪst",practising:"præktɪsɪŋ",respect:"rɪˈspekt",saving:"seɪvɪŋ",strokes:"strəʊks",teenager:"tiːneɪdʒə",affect:"əˈfekt",hi:"haɪ",ice:"aɪs",off:"ɒf"};
+function sentIpa(en){
+ var toks=String(en||"").replace(/[’]/g,"'").split(/\s+/).filter(Boolean);
+ var parts=toks.map(function(tok,i){
+  var clean=tok.toLowerCase().replace(/[^a-z']/g,"");
+  var weak=WEAK_FORMS[clean];
+  if(weak){
+   var last=i===toks.length-1;
+   if(clean==="the"){var next=(toks[i+1]||"").toLowerCase();
+    return /^[aeiouh]/.test(next)?"ði":"ðə";}
+   if(last&&["can","for","to","of","and","from","at","as","am","are","was","were","have","has","do","does","will","shall","must","you","her","him","them","us","me","he","she","we","be","but","or","some","than","that","had"].indexOf(clean)>=0)
+    return weak[3];
+   return S.settings.accent==="us"?weak[1]:weak[0];}
+  var e=dictLookup(clean);
+  if(e&&e.ipa)return e.ipa.replace(/^\/|\/$/g,"");
+  if(EXTRA_IPA[clean])return EXTRA_IPA[clean];
+  if(typeof NB_WORD_IPA!=="undefined"&&NB_WORD_IPA[clean])return NB_WORD_IPA[clean];
+  return clean;});
+ return "/"+parts.join(" ")+"/";}
+function richSentHtml(s){
+ if(!s)return "";
+ if(s.id)RICH_SENTS[s.id]=s;
+ var toks=String(s.en||"").split(/\s+/).filter(Boolean);
+ return '<span class="tapwords">'+toks.map(function(tok,i){
+  var clean=tok.toLowerCase().replace(/[^a-z']/g,"");
+  var cls=[];
+  if(WEAK_FORMS[clean])cls.push("weakw");
+  if(clean&&dictLookup(clean))cls.push("neww");
+  if(clean&&isHardWord(clean))cls.push("hardw");
+  var next=(toks[i+1]||"").toLowerCase().replace(/[^a-z']/g,"");
+  return '<button class="'+cls.join(" ")+'" data-w="'+esc(clean)+'" data-raw="'+esc(tok)+
+   '" data-i="'+i+'" data-n="'+toks.length+'" data-next="'+esc(next)+
+   '" data-sid="'+esc(s.id||"")+'" onclick="openWordPopup(event,this)">'+esc(tok)+'</button>';
+ }).join(" ")+'</span>';}
+function weakContext(w,i,n,next){
+ var weak=WEAK_FORMS[w];if(!weak)return null;
+ if(n===1&&w==="a")return{ipa:"eɪ",tts:"A",note:"字母 A，强读"};
+ if(w==="the"){
+  if(/^[aeiou]/.test(next)||["hour","honest","heir"].indexOf(next)>=0)
+   return{ipa:"ði",tts:"thee",note:"the 后面元音，读 ði"};
+  return{ipa:"ðə",tts:"thuh",note:"句中弱读"};}
+ if(i===n-1&&["can","for","to","of","and","from","at","as","am","are","was","were","have","has","do","does","will","shall","must","you","her","him","them","us","me","he","she","we","be","but","or","some","than","that","had"].indexOf(w)>=0)
+  return{ipa:weak[3],tts:w,note:"句末强读"};
+ return{ipa:S.settings.accent==="us"?weak[1]:weak[0],tts:weak[2],note:"句中弱读"};}
+function findExample(word,sid){
+ if(sid&&RICH_SENTS[sid])return RICH_SENTS[sid];
+ var pool=LISTEN_SENTS.slice();
+ if(typeof NB_READY!=="undefined"&&NB_READY)pool=pool.concat(nbPoolSents());
+ for(var i=0;i<pool.length;i++)
+  if(new RegExp("\\b"+word+"\\b","i").test(pool[i].en))return pool[i];
+ return null;}
+function openWordPopup(ev,el){
+ if(ev)ev.stopPropagation();
+ var w=el.getAttribute("data-w"),sid=el.getAttribute("data-sid")||"";
+ var i=+el.getAttribute("data-i"),n=+el.getAttribute("data-n");
+ var next=el.getAttribute("data-next")||"";
+ showWordPopup(w,sid,weakContext(w,i,n,next));}
+function openWordPopupById(id){
+ var w=wordById(id);if(!w)return;
+ showWordPopup(w.en.toLowerCase(),"",null);}
+function showWordPopup(w,sid,weakCtx){
+ touchLearning("read");
+ var e=dictLookup(w),ex=findExample(w,sid);
+ var ipa=e&&e.ipa?e.ipa:(weakCtx?"/"+weakCtx.ipa+"/":"");
+ var zh=e?e.zh.replace(/^[a-z]+\.\s*/,""):"词表里还没收这个词，先听发音、看整句中文猜意思";
+ var favId=e?e.id:"";
+ var html='<h2 style="margin-bottom:2px">'+esc(w)+
+  (ipa?' <span class="ipa" style="font-size:16px">'+esc(ipa)+'</span>':"")+'</h2>'+
+  '<div class="small muted">'+esc(posOf(e,w))+(e?" · "+esc(e.src):"")+
+  (weakCtx?" · "+esc(weakCtx.note)+" /"+esc(weakCtx.ipa)+"/":"")+'</div>'+
+  '<p style="font-size:17px;margin:10px 0">'+esc(zh)+'</p>';
+ if(ex)html+='<div class="card" style="box-shadow:none;border:1px solid var(--line)">'+
+  '<div class="small muted">课程真实例句</div><div class="en">'+esc(ex.en)+'</div>'+
+  '<div class="ipa">'+esc(sentIpa(ex.en))+'</div><div class="zh">'+esc(ex.zh||"")+'</div>'+
+  '<button class="btn sm ghost" style="margin-top:8px" onclick="speakSent(\''+
+  esc(ex.id||"")+'\',1)">听整句</button></div>';
+ var tts=weakCtx?weakCtx.tts:w;
+ html+='<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">'+
+  '<button class="btn sm primary grow" onclick="speak(\''+esc(tts)+'\',0.92,1)">'+
+  (weakCtx?"听句中读法":"听原速")+'</button>'+
+  '<button class="btn sm ghost grow" onclick="speak(\''+esc(tts)+'\',slowRate(),1)">慢速 '+slowRate()+'×</button>'+
+  (weakCtx?'<button class="btn sm ghost grow" onclick="speak(\''+esc(w)+'\',0.92,1)">单独强读</button>':"")+
+  (favId?'<button class="btn sm ghost grow" onclick="toggleFav(\'word\',\''+esc(favId)+'\',this);this.textContent=isFav(\'word\',\''+esc(favId)+'\')?\'取消收藏\':\'收藏\'">'+(isFav("word",favId)?"取消收藏":"收藏")+'</button>':"")+
+  '</div><button class="btn ghost" style="width:100%;margin-top:9px" onclick="closeModal()">关闭</button>';
+ openModal(html);
+ speak(tts,0.92,1);}
+function difficultyCard(sents,title){
+ var hard={},weak={},longest=0;
+ (sents||[]).forEach(function(s){
+  var toks=String(s.en||"").split(/\s+/).filter(Boolean);
+  longest=Math.max(longest,toks.length);
+  toks.forEach(function(tok){
+   var c=tok.toLowerCase().replace(/[^a-z']/g,"");
+   if(c&&isHardWord(c))hard[c]=1;
+   if(WEAK_FORMS[c])weak[c]=1;});});
+ var hw=Object.keys(hard).slice(0,8),ww=Object.keys(weak).slice(0,8);
+ if(!hw.length&&!ww.length)return "";
+ var html='<div class="card"><h3>'+esc(title||"这篇难在哪")+'</h3>';
+ if(hw.length)html+='<div class="small">发音难点（橙色词）：先点慢读，再跟读打分</div>'+
+  '<div class="chiprow" style="margin-top:6px">'+hw.map(function(w){
+   return '<button class="chip" onclick="speak(\''+esc(w)+'\',slowRate(),1)">'+esc(w)+' 慢读</button>';
+  }).join("")+'</div>';
+ if(ww.length)html+='<div class="small muted" style="margin-top:6px">弱读词（句中轻轻读）：'+
+  ww.join("、")+'。点句子里的词能听句中读法。</div>';
+ if(longest>=10)html+='<div class="small muted" style="margin-top:6px">有长句（最长 '+longest+
+  ' 词）：先听整句，再慢速，最后跟读，不要一个词一个词蹦。</div>';
+ return html+'</div>';}
+/* 阅读故事：Today篇（学过句子拼）+ 阶段测60%解锁 + 故事列表 */
+function readingPool(){
+ if(isZero()){
+  if(!NB_READY)return[];
+  return nbPoolSents();}
+ return LISTEN_SENTS;}
+function todayReadingSents(){
+ var pool=readingPool();if(!pool.length)return[];
+ var seed=0,d=todayStr();
+ for(var i=0;i<d.length;i++)seed+=d.charCodeAt(i)*(i+7);
+ var out=[],used={};
+ for(var k=0;k<pool.length&&out.length<6;k++){
+  var idx=(seed+k*7)%pool.length;
+  if(used[idx])continue;used[idx]=1;out.push(pool[idx]);}
+ return out;}
+function readingState(){
+ var b=curBook();
+ if(!b.readingDay||b.readingDay.date!==todayStr())
+  b.readingDay={date:todayStr(),heard:[],passed:false};
+ return b.readingDay;}
+function markReadingHeard(id){
+ var st=readingState();
+ if(st.heard.indexOf(id)<0){st.heard.push(id);save();}
+ speakSent(id,1);setTimeout(render,350);}
+function viewReading(){
+ if(isZero()&&!NB_READY){loadNB();return pageHead("阅读故事","",true)+nbLoadingHtml();}
+ var sents=todayReadingSents(),st=readingState();
+ var heardN=sents.filter(function(s){return st.heard.indexOf(s.id)>=0;}).length;
+ var pct=sents.length?Math.round(heardN/sents.length*100):0;
+ var unlocked=pct>=60;
+ var html=pageHead("阅读故事","一天一篇 · 学校家里小事 · 生词标黄点一下就懂",true);
+ html+='<div class="card"><h2 style="margin:0">Today '+(isZero()?"with Kwame":"at School and Home")+'</h2>'+
+  '<div class="small muted">全用学过的句子拼的 · 已读 '+heardN+'/'+sents.length+
+  '（'+pct+'%）· 读完 60% 解锁阶段测</div>'+
+  '<div class="progress" style="margin-top:9px"><i style="width:'+pct+'%"></i></div></div>';
+ html+=sents.map(function(s){
+  return '<div class="sent"><div class="en">'+richSentHtml(s)+'</div>'+
+   '<div class="ipa">'+esc(sentIpa(s.en))+'</div>'+zhHtml(s.id,s.zh)+
+   '<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">'+
+   '<button class="btn sm primary" onclick="markReadingHeard(\''+s.id+'\')">听这句</button>'+
+   '<button class="btn sm ghost" onclick="speakSent(\''+s.id+'\',\'slow\')">慢速 '+slowRate()+'×</button>'+
+   '<button class="btn sm gold" onclick="followSent(\''+s.id+'\')">'+ICONS.mic+' 打分</button>'+
+   (st.heard.indexOf(s.id)>=0?'<span class="pill green">已读 ✓</span>':"")+
+   '</div><div id="score-'+s.id+'"></div></div>';}).join("");
+ html+=difficultyCard(sents,"这篇难在哪");
+ html+='<button class="btn '+(unlocked?"primary":"ghost")+'" style="width:100%" '+
+  (unlocked?(isZero()?'onclick="nbStartTool(\'storyQ\',101)"':'onclick="startTool(\'readQ\')"')
+   :'onclick="toast(\'先读完 60% 再阶段测\')"')+'>'+
+  (unlocked?"阶段测（已解锁）":"阶段测 · 读完 60% 解锁")+'</button>';
+ if(isZero()){
+  html+='<div class="card" style="margin-top:12px"><h3>故事列表 · 你演 Wang</h3>'+
+   NB.stories.map(function(s,i){
+    return '<button class="lessonrow" onclick="nbStoryId='+s.id+';nbStoryRole=null;go(\'nbstory\')">'+
+     '<span class="grow"><b>NO.'+(101+i)+' '+esc(s.titleEn)+'</b>'+
+     '<span class="small muted" style="display:block">'+esc(s.titleZh)+" · "+s.lines.length+' 句 · 读全文/演一遍可换位</span></span><span>›</span></button>';
+   }).join("")+'</div>';
+ }else{
+  html+='<div class="card" style="margin-top:12px"><h3>课文列表</h3>'+
+   '<button class="lessonrow" onclick="openTextLesson(\'read\')"><span class="grow"><b>NO.101 '+
+   esc(PASSAGE.title)+'</b><span class="small muted" style="display:block">Unit 1 阅读 · 读全文/跟读打分</span></span><span>›</span></button>'+
+   '<button class="lessonrow" onclick="openTextLesson(\'dialogue\')"><span class="grow"><b>NO.102 Peter 与 Yaming 对话</b>'+
+   '<span class="small muted" style="display:block">Unit 1 对话 · 演一遍可换位</span></span><span>›</span></button>'+
+   '<div class="small muted" style="margin-top:8px">Unit 2–8 课文补齐后每篇都这样：生词标黄、难点橙词、每句中文/听这句/打分。</div></div>';}
+ return html;}
+/* 翻译互查：离线词典（词表+短语+零基础词） */
+function viewDict(){
+ var q=DICT_Q.trim().toLowerCase();
+ var entries=dictEntries();
+ var hits=q?entries.filter(function(e){
+  return e.en.toLowerCase().indexOf(q)>=0||e.zh.indexOf(DICT_Q.trim())>=0;}).slice(0,60):[];
+ var html=pageHead("翻译互查","离线词典 · 英查中 / 中查英 · 不用联网",true);
+ html+='<input class="searchbox" id="dict-q" data-noswipe placeholder="输入英文或中文…" value="'+
+  esc(DICT_Q)+'" oninput="DICT_Q=this.value;renderDictList()">';
+ html+='<div id="dict-list">'+dictListHtml(hits,q)+'</div>';
+ return html;}
+function dictListHtml(hits,q){
+ if(!q)return '<div class="card"><p class="muted small">收了教材 458 词、Unit 1 短语'+
+  (NB_READY?"和零基础常用词":"（零基础词切到零基础身份后一起查）")+
+  '。点词看详情、例句和发音。查不到的词不会编造。</p></div>';
+ if(!hits.length)return '<div class="card"><p class="muted">离线词典里没查到，换个词试试。</p></div>';
+ return '<div class="card">'+hits.map(function(e){
+  return '<div class="word"><button class="grow" style="text-align:left" '+
+   'onclick="showWordPopup(\''+esc(e.en.toLowerCase())+'\',\'\',null)">'+
+   '<span class="en">'+esc(e.en)+'</span> <span class="ipa">'+esc(e.ipa)+'</span> '+
+   '<b class="small">'+esc(e.zh)+'</b><br><span class="small muted">'+esc(e.src)+
+   '</span></button></div>';}).join("")+'</div>';}
+function renderDictList(){
+ var el=document.getElementById("dict-list");if(!el)return;
+ var q=DICT_Q.trim().toLowerCase();
+ var hits=q?dictEntries().filter(function(e){
+  return e.en.toLowerCase().indexOf(q)>=0||e.zh.indexOf(DICT_Q.trim())>=0;}).slice(0,60):[];
+ el.innerHTML=dictListHtml(hits,q);}
+/* 句子拆解：每个词干嘛 */
+function wordRole(w,i,n){
+ if(["a","an","the"].indexOf(w)>=0)return "冠词";
+ if(["i","you","he","she","it","we","they","me","him","her","us","them","my","your","his","our","their"].indexOf(w)>=0)
+  return i===0?"主语（代词）":"代词";
+ if(["in","on","at","to","of","for","from","with","about","after","before"].indexOf(w)>=0)return "介词";
+ if(["and","but","or","so","because","although","until"].indexOf(w)>=0)return "连词";
+ if(["is","are","was","were","am","be","can","could","will","would","should","do","does","did","have","has"].indexOf(w)>=0)
+  return "谓语/助动词";
+ if(/ly$/.test(w))return "副词";
+ var e=dictLookup(w);
+ if(e){var p=posOf(e,w);return p.replace(/（词形）/,"");}
+ if(/ing$|ed$/.test(w))return "动词形式";
+ return "实词";}
+function viewBreakdown(){
+ if(isZero()&&!NB_READY){loadNB();return pageHead("句子拆解","",true)+nbLoadingHtml();}
+ var pool=readingPool();if(!pool.length)return pageHead("句子拆解","",true)+
+  '<div class="card"><p class="muted">先学一课再来拆句。</p></div>';
+ BD_IDX=((BD_IDX%pool.length)+pool.length)%pool.length;
+ var s=pool[BD_IDX],toks=s.en.split(/\s+/).filter(Boolean);
+ var html=pageHead("句子拆解","每个词干嘛 · 点词看详情",true);
+ html+='<div class="sent big-sent"><div class="en" style="font-size:22px">'+richSentHtml(s)+'</div>'+
+  '<div class="ipa">'+esc(sentIpa(s.en))+'</div>'+zhHtml(s.id,s.zh)+triRow(s.en,s.id)+
+  '<div id="score-'+s.id+'"></div></div>';
+ html+='<div class="card"><h3>逐词拆</h3>'+toks.map(function(tok,i){
+  var c=tok.toLowerCase().replace(/[^a-z']/g,""),e=dictLookup(c);
+  return '<div class="word"><span class="grow"><b class="en">'+esc(tok)+'</b> '+
+   '<span class="pill">'+esc(wordRole(c,i,toks.length))+'</span>'+
+   (WEAK_FORMS[c]?'<span class="pill goldp">弱读</span>':"")+
+   '<br><span class="small muted">'+(e?esc(e.zh):"看整句中文理解")+'</span></span>'+
+   '<button class="btn sm listenbtn" onclick="speak(\''+esc(c)+'\',0.92,1)">听</button></div>';
+ }).join("")+'</div>';
+ html+='<div class="row" style="gap:8px"><button class="btn ghost grow" onclick="BD_IDX--;render()">上一句</button>'+
+  '<button class="btn primary grow" onclick="BD_IDX++;render()">下一句</button></div>';
+ return html;}
+/* 发音规则 */
+function viewPronRules(){
+ var weak=Object.keys(WEAK_FORMS);
+ var html=pageHead("发音规则","弱读 · 连读 · 重音 · 语调",true);
+ html+='<div class="card"><h3>弱读：小词轻轻读</h3><div class="small muted">句中 a=/ə/、the bag=/ðə/、the apple=/ði/；'+
+  '字母 A=/eɪ/；can/for 在句末强读。点词听单独强读，句子里点词听句中读法。</div>'+
+  '<div class="chiprow" style="margin-top:8px">'+weak.map(function(w){
+   var a=WEAK_FORMS[w];
+   return '<button class="chip" onclick="speak(\''+w+'\',0.92,1)">'+w+' /'+
+    (S.settings.accent==="us"?a[1]:a[0])+'/</button>';}).join("")+'</div></div>';
+ html+='<div class="card"><h3>难发音组合</h3>'+[
+  ["th","think / thank，舌尖轻咬","Thank you very much."],
+  ["ch / sh","chair / she，不要混","She sits on the chair."],
+  ["ph","读 /f/，如 phone","I use my phone."],
+  ["-tion","读 /ʃn/，重音在前面","expression"],
+  ["-ed 结尾","清辅音后 /t/，浊音后 /d/，t/d 后 /ɪd/","I watched and played."],
+  ["-s 结尾","清辅音后 /s/，浊音后 /z/","books and bags"]].map(function(r){
+   return '<div class="word"><span class="grow"><b>'+r[0]+'</b><br><span class="small muted">'+
+    r[1]+'</span></span><button class="btn sm ghost" onclick="speak(\''+esc(r[2])+
+    '\',slowRate(),1)">慢听例句</button></div>';}).join("")+'</div>';
+ html+='<div class="card"><h3>语调</h3><div class="small">陈述句尾音往下 ↘，一般疑问句往上 ↗，特殊疑问句往下 ↘。'+
+  '箭头只看不读。</div>'+
+  '<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">'+
+  '<button class="btn sm ghost" onclick="speak(\'I do calligraphy to relax.\',0.92,1)">陈述句 ↘</button>'+
+  '<button class="btn sm ghost" onclick="speak(\'Do you like music?\',0.92,1)">一般疑问 ↗</button>'+
+  '<button class="btn sm ghost" onclick="speak(\'Why are free-time activities important?\',0.92,1)">特殊疑问 ↘</button></div>'+
+  '<button class="btn primary" style="width:100%;margin-top:10px" onclick="go(\'ipa\')">48 音标表（先音标后例词）</button></div>';
+ return html;}
+/* 语法手册 */
+function viewGrammarBook(){
+ if(isZero()){go("nbgrammar");return "";}
+ var html=pageHead("语法手册","八年级下册 8 单元语法线",true);
+ html+=UNITS.map(function(u){
+  return '<div class="card"><h3>Unit '+u.n+' · '+esc(u.name)+'</h3>'+
+   '<div class="small">'+esc(u.grammar)+'</div>'+
+   '<div class="small muted" style="margin-top:4px">'+esc(u.bq)+' '+esc(u.bqZh)+'</div>'+
+   (u.n===1?'<button class="btn sm primary" style="margin-top:8px" onclick="startTool(\'grammar\')">练 Unit 1 语法</button>'
+    :'<div class="small muted" style="margin-top:6px">详细讲解随本单元补课一起补齐，先看语法线和词表。</div>')+
+   '</div>';}).join("");
+ html+=grammarCard();
+ return html;}
+/* 现场速查（教材）：短语+核心句一句就能说 */
+function viewQuickTb(){
+ var html=pageHead("现场速查","一句就能说 · Unit 1 短语和核心句",true);
+ html+='<div class="card"><h3>短语速查</h3>'+PHRASES.map(function(ph,i){
+  return '<div class="word"><span class="grow"><span class="en">'+esc(ph[0])+
+   '</span><br><span class="small muted">'+esc(ph[1])+'</span></span>'+
+   '<button class="btn sm listenbtn" onclick="speakPhrase('+i+')">听</button></div>';}).join("")+'</div>';
+ html+='<div class="card"><h3>核心句速查</h3>'+LISTEN_SENTS.slice(0,12).map(function(s){
+  return '<div class="sent" style="box-shadow:none;border:1px solid var(--line)">'+
+   '<div class="en">'+richSentHtml(s)+'</div>'+zhHtml(s.id,s.zh)+triRow(s.en,s.id)+
+   '<div id="score-'+s.id+'"></div></div>';}).join("")+'</div>';
+ return html;}
+/* 议价实战（零基础·加纳生活）：问价快捷句 + 买包/店里故事，有后果题 */
+function viewBargain(){
+ if(!NB_READY){loadNB();return pageHead("议价实战","",true)+nbLoadingHtml();}
+ var html=pageHead("议价实战","问价 · 还价 · 买包，选错有后果",true);
+ var g=NB.quick.filter(function(x){return x.title==="问价";})[0];
+ if(g)html+='<div class="card"><h3>问价速查（点句听）</h3>'+g.sentences.map(function(s,i){
+  var o=NB_SENT["nb-q-"+NB.quick.indexOf(g)+"-"+i];
+  return o?nbSentCardHtml(o):"";}).join("")+'</div>';
+ html+='<div class="card"><h3>实战故事（演一遍，答错看后果）</h3>'+
+  NB.stories.filter(function(s){return ["买一个包","在店里","买一瓶水"].indexOf(s.titleZh)>=0;})
+  .map(function(s){
+   return '<button class="lessonrow" onclick="nbStoryId='+s.id+';nbStoryRole=null;go(\'nbstory\')">'+
+    '<span class="grow"><b>'+esc(s.titleEn)+'</b><span class="small muted" style="display:block">'+
+    esc(s.titleZh)+' · 选角色演，理解题看后果</span></span><span>›</span></button>';}).join("")+'</div>';
+ return html;}
+
 /* ---------- 零基础练习场 / 考试 / 工具 ---------- */
 function nbViewPractice(){
  if(!NB_READY){loadNB();return pageHead("练习场","零基础",false)+nbLoadingHtml();}
@@ -6748,21 +7414,25 @@ function nbViewPractice(){
   '<span class="pill green">已过 '+nbPassedCount()+'/94 课</span></div></div>';
  var groups=[
   ["听",["ear","听力练习","听音选意思","nbStartTool('listen')"],
-   ["num","数字听读","0–100 · 数字规律","startTool('number')"]],
+   ["num","数字与钱","0–100 · 数字规律","startTool('number')"]],
   ["读",["book","逐句读","当前课","nbOpenCurrentLesson()"],
-   ["book","故事阅读","18 篇故事","go('nbstory')"],
-   ["sound","48音标","先音标后例词","go('ipa')"]],
+   ["book","阅读故事","Today篇·18篇","go('reading')"],
+   ["sound","48音标","先音标后例词","go('ipa')"],
+   ["puzzle","句子拆解","每个词干嘛","go('breakdown')"]],
   ["说",["mic","跟读评分","开口评分","nbStartTool('speak')"],
    ["chat","看中文说","主动回忆","nbStartTool('recall')"],
-   ["puzzle","句型替换","换词说整句","nbStartTool('build')"],
-   ["chat","故事扮演","选角色对话","go('nbstory')"],
-   ["chat","快捷句","48 句马上用","go('nbquick')"]],
+   ["puzzle","换词造句","自己拼整句","nbStartTool('build')"],
+   ["chat","日常对话","演一遍可换位","go('nbstory')"],
+   ["chat","现场速查","48 句马上用","go('nbquick')"],
+   ["chat","议价实战","问价·买包有后果","go('bargain')"]],
   ["写",["pen","挖空拼写","拼单词","nbStartTool('spell')"],
    ["listen","听写","听词听句写","nbStartTool('dictation')"],
    ["note","看中文写","排序+填词","nbStartTool('writeZh')"]],
   ["练",["practice","四角度专项","16题一轮","nbStartTool('sq')"],
    ["abc","单词问答","216 常用词","nbStartTool('word')"],
-   ["puzzle","语法","12 讲","nbStartTool('grammar')"],
+   ["puzzle","语法手册","12 讲","go('nbgrammar')"],
+   ["sound","发音规则","弱读·连读·重音","go('pron')"],
+   ["abc","翻译互查","离线词典","go('dict')"],
    ["practice","考试中心","课末/册考/今日考","go('examcenter')"]],
   ["复",["refresh","到期复习",srsDueCount()>20?("积压 "+srsDueCount()+" 项，先清一点"):
      srsDueCount()+" 项到期","go('review')"],
@@ -7137,7 +7807,6 @@ save();applyTheme();applyFs();
 loadNB();
 try{if(window.TBNative&&TBNative.setAccent)TBNative.setAccent(S.settings.accent);}catch(e){}
 render();
-if(!S.pinHash)setTimeout(function(){openSetPin(null,true);},350);
 try{if(window.TBNative&&TBNative.pageReady)TBNative.pageReady(PAGE_VERSION);}catch(e){}
 if(bootNotice)setTimeout(function(){toast(bootNotice);},400);
 </script>

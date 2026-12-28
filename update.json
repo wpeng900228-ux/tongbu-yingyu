@@ -2,7 +2,7 @@
   "app": "tongbu-yingyu",
   "appVersion": "0.2.0",
   "appVersionCode": 5,
-  "pageVersion": "0.3.1",
+  "pageVersion": "0.3.2",
   "apk": {
     "file": "tongbu-yingyu-0.2.0-debug.apk",
     "urls": [
@@ -10,17 +10,17 @@
     ],
     "size": 3802248,
     "sha256": "309fc79ef8e90746b25e078f49837abc306282377d23e4ef40daa511c13b3b2f",
-    "notes": "0.3.1漏洞必补：备份签名验真/日期跳变家长确认/PIN首设强制6位/自评不清错题/XP防刷/考试退出不发首过/综合考首过挂钩解锁/下载队列看门狗/416断点自救/真实版本"
+    "notes": "0.3.2机制周末批：今日课程入口/原地更新不跳动/考试封顶/周六学新周日巩固/课文生词标黄难点橙词点词弹窗/阅读Today篇/练习场借鉴/我的页重排/PIN可选/补录语音包/听按钮深绿/热更新根目录修复"
   },
   "hot": {
     "file": "hot-index.html",
-    "size": 1078550,
-    "sha256": "d79ec8945b38b014784901b75e682aa76e07787a42dd43247e297bb1b581492b",
-    "notes": "0.3.1漏洞必补：备份签名验真/日期跳变家长确认/PIN首设强制6位/自评不清错题/XP防刷/考试退出不发首过/综合考首过挂钩解锁/下载队列看门狗/416断点自救/真实版本",
-    "minAppVersionCode": 5,
     "urls": [
       "https://raw.githubusercontent.com/wpeng900228-ux/tongbu-yingyu/main/hot-index.html",
       "https://cdn.jsdelivr.net/gh/wpeng900228-ux/tongbu-yingyu@main/hot-index.html"
-    ]
+    ],
+    "size": 1126264,
+    "sha256": "0ee4616d4f64bfe6461464b6df3186b8805e180a03bac7d88874c6d580e02864",
+    "notes": "0.3.2机制周末批：今日课程入口/原地更新不跳动/考试封顶/周六学新周日巩固/课文生词标黄难点橙词点词弹窗/阅读Today篇/练习场借鉴/我的页重排/PIN可选/补录语音包/听按钮深绿/热更新根目录修复",
+    "minAppVersionCode": 5
   }
 }
