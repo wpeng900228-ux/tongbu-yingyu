@@ -2,7 +2,7 @@
   "app": "tongbu-yingyu",
   "appVersion": "0.1.3",
   "appVersionCode": 4,
-  "pageVersion": "0.1.3",
+  "pageVersion": "0.1.4",
   "apk": {
     "file": "tongbu-yingyu-0.1.3-debug.apk",
     "urls": [
@@ -10,13 +10,13 @@
     ],
     "size": 168901,
     "sha256": "1724a494c221705669d12306378bb4a3fcbc1066e5cd928be4f1d7e76b7cff4f",
-    "notes": "0.1.3：随身听控制台、课文库、听说读写练、离线语音包、升级模式"
+    "notes": "0.1.4：音标先音标音再例词、英音美音大按钮分开、练习图标按钮修复"
   },
   "hot": {
     "file": "hot-index.html",
-    "size": 280153,
-    "sha256": "863054ecd3c468f8767d52984c3fe06d2742079732a1d27c207580c732c16d4c",
-    "notes": "0.1.3：随身听控制台、课文库、听说读写练、离线语音包、升级模式",
+    "size": 670783,
+    "sha256": "197913737ecf849034b6e5b7db83fc43af38885a0e85a19e1637b4785c2e287a",
+    "notes": "0.1.4：音标先音标音再例词、英音美音大按钮分开、练习图标按钮修复",
     "minAppVersionCode": 4
   }
 }
