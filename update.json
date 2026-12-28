@@ -17,6 +17,10 @@
     "size": 1078550,
     "sha256": "d79ec8945b38b014784901b75e682aa76e07787a42dd43247e297bb1b581492b",
     "notes": "0.3.1漏洞必补：备份签名验真/日期跳变家长确认/PIN首设强制6位/自评不清错题/XP防刷/考试退出不发首过/综合考首过挂钩解锁/下载队列看门狗/416断点自救/真实版本",
-    "minAppVersionCode": 5
+    "minAppVersionCode": 5,
+    "urls": [
+      "https://raw.githubusercontent.com/wpeng900228-ux/tongbu-yingyu/main/hot-index.html",
+      "https://cdn.jsdelivr.net/gh/wpeng900228-ux/tongbu-yingyu@main/hot-index.html"
+    ]
   }
 }
