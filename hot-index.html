@@ -244,6 +244,15 @@ font-size:12.5px;font-weight:700;color:var(--ink2);display:flex;flex-direction:c
 .catbtn small{font-size:10.5px;color:var(--muted);font-weight:600}
 .catbtn.on{background:var(--brand-l);color:var(--brand-d);outline:1.5px solid var(--brand)}
 .catbtn.locked{opacity:.62}
+.catbar{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--card);
+box-shadow:var(--shadow);border-radius:14px;padding:10px 12px;margin-bottom:10px;min-height:52px}
+.catbar b{font-size:15px}.catbar small{color:var(--muted);font-size:11.5px;display:block}
+.catbar .chev{margin-left:auto;color:var(--brand-d);font-weight:800;font-size:13px;flex:none}
+.catgroup{font-size:12px;font-weight:800;color:var(--muted);margin:10px 2px 6px;letter-spacing:.04em}
+.catgrid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.catgrid2 .catbtn{align-items:flex-start;text-align:left;padding:9px 12px;min-height:54px}
+.catgrid2 .catbtn b{font-size:14px}
+.catpanel{background:var(--card);box-shadow:var(--shadow);border-radius:16px;padding:4px 12px 12px;margin-bottom:10px}
 .word{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 2px;min-height:48px;
 border-bottom:1px solid var(--line)}
 .word:last-child{border-bottom:none}
@@ -948,9 +957,9 @@ window.UNIT_VOCAB = {
 /* 《同步英语》0.3.0 零基础身份集成（热更新，APK 仍 0.2.0/vc5）：双身份/双钱包/周打卡。
    0.2.0 第一批必修：Vosk离线跟读/考试防泄题/自动备份/数字0-100规律。
    原0.1.3：随身听照《口语王》控制台移植 + 课文库 + 听说读写练闭环，内容换教材。
-   人教版八年级下册（2025年10月第1版，ISBN 978-7-107-38945-0）8单元目录/458词/Unit1完整课。
+   人教版八年级下册（2025年10月第1版，ISBN 978-7-107-38945-0）8单元目录/458词/Unit1-8完整课。
    阅读/对话按教材内容与核心句同步整理，不整段搬运课文原文。 */
-var LS_KEY="tby_state_v1",APP_VERSION="0.2.0",PAGE_VERSION="0.3.2";
+var LS_KEY="tby_state_v1",APP_VERSION="0.2.0",PAGE_VERSION="0.3.3";
 /* 真实安装包版本向原生取（漏洞9：旧热页盖新包）；APP_VERSION 是本页适配的安装包版本 */
 var REAL_APP_VERSION=APP_VERSION;
 try{if(window.TBNative&&TBNative.appVersion){
@@ -974,7 +983,7 @@ var UPDATE_SOURCES=[
  "https://raw.githubusercontent.com/"+PACK_REPO+"/main/update.json",
  "https://cdn.jsdelivr.net/gh/"+PACK_REPO+"@main/update.json"];
 /* 语音包目录（生成管线产出后填入真实大小/sha256/条数，勿手改） */
-var PACK_CATALOG=[{"packId": "g8x-u1-voice-gb-v1", "file": "g8x-u1-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 1, "accent": "gb", "version": 1, "count": 191, "size": 2348815, "sha256": "53f2142568542a1f2c20e2a656285f3ebbb4163fa24143a38ef7d1f98503ff74"}, {"packId": "g8x-u1-voice-us-v1", "file": "g8x-u1-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 1, "accent": "us", "version": 1, "count": 191, "size": 2334135, "sha256": "e427332ebc1ca5b5b80e1ca2723fdb36caffd962818a3dc70a5a203a4e212300"}, {"packId": "g8x-u2-voice-gb-v1", "file": "g8x-u2-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 2, "accent": "gb", "version": 1, "count": 152, "size": 1141196, "sha256": "e663b3571221c4ef977a87f7e5cda1cffc278f502bcb1fd01a62499e2e239cf9"}, {"packId": "g8x-u2-voice-us-v1", "file": "g8x-u2-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 2, "accent": "us", "version": 1, "count": 152, "size": 1135128, "sha256": "6e822cf81f9025e27ab2343935b30f4d75649f8d226cb900bd267d4951ca1be9"}, {"packId": "g8x-u3-voice-gb-v1", "file": "g8x-u3-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 3, "accent": "gb", "version": 1, "count": 110, "size": 816437, "sha256": "9debdcac496cd96e55785cbba78eb281c91addb0b54611a3f0b54b6cb6a0569c"}, {"packId": "g8x-u3-voice-us-v1", "file": "g8x-u3-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 3, "accent": "us", "version": 1, "count": 110, "size": 820971, "sha256": "6732c202740b8cf9655f7a9d248269bf9dceb6ddefefa84429708f6f4c935a08"}, {"packId": "g8x-u4-voice-gb-v1", "file": "g8x-u4-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 4, "accent": "gb", "version": 1, "count": 132, "size": 1170371, "sha256": "c1cb32cdcb8ec313daebc6fd8218c9035e4a83a2962526766b488c413707d841"}, {"packId": "g8x-u4-voice-us-v1", "file": "g8x-u4-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 4, "accent": "us", "version": 1, "count": 132, "size": 1160239, "sha256": "3aeb2f71234ebd58b7f505c90c451ef28bf86455a4554a528b033f0dd2f10ca5"}, {"packId": "g8x-u5-voice-gb-v1", "file": "g8x-u5-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 5, "accent": "gb", "version": 1, "count": 128, "size": 1167680, "sha256": "8667232c0c5b16f8df2319ef0d4f8aae67d3aa3036a1530713bba93ffc6e5624"}, {"packId": "g8x-u5-voice-us-v1", "file": "g8x-u5-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 5, "accent": "us", "version": 1, "count": 128, "size": 1162766, "sha256": "4fa16aa30af22f3e4875a536b22f1f000d6e584cc903b330cc1a7276ab68d0ad"}, {"packId": "g8x-u6-voice-gb-v1", "file": "g8x-u6-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 6, "accent": "gb", "version": 1, "count": 132, "size": 1011130, "sha256": "effe6f20e196fa040bd5d5b9ac6d70d0765a459b4123010c2ee0b98a680aa69b"}, {"packId": "g8x-u6-voice-us-v1", "file": "g8x-u6-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 6, "accent": "us", "version": 1, "count": 132, "size": 1017030, "sha256": "1c2bc519cfc85aed654c478faa993baa9fca3a9f9a647dca821644dcdabbdf5a"}, {"packId": "g8x-u7-voice-gb-v1", "file": "g8x-u7-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 7, "accent": "gb", "version": 1, "count": 116, "size": 1022784, "sha256": "bd9cbef68f95f6eb28dd3f80a1ceaf2a5fff9e7df5824a5ff8bd5891bd67232a"}, {"packId": "g8x-u7-voice-us-v1", "file": "g8x-u7-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 7, "accent": "us", "version": 1, "count": 116, "size": 1023830, "sha256": "1b27aaef2cecc50e0bb1cd706282b8bf4d995207121c2ac818f7a78fb6c4492d"}, {"packId": "g8x-u8-voice-gb-v1", "file": "g8x-u8-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 8, "accent": "gb", "version": 1, "count": 98, "size": 860021, "sha256": "c3e5c29da6c89d30bb275d3ec424859ef7a5c15da917ff3c2c9fc88078f5d327"}, {"packId": "g8x-u8-voice-us-v1", "file": "g8x-u8-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 8, "accent": "us", "version": 1, "count": 98, "size": 861580, "sha256": "0a45d7ac3a7700ba3543be1aefb74c5f5eb3d6fbbb8984dccd7e7488524bb057"},{"packId": "nb-b0-voice-gb-v1", "file": "nb-b0-voice-gb-v1.zip", "identity": "zero", "book": "B0", "accent": "gb", "version": 1, "count": 50, "size": 327315, "sha256": "e124d7dd98a6775909604a0f7dd5619a185dadb44d4d4f1ce7ba2a0bd3d9edd5"},{"packId": "nb-b0-voice-us-v1", "file": "nb-b0-voice-us-v1.zip", "identity": "zero", "book": "B0", "accent": "us", "version": 1, "count": 50, "size": 320304, "sha256": "5d16e965b88ec66e87eb5779733aeadc7c651324a371093977fe36e32cca0257"},{"packId": "nb-b1-voice-gb-v1", "file": "nb-b1-voice-gb-v1.zip", "identity": "zero", "book": "B1", "accent": "gb", "version": 1, "count": 84, "size": 950456, "sha256": "76de8437b0fead8e2ca2b19db5c67531f48b377cf1826640ce460837056f9931"},{"packId": "nb-b1-voice-us-v1", "file": "nb-b1-voice-us-v1.zip", "identity": "zero", "book": "B1", "accent": "us", "version": 1, "count": 84, "size": 923282, "sha256": "0c3afbd3690d2a44963d70b77094aa1fd8df43823e55562aebad4c004fd07ec2"},{"packId": "nb-b2-voice-gb-v1", "file": "nb-b2-voice-gb-v1.zip", "identity": "zero", "book": "B2", "accent": "gb", "version": 1, "count": 82, "size": 971367, "sha256": "37f92b6c514b926ffaced22b53185b9348b5093f726e49be2ba9c0593ee1ade9"},{"packId": "nb-b2-voice-us-v1", "file": "nb-b2-voice-us-v1.zip", "identity": "zero", "book": "B2", "accent": "us", "version": 1, "count": 82, "size": 932787, "sha256": "53bd537348086771e62e69a0a21e9861bef6801cb4830ad64556cb43575115ce"},{"packId": "nb-b3-voice-gb-v1", "file": "nb-b3-voice-gb-v1.zip", "identity": "zero", "book": "B3", "accent": "gb", "version": 1, "count": 80, "size": 952205, "sha256": "696eb86e8e3c2ad947931d276803b30068ae7045bbb4e88784714333d0db548f"},{"packId": "nb-b3-voice-us-v1", "file": "nb-b3-voice-us-v1.zip", "identity": "zero", "book": "B3", "accent": "us", "version": 1, "count": 80, "size": 951503, "sha256": "bb12f12aa613c1083751f9c82715479f141d106e6c25d2c67c98f14c60e39150"},{"packId": "nb-b4-voice-gb-v1", "file": "nb-b4-voice-gb-v1.zip", "identity": "zero", "book": "B4", "accent": "gb", "version": 1, "count": 91, "size": 943675, "sha256": "19568b2657f3d465596f2b24b0f602adf876f8b2a6076c68781d0f4c6994cf24"},{"packId": "nb-b4-voice-us-v1", "file": "nb-b4-voice-us-v1.zip", "identity": "zero", "book": "B4", "accent": "us", "version": 1, "count": 91, "size": 919031, "sha256": "87f7ee8436dfcef226fd1e4255aa3dfdc1b21c5163c19d07f8cbf45f405069a2"},{"packId": "nb-b5-voice-gb-v1", "file": "nb-b5-voice-gb-v1.zip", "identity": "zero", "book": "B5", "accent": "gb", "version": 1, "count": 87, "size": 1014052, "sha256": "c8386b7aecc35dff4768da28e0b2a133f75865f5db4b86e3bfa82f89520b0e51"},{"packId": "nb-b5-voice-us-v1", "file": "nb-b5-voice-us-v1.zip", "identity": "zero", "book": "B5", "accent": "us", "version": 1, "count": 87, "size": 943178, "sha256": "2928480c8157a9ed2ee242b6d8949f8d5418785baf2e439fab22cee7d6b64dbe"},{"packId": "nb-b6-voice-gb-v1", "file": "nb-b6-voice-gb-v1.zip", "identity": "zero", "book": "B6", "accent": "gb", "version": 1, "count": 88, "size": 1088072, "sha256": "9bf759f990178c10a9e6b8d372d862486885fab8b9b4f6c9fdd88dfd70a8b222"},{"packId": "nb-b6-voice-us-v1", "file": "nb-b6-voice-us-v1.zip", "identity": "zero", "book": "B6", "accent": "us", "version": 1, "count": 88, "size": 1067031, "sha256": "e4288685509c255be6281317b2b4974ea877e0bff3492355f4ece9190a6caf02"},{"packId": "nb-b7-voice-gb-v1", "file": "nb-b7-voice-gb-v1.zip", "identity": "zero", "book": "B7", "accent": "gb", "version": 1, "count": 78, "size": 1282081, "sha256": "a4aa59178083b167793b86311a2b30daa54ae6195a89ae78d6b9cfec0d1195d0"},{"packId": "nb-b7-voice-us-v1", "file": "nb-b7-voice-us-v1.zip", "identity": "zero", "book": "B7", "accent": "us", "version": 1, "count": 78, "size": 1204465, "sha256": "c10b621a1620445bdea4b3a5ad1880c4d5143108feb3a90c9e2ea34f731f9d34"},{"packId": "nb-b8-voice-gb-v1", "file": "nb-b8-voice-gb-v1.zip", "identity": "zero", "book": "B8", "accent": "gb", "version": 1, "count": 79, "size": 1434773, "sha256": "584f2110f94520dba2c1b72ec6b498c88374826a64f23b32571913fcf19c8f1e"},{"packId": "nb-b8-voice-us-v1", "file": "nb-b8-voice-us-v1.zip", "identity": "zero", "book": "B8", "accent": "us", "version": 1, "count": 79, "size": 1342377, "sha256": "c7ad9fb40a4aaee8d8a9a55a8190119008c0ab1afa92a7c09bb1bd3b5ef94f03"},{"packId": "nb-b9-voice-gb-v1", "file": "nb-b9-voice-gb-v1.zip", "identity": "zero", "book": "B9", "accent": "gb", "version": 1, "count": 88, "size": 1502714, "sha256": "47226e8ec0fd3c419a7cc5b03bff15656d23f848e7361ea119819acb50214a36"},{"packId": "nb-b9-voice-us-v1", "file": "nb-b9-voice-us-v1.zip", "identity": "zero", "book": "B9", "accent": "us", "version": 1, "count": 88, "size": 1456800, "sha256": "9a1947bb49d1f2c0fdcfa07e1b1a868890bbd96c57b8078808ddfb01d833316a"},{"packId": "nb-b10-voice-gb-v1", "file": "nb-b10-voice-gb-v1.zip", "identity": "zero", "book": "B10", "accent": "gb", "version": 1, "count": 88, "size": 1757726, "sha256": "717c5e2ebbaf550c35ec7aec54e1459cbf70fe3ab4959e8a0bb6f3d4a0179815"},{"packId": "nb-b10-voice-us-v1", "file": "nb-b10-voice-us-v1.zip", "identity": "zero", "book": "B10", "accent": "us", "version": 1, "count": 88, "size": 1648670, "sha256": "d8b80da3fe531f45376fa0b2fe0b117beb333520e8f429285d96111c5e285aed"},{"packId": "nb-b11-voice-gb-v1", "file": "nb-b11-voice-gb-v1.zip", "identity": "zero", "book": "B11", "accent": "gb", "version": 1, "count": 88, "size": 1756015, "sha256": "8ef55214a6d749f6d759972b5f78466fff8fae619ce0cdcb3a859a4f440adf26"},{"packId": "nb-b11-voice-us-v1", "file": "nb-b11-voice-us-v1.zip", "identity": "zero", "book": "B11", "accent": "us", "version": 1, "count": 88, "size": 1657858, "sha256": "bfd1459cc0b4a7208e1b7c0d35df82adc15901633d1e3d5021da02c91d25e10d"},{"packId": "nb-b12-voice-gb-v1", "file": "nb-b12-voice-gb-v1.zip", "identity": "zero", "book": "B12", "accent": "gb", "version": 1, "count": 56, "size": 836483, "sha256": "8bad9f3723ecf46403e23626d2195140e3b8a60d9d32d1e8324f3cea84996743"},{"packId": "nb-b12-voice-us-v1", "file": "nb-b12-voice-us-v1.zip", "identity": "zero", "book": "B12", "accent": "us", "version": 1, "count": 56, "size": 790413, "sha256": "843605712f3334e5c68140ee8dd0816cc48516d71ac6ef3b2f0f12aae9e225ab"},{"packId": "nb-b13-voice-gb-v1", "file": "nb-b13-voice-gb-v1.zip", "identity": "zero", "book": "B13", "accent": "gb", "version": 1, "count": 24, "size": 456530, "sha256": "e4654e92ccb328f6ffc181b8c918115da88ce98c235b72927b522020016cda11"},{"packId": "nb-b13-voice-us-v1", "file": "nb-b13-voice-us-v1.zip", "identity": "zero", "book": "B13", "accent": "us", "version": 1, "count": 24, "size": 427676, "sha256": "70375f602972c45e75f9e2de1c190a98237e03f1aaaa4bfb80ecf3a082f2743e"},{"packId": "nb-story-voice-gb-v1", "file": "nb-story-voice-gb-v1.zip", "identity": "zero", "book": "story", "accent": "gb", "version": 1, "count": 500, "size": 10631083, "sha256": "dd34d4524300ef083f1d3cc8d06804843ffe1428e78260d81b5036b230b63d23"},{"packId": "nb-story-voice-us-v1", "file": "nb-story-voice-us-v1.zip", "identity": "zero", "book": "story", "accent": "us", "version": 1, "count": 500, "size": 10016433, "sha256": "30bbdb587a5789134d629be6b31065c67e8456ed003af17b890982e1a1215f99"},{"packId": "nb-zh-voice-zh-v1", "file": "nb-zh-voice-zh-v1.zip", "identity": "zero", "book": "zh", "accent": "zh", "version": 1, "count": 1124, "size": 14282612, "sha256": "771cef09e3c2762dc66c9bc4777beb9a9b4ea4b92c0b1fb3ca0c9d820a81fc83"},{"packId": "extra-voice-gb-v1", "file": "extra-voice-gb-v1.zip", "identity": "both", "book": "extra", "accent": "gb", "version": 1, "count": 318, "size": 1717705, "sha256": "89c141fbba783c4f3333f96fe79615bf1bd1c5a5e41719ef066213e116a2a622"},{"packId": "extra-voice-us-v1", "file": "extra-voice-us-v1.zip", "identity": "both", "book": "extra", "accent": "us", "version": 1, "count": 318, "size": 1706401, "sha256": "c94093aadcfc6e4cdf52756f5b8ac74cf1608b401e02c591ebb4deb1f14848ff"}];
+var PACK_CATALOG=[{"packId": "g8x-u1-voice-gb-v1", "file": "g8x-u1-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 1, "accent": "gb", "version": 1, "count": 191, "size": 2348815, "sha256": "53f2142568542a1f2c20e2a656285f3ebbb4163fa24143a38ef7d1f98503ff74"}, {"packId": "g8x-u1-voice-us-v1", "file": "g8x-u1-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 1, "accent": "us", "version": 1, "count": 191, "size": 2334135, "sha256": "e427332ebc1ca5b5b80e1ca2723fdb36caffd962818a3dc70a5a203a4e212300"}, {"packId": "g8x-u2-voice-gb-v1", "file": "g8x-u2-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 2, "accent": "gb", "version": 1, "count": 262, "size": 3747955, "sha256": "81708c1a08f4ec127a68c4810bddb371f3e65bd787d71a4371ed4de6391582e4"}, {"packId": "g8x-u2-voice-us-v1", "file": "g8x-u2-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 2, "accent": "us", "version": 1, "count": 262, "size": 3682070, "sha256": "cd5f13b51aba50099252573fd2847d07aab05dd25095cd672a01393d5e859c8b"}, {"packId": "g8x-u3-voice-gb-v1", "file": "g8x-u3-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 3, "accent": "gb", "version": 1, "count": 227, "size": 3771928, "sha256": "b56699e33e7cd78c2cccfffa40c35f52498e30ab282f19cb8b3370522f70b7ec"}, {"packId": "g8x-u3-voice-us-v1", "file": "g8x-u3-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 3, "accent": "us", "version": 1, "count": 227, "size": 3736971, "sha256": "46401e7b759a823a8d17f96a04ae15583d50ff47da0f586a215505695200bc15"}, {"packId": "g8x-u4-voice-gb-v1", "file": "g8x-u4-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 4, "accent": "gb", "version": 1, "count": 242, "size": 4524852, "sha256": "efba7f16eb7e26440e55efba6ab8b8a4739a05e7907c9fb59733dae5faa46873"}, {"packId": "g8x-u4-voice-us-v1", "file": "g8x-u4-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 4, "accent": "us", "version": 1, "count": 242, "size": 4462146, "sha256": "910e4abf0cf85778fe0467914fe2a140b965351916fac66a9c35f69cf8061a7f"}, {"packId": "g8x-u5-voice-gb-v1", "file": "g8x-u5-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 5, "accent": "gb", "version": 1, "count": 233, "size": 3920833, "sha256": "e8c8855d515e6dc31b098abb92752613e74cda4919cf5ad5abeb0ebc9c62b5a2"}, {"packId": "g8x-u5-voice-us-v1", "file": "g8x-u5-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 5, "accent": "us", "version": 1, "count": 233, "size": 3875259, "sha256": "a4a4ee8cf2c599c4e86fbd3594b143fb6d478ebba3ac80d3943078b52de555f8"}, {"packId": "g8x-u6-voice-gb-v1", "file": "g8x-u6-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 6, "accent": "gb", "version": 1, "count": 244, "size": 3759561, "sha256": "14bb2c741091bf4a4f95438c3309f8c8400a523aa0e09b9c7fefec91a1314198"}, {"packId": "g8x-u6-voice-us-v1", "file": "g8x-u6-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 6, "accent": "us", "version": 1, "count": 244, "size": 3698678, "sha256": "fff640c6121f3243bdcfca6862c9938ad57459f460d084f08848b4f380f71e18"}, {"packId": "g8x-u7-voice-gb-v1", "file": "g8x-u7-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 7, "accent": "gb", "version": 1, "count": 229, "size": 4024790, "sha256": "44fc5266815ee0f156d48ffcbe752e740426e8312d897ed70ac13fe7524a139a"}, {"packId": "g8x-u7-voice-us-v1", "file": "g8x-u7-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 7, "accent": "us", "version": 1, "count": 229, "size": 3968501, "sha256": "0a1404c061149e615f4e43f98060b0ffc512f32f96e22ba44e086c7b37e8a894"}, {"packId": "g8x-u8-voice-gb-v1", "file": "g8x-u8-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 8, "accent": "gb", "version": 1, "count": 209, "size": 3634648, "sha256": "5ca96ba78f5d65ef3db12d95c22f6bde3e3c199044aab269ab100aa061c87465"}, {"packId": "g8x-u8-voice-us-v1", "file": "g8x-u8-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 8, "accent": "us", "version": 1, "count": 209, "size": 3582376, "sha256": "3918975acda624eda537a9bac1dab3a72cfe499e10f7f391ea0f958ac5682d67"}, {"packId": "nb-b0-voice-gb-v1", "file": "nb-b0-voice-gb-v1.zip", "identity": "zero", "book": "B0", "accent": "gb", "version": 1, "count": 50, "size": 327315, "sha256": "e124d7dd98a6775909604a0f7dd5619a185dadb44d4d4f1ce7ba2a0bd3d9edd5"}, {"packId": "nb-b0-voice-us-v1", "file": "nb-b0-voice-us-v1.zip", "identity": "zero", "book": "B0", "accent": "us", "version": 1, "count": 50, "size": 320304, "sha256": "5d16e965b88ec66e87eb5779733aeadc7c651324a371093977fe36e32cca0257"}, {"packId": "nb-b1-voice-gb-v1", "file": "nb-b1-voice-gb-v1.zip", "identity": "zero", "book": "B1", "accent": "gb", "version": 1, "count": 84, "size": 950456, "sha256": "76de8437b0fead8e2ca2b19db5c67531f48b377cf1826640ce460837056f9931"}, {"packId": "nb-b1-voice-us-v1", "file": "nb-b1-voice-us-v1.zip", "identity": "zero", "book": "B1", "accent": "us", "version": 1, "count": 84, "size": 923282, "sha256": "0c3afbd3690d2a44963d70b77094aa1fd8df43823e55562aebad4c004fd07ec2"}, {"packId": "nb-b2-voice-gb-v1", "file": "nb-b2-voice-gb-v1.zip", "identity": "zero", "book": "B2", "accent": "gb", "version": 1, "count": 82, "size": 971367, "sha256": "37f92b6c514b926ffaced22b53185b9348b5093f726e49be2ba9c0593ee1ade9"}, {"packId": "nb-b2-voice-us-v1", "file": "nb-b2-voice-us-v1.zip", "identity": "zero", "book": "B2", "accent": "us", "version": 1, "count": 82, "size": 932787, "sha256": "53bd537348086771e62e69a0a21e9861bef6801cb4830ad64556cb43575115ce"}, {"packId": "nb-b3-voice-gb-v1", "file": "nb-b3-voice-gb-v1.zip", "identity": "zero", "book": "B3", "accent": "gb", "version": 1, "count": 80, "size": 952205, "sha256": "696eb86e8e3c2ad947931d276803b30068ae7045bbb4e88784714333d0db548f"}, {"packId": "nb-b3-voice-us-v1", "file": "nb-b3-voice-us-v1.zip", "identity": "zero", "book": "B3", "accent": "us", "version": 1, "count": 80, "size": 951503, "sha256": "bb12f12aa613c1083751f9c82715479f141d106e6c25d2c67c98f14c60e39150"}, {"packId": "nb-b4-voice-gb-v1", "file": "nb-b4-voice-gb-v1.zip", "identity": "zero", "book": "B4", "accent": "gb", "version": 1, "count": 91, "size": 943675, "sha256": "19568b2657f3d465596f2b24b0f602adf876f8b2a6076c68781d0f4c6994cf24"}, {"packId": "nb-b4-voice-us-v1", "file": "nb-b4-voice-us-v1.zip", "identity": "zero", "book": "B4", "accent": "us", "version": 1, "count": 91, "size": 919031, "sha256": "87f7ee8436dfcef226fd1e4255aa3dfdc1b21c5163c19d07f8cbf45f405069a2"}, {"packId": "nb-b5-voice-gb-v1", "file": "nb-b5-voice-gb-v1.zip", "identity": "zero", "book": "B5", "accent": "gb", "version": 1, "count": 87, "size": 1014052, "sha256": "c8386b7aecc35dff4768da28e0b2a133f75865f5db4b86e3bfa82f89520b0e51"}, {"packId": "nb-b5-voice-us-v1", "file": "nb-b5-voice-us-v1.zip", "identity": "zero", "book": "B5", "accent": "us", "version": 1, "count": 87, "size": 943178, "sha256": "2928480c8157a9ed2ee242b6d8949f8d5418785baf2e439fab22cee7d6b64dbe"}, {"packId": "nb-b6-voice-gb-v1", "file": "nb-b6-voice-gb-v1.zip", "identity": "zero", "book": "B6", "accent": "gb", "version": 1, "count": 88, "size": 1088072, "sha256": "9bf759f990178c10a9e6b8d372d862486885fab8b9b4f6c9fdd88dfd70a8b222"}, {"packId": "nb-b6-voice-us-v1", "file": "nb-b6-voice-us-v1.zip", "identity": "zero", "book": "B6", "accent": "us", "version": 1, "count": 88, "size": 1067031, "sha256": "e4288685509c255be6281317b2b4974ea877e0bff3492355f4ece9190a6caf02"}, {"packId": "nb-b7-voice-gb-v1", "file": "nb-b7-voice-gb-v1.zip", "identity": "zero", "book": "B7", "accent": "gb", "version": 1, "count": 78, "size": 1282081, "sha256": "a4aa59178083b167793b86311a2b30daa54ae6195a89ae78d6b9cfec0d1195d0"}, {"packId": "nb-b7-voice-us-v1", "file": "nb-b7-voice-us-v1.zip", "identity": "zero", "book": "B7", "accent": "us", "version": 1, "count": 78, "size": 1204465, "sha256": "c10b621a1620445bdea4b3a5ad1880c4d5143108feb3a90c9e2ea34f731f9d34"}, {"packId": "nb-b8-voice-gb-v1", "file": "nb-b8-voice-gb-v1.zip", "identity": "zero", "book": "B8", "accent": "gb", "version": 1, "count": 79, "size": 1434773, "sha256": "584f2110f94520dba2c1b72ec6b498c88374826a64f23b32571913fcf19c8f1e"}, {"packId": "nb-b8-voice-us-v1", "file": "nb-b8-voice-us-v1.zip", "identity": "zero", "book": "B8", "accent": "us", "version": 1, "count": 79, "size": 1342377, "sha256": "c7ad9fb40a4aaee8d8a9a55a8190119008c0ab1afa92a7c09bb1bd3b5ef94f03"}, {"packId": "nb-b9-voice-gb-v1", "file": "nb-b9-voice-gb-v1.zip", "identity": "zero", "book": "B9", "accent": "gb", "version": 1, "count": 88, "size": 1502714, "sha256": "47226e8ec0fd3c419a7cc5b03bff15656d23f848e7361ea119819acb50214a36"}, {"packId": "nb-b9-voice-us-v1", "file": "nb-b9-voice-us-v1.zip", "identity": "zero", "book": "B9", "accent": "us", "version": 1, "count": 88, "size": 1456800, "sha256": "9a1947bb49d1f2c0fdcfa07e1b1a868890bbd96c57b8078808ddfb01d833316a"}, {"packId": "nb-b10-voice-gb-v1", "file": "nb-b10-voice-gb-v1.zip", "identity": "zero", "book": "B10", "accent": "gb", "version": 1, "count": 88, "size": 1757726, "sha256": "717c5e2ebbaf550c35ec7aec54e1459cbf70fe3ab4959e8a0bb6f3d4a0179815"}, {"packId": "nb-b10-voice-us-v1", "file": "nb-b10-voice-us-v1.zip", "identity": "zero", "book": "B10", "accent": "us", "version": 1, "count": 88, "size": 1648670, "sha256": "d8b80da3fe531f45376fa0b2fe0b117beb333520e8f429285d96111c5e285aed"}, {"packId": "nb-b11-voice-gb-v1", "file": "nb-b11-voice-gb-v1.zip", "identity": "zero", "book": "B11", "accent": "gb", "version": 1, "count": 88, "size": 1756015, "sha256": "8ef55214a6d749f6d759972b5f78466fff8fae619ce0cdcb3a859a4f440adf26"}, {"packId": "nb-b11-voice-us-v1", "file": "nb-b11-voice-us-v1.zip", "identity": "zero", "book": "B11", "accent": "us", "version": 1, "count": 88, "size": 1657858, "sha256": "bfd1459cc0b4a7208e1b7c0d35df82adc15901633d1e3d5021da02c91d25e10d"}, {"packId": "nb-b12-voice-gb-v1", "file": "nb-b12-voice-gb-v1.zip", "identity": "zero", "book": "B12", "accent": "gb", "version": 1, "count": 56, "size": 836483, "sha256": "8bad9f3723ecf46403e23626d2195140e3b8a60d9d32d1e8324f3cea84996743"}, {"packId": "nb-b12-voice-us-v1", "file": "nb-b12-voice-us-v1.zip", "identity": "zero", "book": "B12", "accent": "us", "version": 1, "count": 56, "size": 790413, "sha256": "843605712f3334e5c68140ee8dd0816cc48516d71ac6ef3b2f0f12aae9e225ab"}, {"packId": "nb-b13-voice-gb-v1", "file": "nb-b13-voice-gb-v1.zip", "identity": "zero", "book": "B13", "accent": "gb", "version": 1, "count": 24, "size": 456530, "sha256": "e4654e92ccb328f6ffc181b8c918115da88ce98c235b72927b522020016cda11"}, {"packId": "nb-b13-voice-us-v1", "file": "nb-b13-voice-us-v1.zip", "identity": "zero", "book": "B13", "accent": "us", "version": 1, "count": 24, "size": 427676, "sha256": "70375f602972c45e75f9e2de1c190a98237e03f1aaaa4bfb80ecf3a082f2743e"}, {"packId": "nb-story-voice-gb-v1", "file": "nb-story-voice-gb-v1.zip", "identity": "zero", "book": "story", "accent": "gb", "version": 1, "count": 583, "size": 11487654, "sha256": "665e27874b111e338c4a1b642273a6f0aedbfae4b8f691fca84bd9c573247a6f"}, {"packId": "nb-story-voice-us-v1", "file": "nb-story-voice-us-v1.zip", "identity": "zero", "book": "story", "accent": "us", "version": 1, "count": 583, "size": 11030085, "sha256": "72f94f151374622c12224bed90ae9e3299a578cdbc989cdd45928cc735f4c3ed"}, {"packId": "nb-zh-voice-zh-v1", "file": "nb-zh-voice-zh-v1.zip", "identity": "zero", "book": "zh", "accent": "zh", "version": 1, "count": 1124, "size": 14282612, "sha256": "771cef09e3c2762dc66c9bc4777beb9a9b4ea4b92c0b1fb3ca0c9d820a81fc83"}, {"packId": "extra-voice-gb-v1", "file": "extra-voice-gb-v1.zip", "identity": "both", "book": "extra", "accent": "gb", "version": 1, "count": 318, "size": 1717705, "sha256": "89c141fbba783c4f3333f96fe79615bf1bd1c5a5e41719ef066213e116a2a622"}, {"packId": "extra-voice-us-v1", "file": "extra-voice-us-v1.zip", "identity": "both", "book": "extra", "accent": "us", "version": 1, "count": 318, "size": 1706401, "sha256": "c94093aadcfc6e4cdf52756f5b8ac74cf1608b401e02c591ebb4deb1f14848ff"}];
 var GRADES=[7,8,9];
 var UNITS=[
  {n:1,name:"Time to Relax",zh:"放松时光",bq:"Why are free-time activities important?",
@@ -1067,6 +1076,7 @@ var DIALOGUE=[
 {who:"Peter",en:"Can you teach me to write a poem? I can teach you a song in return.",zh:"你能教我写诗吗？作为回报，我可以教你一首歌。"},
 {who:"Yaming",en:"It is a deal!",zh:"一言为定！"}
 ];
+var UNIT_LESSONS={"2":{"passage":{"sentences":[{"en":"James and Allen were living in the city, away from their families for the first time, and learning to do many things by themselves.","zh":"詹姆斯和艾伦住在城里，这是他们第一次离开家人生活，正在学着自己做很多事情。"},{"en":"One Saturday, James decided to fry chicken for dinner.","zh":"一个星期六，詹姆斯决定晚饭做炸鸡。"},{"en":"He heated oil in a pan on the stove, but when Allen came home happily after a football win, James left the kitchen to hear about the game.","zh":"他在炉灶上的平底锅里热油，但艾伦在足球比赛获胜后高兴地回家时，詹姆斯离开厨房去听比赛的情况。"},{"en":"Soon Allen smelled something burning, and the two friends rushed back into the kitchen.","zh":"很快，艾伦闻到了烧焦的味道，两个朋友冲回厨房。"},{"en":"The oil pan was on fire, with large flames rising into the air.","zh":"油锅着火了，巨大的火焰蹿向空中。"},{"en":"In a panic, James turned off the stove at once, but a flame jumped onto his shirt.","zh":"惊慌之中，詹姆斯立刻关掉炉灶，但一团火焰蹿到了他的衬衫上。"},{"en":"He threw himself onto the floor and rolled until the fire on his shirt went out.","zh":"他扑倒在地，在地上打滚，直到衬衫上的火熄灭。"},{"en":"James shouted for water, but Allen remembered the first aid and safety lessons from school.","zh":"詹姆斯喊着要水，但艾伦想起了在学校学过的急救和安全课。"},{"en":"Water can make an oil fire much worse, so Allen quickly got a fire extinguisher instead.","zh":"水会让油火变得更糟，所以艾伦改去迅速拿来了灭火器。"},{"en":"The pan fire was out in seconds; James's arm was red, and that night they decided to eat out, anything but fried chicken.","zh":"锅里的火几秒钟就灭了；詹姆斯的手臂发红，那天晚上他们决定出去吃，除了炸鸡什么都行。"}],"title":"A Cooking Accident","titleZh":"一次烹饪事故 · Section B 阅读"},"dialogue":[{"en":"Please take a seat, Helen. How are you feeling today?","who":"Doctor","zh":"请坐，海伦。你今天感觉怎么样？","role":"female"},{"en":"Not very well. I have a runny nose, and I think I have a fever.","who":"Helen","zh":"不太好。我流鼻涕，还觉得自己发烧了。","role":"girl"},{"en":"Let me take your temperature. Oh, it is quite high.","who":"Doctor","zh":"让我给你量一下体温。哦，体温挺高的。","role":"female"},{"en":"It started yesterday. I felt cold and had very little energy.","who":"Helen","zh":"昨天开始的。我觉得冷，而且没什么精力。","role":"girl"},{"en":"When I tried to get out of bed, I almost fell and hurt myself. My throat hurts too.","who":"Helen","zh":"我试着下床时，差点摔倒伤到自己。我的喉咙也疼。","role":"girl"},{"en":"The back of your throat looks very red. We should do a test, but I believe you have the flu.","who":"Doctor","zh":"你喉咙后部看起来很红。我们应该做个检查，但我认为你得了流感。","role":"female"},{"en":"What should I do, Doctor?","who":"Helen","zh":"医生，我应该怎么办？","role":"girl"},{"en":"You should take some medicine, drink enough water and rest at home.","who":"Doctor","zh":"你应该吃些药，喝足够的水，在家休息。","role":"female"},{"en":"Can I go to school tomorrow?","who":"Helen","zh":"我明天可以去上学吗？","role":"girl"},{"en":"No, you shouldn't. If you go outside, wear a mask so that you do not pass the flu virus to others.","who":"Doctor","zh":"不行，你不应该去。如果你出门，要戴口罩，这样就不会把流感病毒传染给别人。","role":"female"},{"en":"I will. Thank you, Doctor.","who":"Helen","zh":"我会的。谢谢您，医生。","role":"girl"},{"en":"Remember, your health is in your hands. Take good care of yourself, and you should get better soon.","who":"Doctor","zh":"记住，健康掌握在你自己手中。好好照顾自己，你应该很快就会好起来。","role":"female"}],"core":[{"en":"How do we take care of ourselves?","zh":"我们怎样照顾好自己？"},{"en":"What should we do when we don't feel well?","zh":"我们不舒服时应该做什么？"},{"en":"I have a sore throat and a cough.","zh":"我喉咙疼，还咳嗽。"},{"en":"You should see a dentist if you have a toothache.","zh":"如果你牙疼，应该去看牙医。"},{"en":"You shouldn't eat so much next time.","zh":"下次你不应该吃这么多。"},{"en":"You could eat some soft food for now.","zh":"你现在可以吃一些软的食物。"},{"en":"How did you hurt yourself?","zh":"你是怎么伤到自己的？"},{"en":"If we are not careful, we can easily hurt ourselves.","zh":"如果我们不小心，很容易伤到自己。"}],"grammar":{"body":"反身代词表示“……自己”：myself、yourself、himself、herself、itself、ourselves、yourselves、themselves；常用在 hurt oneself、take care of oneself、by oneself（独自）、help yourself（随便吃/拿）等搭配里。提建议用 should / shouldn't / could + 动词原形：should 是“应该”，shouldn't 是“不应该”，could 是“可以”，语气更委婉；三者后面都不加 to，动词也不加 -s。","examples":[{"en":"You should rest at home and drink enough water.","zh":"你应该在家休息，多喝水。（should 提建议）"},{"en":"You shouldn't go to school tomorrow.","zh":"你明天不应该去上学。（shouldn't 劝阻）"},{"en":"You could eat some soft food for now.","zh":"你现在可以吃一些软的食物。（could 更委婉）"},{"en":"Be careful with the knife. Don't cut yourself.","zh":"用刀要小心，别割伤自己。（反身代词 yourself）"}],"title":"反身代词 + should / shouldn't / could 提建议"},"phrases":[["have a fever","发烧"],["have a runny nose","流鼻涕"],["have a sore throat","喉咙疼"],["take one's temperature","量体温"],["take medicine","吃药"],["wear a mask","戴口罩"],["take care of oneself","照顾自己"],["hurt oneself","伤到自己"],["see a dentist","看牙医"],["have a toothache","牙疼"],["be on fire","着火"],["put out the fire","灭火"],["first aid","急救"],["in a panic","惊慌失措地"],["turn off the stove","关掉炉灶"],["be allergic to","对……过敏"]],"readQs":[{"answer":"想听 Allen 讲足球比赛","evidenceIdx":2,"explain":"Allen 足球获胜回家，James 离开厨房去听比赛的情况，油锅没人看着。","options":["想听 Allen 讲足球比赛","想去拿灭火器","想去睡觉","想去买炸鸡"],"q":"James 为什么离开厨房去了客厅？"},{"answer":"油锅","evidenceIdx":4,"explain":"The oil pan was on fire，油锅着火，火焰蹿得很高。","options":["油锅","衬衫和桌子","炉灶旁的书","客厅的沙发"],"q":"厨房里着火的是什么？"},{"answer":"在地上打滚","evidenceIdx":6,"explain":"他扑倒在地打滚，直到衬衫上的火熄灭。","options":["在地上打滚","往身上浇水","用灭火器喷自己","跑到客厅"],"q":"James 怎样扑灭衬衫上的火？"},{"answer":"水会让油火变得更糟","evidenceIdx":8,"explain":"急救课上学过：水会让油火更糟，所以他改用灭火器。","options":["水会让油火变得更糟","家里没有水","水太冷了","James 不让他用"],"q":"Allen 为什么没有用水灭火？"},{"answer":"急救和安全知识能在危险时救命","evidenceIdx":7,"explain":"Allen 想起学校急救和安全课，才没有用水、改用灭火器。","options":["急救和安全知识能在危险时救命","炸鸡最好吃","足球比赛比做饭重要","一个人住不用学做饭"],"q":"这个故事主要告诉我们什么？"}],"build":[{"ans":"You should rest at home and drink enough water.","cn":"你应该在家休息，多喝水。","skeleton":"You should ___ at home and ___ enough water.","tip":"should + 动词原形提建议，后面不加 to","variants":["You should take some medicine and rest.","You should wear a mask outside."]},{"ans":"You shouldn't eat so much next time.","cn":"下次你不应该吃这么多。","skeleton":"You shouldn't ___ so much next time.","tip":"shouldn't + 动词原形，表示不应该做某事","variants":["You shouldn't eat too many sweet things.","You shouldn't drink soft drinks for now."]},{"ans":"If we are not careful, we can easily hurt ourselves.","cn":"如果我们不小心，很容易伤到自己。","skeleton":"If we are not careful, we can easily hurt ___.","tip":"主语是 we，反身代词用 ourselves","variants":["I hurt myself when I fell off my bike.","Be careful with the knife. Don't cut yourself."]}],"writing":{"ladder":[{"cn":"刚才发生了什么事？","en":"What happened just now?","step":"医生问发生了什么"},{"cn":"我在朋友家吃东西时，开始觉得不舒服，喉咙发紧。","en":"I started to feel strange at my friend's house, and my throat felt tight.","step":"病人说症状"},{"cn":"你知道自己对什么过敏吗？什么时候开始不舒服的？","en":"Do you know what you are allergic to? When did you start to feel sick?","step":"医生问过敏与时间"},{"cn":"你应该总是检查吃喝的东西里有什么成分。","en":"You should always check the ingredients of anything you eat or drink.","step":"医生给建议"},{"cn":"谢谢您，库珀医生。我从今以后会更好地照顾自己。","en":"Thank you, Dr Cooper. I will take better care of myself from now on.","step":"病人感谢并承诺"}],"title":"写一段医患对话：Dr Cooper 与 Mark"}},"3":{"passage":{"sentences":[{"en":"When the bell rang, Matt entered the classroom with a heavy heart.","zh":"铃响时，马特心情沉重地走进教室。"},{"en":"His best friend Tom, also on the school basketball team, asked if he still felt blue about Saturday night's game.","zh":"他最好的朋友汤姆也在校篮球队，问他是不是还在为周六晚上的比赛难过。"},{"en":"Matt did not dare to look at Tom, because he felt sorry for letting everybody down.","zh":"马特不敢看汤姆，因为他为让大家失望感到抱歉。"},{"en":"Although he had pushed another player by accident, the referee gave the other team two free throws.","zh":"虽然他是不小心推了对方球员，裁判还是判给对方球队两次罚球。"},{"en":"Matt was shocked, but he knew he had to respect the referee's decision.","zh":"马特很震惊，但他知道自己必须尊重裁判的决定。"},{"en":"He blamed himself because their team had a good chance to win until he made that mistake.","zh":"他责怪自己，因为在犯那个错误之前，他们球队本来很有机会赢。"},{"en":"Tom told him not to be too hard on himself, but to look on the bright side.","zh":"汤姆让他不要对自己太苛刻，要往好的方面看。"},{"en":"Their scores were really close against the best team in the area, and their coach and school were proud of them.","zh":"他们对阵本地区最强的球队，比分非常接近，教练和学校都为他们感到骄傲。"},{"en":"Tom said it was more important to learn from mistakes so that Matt would not repeat them in future.","zh":"汤姆说，更重要的是从错误中学习，这样以后就不会再犯。"},{"en":"Matt felt a bit better and smiled: if they pulled together, they could win next time.","zh":"马特感觉好了一点，笑着说：如果他们齐心协力，下次就能赢。"}],"title":"You Can't Win Them All","titleZh":"你不可能每次都赢 · Section B 阅读"},"dialogue":[{"en":"What's wrong, Judy? You look upset.","who":"Lily","zh":"朱迪，怎么了？你看起来很难过。","role":"young"},{"en":"My parents aren't happy with my grades.","who":"Judy","zh":"我父母对我的成绩不满意。","role":"girl"},{"en":"Really? Weren't your grades pretty good this term?","who":"Lily","zh":"真的吗？你这学期的成绩不是挺好吗？","role":"young"},{"en":"Yes, but my parents have very high standards, and they often compare me with my cousin Kate.","who":"Judy","zh":"是啊，但我父母的标准很高，还经常拿我和表姐凯特比较。","role":"girl"},{"en":"Kate gets better grades, plays the piano well and often wins awards.","who":"Judy","zh":"凯特成绩更好，钢琴弹得好，还经常获奖。","role":"girl"},{"en":"I'm sorry to hear that. Although your parents may not show it, I'm sure they just want you to do well.","who":"Lily","zh":"听到这个我很难过。虽然你父母可能没有表现出来，但我相信他们只是希望你表现好。","role":"young"},{"en":"I know they love me, but sometimes I think they love Kate more.","who":"Judy","zh":"我知道他们爱我，但有时我觉得他们更爱凯特。","role":"girl"},{"en":"Why don't you talk to them? Until you talk to them, they might not know how you feel.","who":"Lily","zh":"你为什么不和他们谈谈呢？你不和他们谈，他们可能就不知道你的感受。","role":"young"},{"en":"I'm afraid I'll cry if we talk.","who":"Judy","zh":"我怕我们一谈我就会哭。","role":"girl"},{"en":"How about writing them a letter so that you can get your message across clearly?","who":"Lily","zh":"给他们写封信怎么样？这样你就能把自己的意思表达清楚。","role":"young"},{"en":"That's a good idea. Writing things down may also make me feel better.","who":"Judy","zh":"这是个好主意。把事情写下来也能让我感觉好一些。","role":"girl"},{"en":"Thanks, Lily. Just talking to you makes me feel better already!","who":"Judy","zh":"谢谢你，莉莉。只是和你聊一聊，就已经让我感觉好多了！","role":"girl"}],"core":[{"en":"How do we deal with our emotions?","zh":"我们怎样处理自己的情绪？"},{"en":"What makes you upset?","zh":"什么让你难过？"},{"en":"Although she was wrong, I hurt her too.","zh":"虽然她做得不对，但我也伤害了她。"},{"en":"You won't know how he feels until you talk to him.","zh":"你不和他谈谈，就不会知道他的感受。"},{"en":"Write to your parents so that they will know how you feel.","zh":"给父母写信，这样他们就会知道你的感受。"},{"en":"If you say something hurtful, you should apologize.","zh":"如果你说了伤人的话，就应该道歉。"},{"en":"Try to control your anger and forgive others.","zh":"试着控制怒火，原谅别人。"},{"en":"Look on the bright side and stay positive.","zh":"往好的方面看，保持积极。"}],"grammar":{"body":"although（虽然）引导让步状语从句，不能和 but 连用；until（直到）引导时间状语从句，not ... until 是“直到……才”；so that（以便；这样）引导目的状语从句，从句常带 can/could/will；if（如果）引导条件状语从句，表将来时主句用 will/can、从句用一般现在时（主将从现）。","examples":[{"en":"Although they may not show it, Judy's parents want her to do well.","zh":"虽然他们可能没有表现出来，但朱迪的父母希望她表现好。（although 让步）"},{"en":"You won't know how she feels until you talk to her.","zh":"你不和她谈谈，就不会知道她的感受。（not ... until 直到……才）"},{"en":"Write them a letter so that you can explain your feelings clearly.","zh":"给他们写封信，这样你就能把感受说清楚。（so that 表目的）"},{"en":"If we pull together, we can win next time.","zh":"如果我们齐心协力，下次就能赢。（if 条件，主将从现）"}],"title":"状语从句 although / until / so that / if"},"phrases":[["be happy with","对……满意"],["compare ... with ...","把……和……比较"],["win awards","获奖"],["look on the bright side","往好的方面看"],["get one's message across","把意思表达清楚"],["write sb. a letter","给某人写信"],["feel blue","感到忧郁"],["with a heavy heart","心情沉重地"],["let everybody down","让大家失望"],["be hard on oneself","对自己太苛刻"],["be proud of","为……感到骄傲"],["learn from mistakes","从错误中学习"],["pull together","齐心协力"],["control one's anger","控制怒火"],["thank sb. for doing sth.","感谢某人做了某事"],["not only ... but also ...","不但……而且……"]],"readQs":[{"answer":"他觉得自己让球队大家失望了","evidenceIdx":2,"explain":"他为让大家失望感到抱歉，甚至不敢看 Tom。","options":["他觉得自己让球队大家失望了","他不想上学","他和 Tom 吵架了","他丢了篮球"],"q":"Matt 为什么心情沉重？"},{"answer":"不小心推了对方球员","evidenceIdx":3,"explain":"虽然是意外，裁判还是判给对方两次罚球。","options":["不小心推了对方球员","把球扔给了裁判","没有参加比赛","和教练争吵"],"q":"Matt 在篮球赛上犯了什么错误？"},{"answer":"震惊，但知道要尊重这个决定","evidenceIdx":4,"explain":"Matt was shocked, but he had to respect the referee's decision。","options":["震惊，但知道要尊重这个决定","完全不在乎","想让 Tom 去争吵","决定再也不打篮球"],"q":"Matt 对裁判的决定是什么态度？"},{"answer":"对阵最强球队，比分还非常接近","evidenceIdx":7,"explain":"比分接近，教练和学校都为他们骄傲。","options":["对阵最强球队，比分还非常接近","他们赢了冠军","教练表扬了 Tom 一个人","对方球队没有得分"],"q":"Tom 为什么说应该为球队感到骄傲？"},{"answer":"不可能每次都赢，要从错误中学习","evidenceIdx":8,"explain":"Tom 说更重要的是从错误中学习，这样以后不再犯。","options":["不可能每次都赢，要从错误中学习","输了就不要再努力","朋友的话不用听","犯错后责怪自己最重要"],"q":"这个故事告诉我们什么道理？"}],"build":[{"ans":"Although they may not show it, your parents want you to do well.","cn":"虽然他们可能没有表现出来，但父母希望你表现好。","skeleton":"Although they may not ___ it, your parents want you to do ___.","tip":"although 引导让步从句，不能再加 but","variants":["Although she was wrong, I hurt her too.","Although the game was hard, we did not give up."]},{"ans":"Until you talk to them, they might not know how you feel.","cn":"你不和他们谈谈，他们就可能不知道你的感受。","skeleton":"Until you ___ to them, they might not know how you ___.","tip":"until 引导时间从句；not ... until 是“直到……才”","variants":["You won't know how he feels until you talk to him.","I never liked science until I took her class."]},{"ans":"Write them a letter so that you can get your message across clearly.","cn":"给他们写封信，这样你就能把意思说清楚。","skeleton":"Write them a letter so that you can get your message ___ ___.","tip":"so that 表目的，从句常带 can/could/will","variants":["We should talk so that we can clear the air.","Learn from your mistakes so that you do not repeat them."]}],"writing":{"ladder":[{"cn":"亲爱的汤普森老师：我想感谢您做我的老师。","en":"Dear Mrs Thompson, I want to thank you for being my teacher.","step":"称呼与感谢目的"},{"cn":"虽然您很忙，还是抽出时间帮助我。","en":"Although you were so busy, you took the time to help me.","step":"第一件事（although）"},{"cn":"直到上了您的课，我才开始喜欢科学，慢慢变得更自信。","en":"I never liked science until I took your class, and slowly I grew more confident.","step":"我的变化（until）"},{"cn":"您倾听我、和我交谈，这样我感觉好多了。","en":"You listened to me and talked with me so that I felt much better.","step":"第二件事（so that）"},{"cn":"感谢您不仅是我的老师，也是我的朋友。此致，凯莉","en":"Thank you for being not only my teacher but also my friend. Sincerely, Kelly","step":"收尾升华与落款"}],"title":"写一封感谢信：感谢帮助过你的人"}},"4":{"passage":{"title":"Reaching New Heights","titleZh":"攀登新高度 · Section B 阅读（珠穆朗玛峰）","sentences":[{"en":"Mount Qomolangma is one of the greatest wonders of the world, and from its top you may feel able to touch the sky.","zh":"珠穆朗玛峰是世界上最伟大的奇观之一，站在山顶，你会觉得自己能触摸到天空。"},{"en":"Only the best climbers can reach the top, and first they must survive the terrible conditions.","zh":"只有最好的登山者才能登顶，而且他们必须先在恶劣的条件下活下来。"},{"en":"Temperatures on the mountain can fall to -30 degrees, with thin air, high cliffs and changeable weather.","zh":"山上气温可降到零下30度，还有稀薄的空气、高高的悬崖和多变的天气。"},{"en":"Before 1960, nobody had reached the top from the northern side, a way climbers called the Death Road.","zh":"1960年以前，没有人从北坡登顶，登山者把那条路称为“死亡之路”。"},{"en":"On 24 May 1960, Liu Lianman, Wang Fuzhou, Qu Yinhua and Gongbu reached the Second Step, 8,600 metres above sea level.","zh":"1960年5月24日，刘连满、王富洲、屈银华和贡布到达海拔8,600米的第二台阶。"},{"en":"Liu let his teammates step on his shoulders, and bit by bit they pulled themselves past the Second Step.","zh":"刘连满让队友踩着他的肩膀，他们一点一点地越过了第二台阶。"},{"en":"At 4:20 a.m. on 25 May, the Chinese national flag flew above the world's highest mountain for the first time.","zh":"5月25日凌晨4:20，中国国旗第一次飘扬在世界最高峰上。"},{"en":"In 1975 another Chinese team climbed Qomolangma for research and left a ladder at the Second Step.","zh":"1975年，另一支中国登山队为科考登顶珠峰，并在第二台阶留下一架梯子。"},{"en":"Until 2007, almost all northern-side climbers used this Chinese Ladder to reach the top much faster.","zh":"直到2007年，几乎所有从北坡攀登的人都用这架“中国梯”更快地登顶。"},{"en":"In 2020 a Chinese team measured Qomolangma at 8,848.86 metres; people still risk their lives to climb it because human curiosity and ambition cannot be stopped.","zh":"2020年，中国队伍测得珠峰高8,848.86米；人们仍冒着生命危险攀登它，因为人类的好奇心和雄心无法阻挡。"}]},"dialogue":[{"who":"Yaming","en":"Welcome back, Ella! How was your trip?","zh":"欢迎回来，Ella！你的旅行怎么样？","role":"yaming"},{"who":"Ella","en":"It was great! We saw the Hukou Waterfall on the Yellow River.","zh":"太棒了！我们在黄河上看到了壶口瀑布。","role":"girl"},{"who":"Ella","en":"Is that the longest river in China?","zh":"那是中国最长的河流吗？","role":"girl"},{"who":"Yaming","en":"No, the Yangtze River is the longest river in China. It travels the farthest and is about 6,300 kilometres long.","zh":"不是，长江才是中国最长的河流。它流程最远，长约6,300公里。","role":"yaming"},{"who":"Yaming","en":"The Yellow River is 5,464 kilometres long and is the second longest. By the way, do you know why it's called the Yellow River?","zh":"黄河长5,464公里，是第二长的。顺便问一下，你知道它为什么叫黄河吗？","role":"yaming"},{"who":"Ella","en":"Because it's yellow?","zh":"因为它是黄色的吗？","role":"girl"},{"who":"Yaming","en":"Right. Some parts of the river carry brown and yellow earth.","zh":"对。河流的一些河段携带棕黄色的泥土。","role":"yaming"},{"who":"Ella","en":"That's interesting! I like learning about rivers. My favourite is the Nile. Did you know it's the longest river in the world?","zh":"真有趣！我喜欢了解河流。我最喜欢尼罗河。你知道它是世界上最长的河流吗？","role":"girl"},{"who":"Yaming","en":"Yes, it's 6,671 kilometres long. It's very important in Egypt's history.","zh":"知道，它长6,671公里。它在埃及历史上非常重要。","role":"yaming"},{"who":"Ella","en":"That's right. Both the Nile and the Yellow River helped ancient civilizations to develop, and they're still very important today.","zh":"没错。尼罗河和黄河都帮助了古代文明的发展，今天仍然非常重要。","role":"girl"},{"who":"Yaming","en":"Yes. In China, we even call the Yellow River our mother river!","zh":"是的。在中国，我们甚至把黄河称为母亲河！","role":"yaming"},{"who":"Ella","en":"We should protect them at all costs.","zh":"我们应该不惜一切代价保护它们。","role":"girl"}],"core":[{"en":"How do we connect with nature?","zh":"我们怎样与自然相连？"},{"en":"What is amazing about nature?","zh":"大自然有什么神奇之处？"},{"en":"What is the highest mountain in the world?","zh":"世界上最高的山是哪一座？"},{"en":"Mount Qomolangma is 8,848.86 metres high.","zh":"珠穆朗玛峰高8,848.86米。"},{"en":"The Yangtze River is the longest river in China, about 6,300 kilometres long.","zh":"长江是中国最长的河流，长约6,300公里。"},{"en":"The Yellow River is 5,464 kilometres long and is the second longest.","zh":"黄河长5,464公里，是第二长的河流。"},{"en":"The Nile is 6,671 kilometres long and is very important in Egypt's history.","zh":"尼罗河长6,671公里，在埃及历史上非常重要。"},{"en":"Why do we explore nature?","zh":"我们为什么探索大自然？"}],"grammar":{"title":"比较级、最高级 + 大数字读法","body":"两者相比用比较级 + than（much/even + 比较级表示“……得多/甚至更……”）；三者以上用 the + 最高级 + in 范围，序数词 + 最高级表示“第几最……”（the second longest），one of the + 最高级 + 复数名词表示“最……之一”。说尺寸用“数字 + 单位 + 形容词”：6,300 kilometres long、8,848.86 metres high。大数字三位一断读 thousand / million，如 6,300 = six thousand three hundred，8,848.86 = eight thousand eight hundred and forty-eight point eight six（英式加 and）。","examples":[{"en":"The Yangtze River is the longest river in China.","zh":"长江是中国最长的河流。（the + 最高级 + in 范围）"},{"en":"The Yellow River is the second longest river in China.","zh":"黄河是中国第二长的河流。（序数词 + 最高级）"},{"en":"Mount Qomolangma is one of the greatest wonders of the world.","zh":"珠穆朗玛峰是世界上最伟大的奇观之一。（one of the + 最高级 + 复数）"},{"en":"The Chinese Ladder helped climbers reach the top much faster.","zh":"“中国梯”帮登山者快得多地登顶。（much + 比较级）"}]},"phrases":[["welcome back","欢迎回来"],["by the way","顺便问一下"],["be called","被称为"],["learn about","了解"],["mother river","母亲河"],["at all costs","不惜一切代价；尽一切努力"],["one of the greatest wonders","最伟大的奇观之一"],["reach the top","登顶；到达顶部"],["deal with","应对；处理"],["be determined to do","决心做某事"],["bit by bit","一点一点地"],["above sea level","海拔；在海平面以上"],["for the first time","第一次"],["risk one's life","冒着生命危险"],["much faster","快得多"],["ancient civilizations","古代文明"]],"readQs":[{"q":"这篇阅读主要讲什么？","options":["珠穆朗玛峰与中国登山队的攀登","壶口瀑布的形成","尼罗河的历史","大堡礁的珊瑚"],"answer":"珠穆朗玛峰与中国登山队的攀登","explain":"文章从珠峰的险恶条件讲到1960、1975、2020年中国队伍的攀登与测量。","evidenceIdx":0},{"q":"1960年以前，北坡路线被登山者称为什么？","options":["母亲河","死亡之路","中国梯","第二台阶"],"answer":"死亡之路","explain":"Before 1960 nobody had reached the top from the northern side, a way climbers called the Death Road.","evidenceIdx":3},{"q":"第二台阶的海拔是多少？","options":["6,300米","5,464米","8,600米","8,848.86米"],"answer":"8,600米","explain":"1960年5月24日四名队员到达海拔8,600米的第二台阶；8,848.86米是珠峰高度。","evidenceIdx":4},{"q":"刘连满怎样帮助队友越过第二台阶？","options":["他架起一架梯子","他让队友踩着他的肩膀","他先登顶再拉绳子","他带队绕到南坡"],"answer":"他让队友踩着他的肩膀","explain":"Liu let his teammates step on his shoulders, and bit by bit they pulled themselves past.","evidenceIdx":5},{"q":"2020年中国队伍测得珠峰多高？","options":["8,848.43米","8,600米","11,000米","8,848.86米"],"answer":"8,848.86米","explain":"2020年测得8,848.86米；8,848.43是听力里被否定的旧数字。","evidenceIdx":9}],"build":[{"cn":"长江是中国最长的河流，长约6,300公里。","skeleton":"The Yangtze River is the ___ river in China, about ___ kilometres long.","ans":"The Yangtze River is the longest river in China, about 6,300 kilometres long.","tip":"the + 最高级 + in 范围；数字 + kilometres long 说长度","variants":["The Nile is 6,671 kilometres long.","The Yellow River is 5,464 kilometres long."]},{"cn":"珠穆朗玛峰是世界上最伟大的奇观之一。","skeleton":"Mount Qomolangma is one of the ___ ___ of the world.","ans":"Mount Qomolangma is one of the greatest wonders of the world.","tip":"one of the + 最高级 + 复数名词","variants":["The Great Barrier Reef is one of the most amazing places to visit.","It is one of the greatest wonders of nature."]},{"cn":"“中国梯”帮登山者快得多地登顶。","skeleton":"The Chinese Ladder helped climbers reach the top much ___.","ans":"The Chinese Ladder helped climbers reach the top much faster.","tip":"much + 比较级，表示“……得多”","variants":["Qomolangma is much higher than that mountain.","This river is much longer than that one."]}],"writing":{"title":"介绍一个自然奇观（练习整理，非教材原文）","ladder":[{"step":"1 点题：用最高级说它是什么","cn":"珠穆朗玛峰是世界上最高的山。","en":"Mount Qomolangma is the highest mountain in the world."},{"step":"2 数据：用大数字 + 单位 + 形容词","cn":"它高8,848.86米。","en":"It is 8,848.86 metres high."},{"step":"3 特点：条件或比较","cn":"山上气温可降到零下30度，登山很危险。","en":"Temperatures can fall to -30 degrees, so climbing it is dangerous."},{"step":"4 感受：为什么重要、要保护","cn":"我们应该不惜一切代价保护大自然。","en":"We should protect nature at all costs."}]}},"5":{"passage":{"title":"How One Girl Saved Many Lives","titleZh":"一个女孩如何拯救许多生命 · Section B 阅读（Tilly Smith 与海啸）","sentences":[{"en":"On 26 December 2004, Tilly Smith, a 10-year-old English schoolgirl, was on holiday with her family in Phuket, Thailand.","zh":"2004年12月26日，10岁的英国女学生蒂莉·史密斯正和家人在泰国普吉岛度假。"},{"en":"That morning everyone was enjoying the beautiful weather; some people were swimming and some were relaxing on the beach.","zh":"那天早上大家都在享受美好的天气；一些人在游泳，一些人在海滩上放松。"},{"en":"While Tilly was walking along the beach, she noticed thick white froth on the waves, coming in instead of going out.","zh":"蒂莉沿海滩散步时，注意到海浪上有厚厚的白色泡沫，而且海浪是涌进来而不是退出去。"},{"en":"She remembered her geography lesson from two weeks before: earthquakes under the sea can create tsunamis.","zh":"她想起两周前的地理课：海底地震会引发海啸。"},{"en":"Tilly cried that a big wave was coming, but her family did not believe her and wanted to continue their walk.","zh":"蒂莉喊道巨浪要来了，但家人不相信她，还想继续散步。"},{"en":"She refused to take a single step further, so her mother walked on alone and the rest of the family returned to the hotel.","zh":"她拒绝再往前走一步，于是母亲独自继续散步，其余家人回到了酒店。"},{"en":"At the hotel, her father told a security guard, who knew about the huge earthquake in nearby Indonesia.","zh":"在酒店，她父亲告诉了一名保安，保安知道附近印度尼西亚发生了大地震。"},{"en":"The guard rushed to get people off the beach as a huge wall of water came from the sea.","zh":"当巨大的水墙从海上来时，保安冲去让人们离开海滩。"},{"en":"Thankfully, Tilly's family made it to safety just as the water hit the hotel, and no one on that beach died.","zh":"幸运的是，就在海水冲进酒店时，蒂莉一家安全脱险，那片海滩上没有人遇难。"},{"en":"The 2004 tsunami caused over 200,000 deaths, but thanks to her knowledge and quick thinking, Tilly saved over 100 lives.","zh":"2004年的海啸造成20多万人死亡，但多亏她的知识和敏捷思考，蒂莉救了100多条生命。"}]},"dialogue":[{"who":"Haitao","en":"Hi, Lisa. Did your family have any trouble during the typhoon?","zh":"嗨，Lisa。台风期间你家遇到什么麻烦了吗？","role":"boy"},{"who":"Lisa","en":"Yes, it was awful.","zh":"是的，太糟糕了。","role":"girl"},{"who":"Haitao","en":"I'm sorry to hear that. Did you know that a typhoon was coming?","zh":"听到这个我很难过。你们知道台风要来了吗？","role":"boy"},{"who":"Lisa","en":"We did, but it was worse than we expected. We were driving home from our relatives' house when the strong winds started.","zh":"我们知道，但情况比预想的更糟。我们正从亲戚家开车回家，这时刮起了强风。","role":"girl"},{"who":"Haitao","en":"Oh no! It's dangerous to travel during a typhoon.","zh":"哦，不！台风期间出行很危险。","role":"boy"},{"who":"Lisa","en":"I know. It was raining hard while we were driving back.","zh":"我知道。我们开车返回时正下着大雨。","role":"girl"},{"who":"Lisa","en":"We almost got into an accident when a truck nearly hit us.","zh":"一辆卡车差点撞到我们，我们差点出事故。","role":"girl"},{"who":"Haitao","en":"Oh dear, I'm glad you were safe!","zh":"天哪，还好你们没事！","role":"boy"},{"who":"Lisa","en":"Yes, but when we got home later, we found water everywhere. The house looked awful! Was yours OK?","zh":"是的，但后来到家时我们发现到处都是水。房子看起来糟透了！你家没事吧？","role":"girl"},{"who":"Haitao","en":"Yes. Luckily, we covered our windows and moved our things off the floor before the typhoon started.","zh":"没事。幸运的是，台风来临前我们遮好了窗户，把东西从地板上移开了。","role":"boy"},{"who":"Haitao","en":"We stored food and water too.","zh":"我们还储存了食物和水。","role":"boy"},{"who":"Lisa","en":"That's good! We'll do that next time.","zh":"那很好！下次我们也要这样做。","role":"girl"}],"core":[{"en":"How do natural disasters affect our lives?","zh":"自然灾害怎样影响我们的生活？"},{"en":"What happens during a natural disaster?","zh":"自然灾害发生时会怎样？"},{"en":"What were you doing when the typhoon hit?","zh":"台风来袭时你正在做什么？"},{"en":"We were driving home when the strong winds started.","zh":"我们正开车回家，这时刮起了强风。"},{"en":"It was raining hard while we were driving back.","zh":"我们开车返回时正下着大雨。"},{"en":"It's dangerous to travel during a typhoon.","zh":"台风期间出行很危险。"},{"en":"What can we do to prepare for the worst?","zh":"我们能做什么来应对最坏情况？"},{"en":"Thanks to her knowledge and quick thinking, she saved over 100 lives.","zh":"多亏她的知识和敏捷思考，她救了100多条生命。"}],"grammar":{"title":"过去进行时 was/were doing + when / while","body":"过去进行时 = was/were + 动词-ing，表示过去某个时刻正在进行的动作。长动作被短动作打断：was/were doing + when + 一般过去时（如 were driving ... when the winds started）；两个长动作同时进行用 while 连接，两边都用过去进行时（如 was raining while we were driving）。提问用 What were you doing when ...? 回答先说正在做的事，再说突然发生的事。","examples":[{"en":"We were driving home when the strong winds started.","zh":"我们正开车回家，这时刮起了强风。（进行 + when + 过去时）"},{"en":"It was raining hard while we were driving back.","zh":"我们开车返回时正下着大雨。（while 两边都进行）"},{"en":"What were you doing when the typhoon hit?","zh":"台风来袭时你正在做什么？（提问）"},{"en":"While Tilly was walking along the beach, she noticed something strange.","zh":"蒂莉沿海滩散步时，注意到奇怪的现象。（while + 进行，主句过去时）"}]},"phrases":[["have trouble","遇到麻烦"],["during the typhoon","在台风期间"],["I'm sorry to hear that","听到这个我很难过"],["rain hard","下大雨"],["get into an accident","出事故"],["cover the windows","遮住窗户"],["move things off the floor","把东西从地板上移开"],["store food and water","储存食物和水"],["on holiday","在度假"],["walk along the beach","沿着海滩走"],["instead of","而不是"],["refuse to do","拒绝做某事"],["security guard","保安"],["jump into action","立刻行动起来"],["thanks to","多亏；由于"],["make it to safety","安全脱险"]],"readQs":[{"q":"这篇阅读主要讲什么？","options":["一个女孩凭所学知识在海啸中救了许多人","台风天怎样储存食物","地理老师怎样上课","普吉岛的旅游景点"],"answer":"一个女孩凭所学知识在海啸中救了许多人","explain":"标题 How One Girl Saved Many Lives，讲 Tilly 认出海啸前兆救人。","evidenceIdx":9},{"q":"Tilly 注意到了什么奇怪现象？","options":["海水退得很远","海浪上有厚白泡沫，海浪涌进来而不是退出去","天上下起大雨","海滩上没人游泳"],"answer":"海浪上有厚白泡沫，海浪涌进来而不是退出去","explain":"thick white froth on the waves, coming in instead of going out。","evidenceIdx":2},{"q":"Tilly 为什么知道海啸要来？","options":["保安提前警告了她","两周前地理课讲过海底地震会引发海啸","她看过天气预报","家人告诉她的"],"answer":"两周前地理课讲过海底地震会引发海啸","explain":"She remembered her geography lesson from two weeks before.","evidenceIdx":3},{"q":"家人起初不相信时，Tilly 做了什么？","options":["独自跑回酒店","继续和家人散步","拒绝再往前走一步","去海里游泳"],"answer":"拒绝再往前走一步","explain":"She refused to take a single step further.","evidenceIdx":5},{"q":"那天那片海滩的结果怎样？","options":["100多人遇难","没有人遇难，Tilly 救了100多条生命","只有 Tilly 一家脱险","酒店被冲毁且无人脱险"],"answer":"没有人遇难，Tilly 救了100多条生命","explain":"no one on that beach died；thanks to her knowledge... saved over 100 lives。","evidenceIdx":8}],"build":[{"cn":"我们正开车回家，这时刮起了强风。","skeleton":"We were ___ home when the strong winds ___.","ans":"We were driving home when the strong winds started.","tip":"过去进行时 + when + 一般过去时：正在做时突然发生","variants":["I was doing my homework when the building shook.","My family were having dinner when she called."]},{"cn":"我们开车返回时正下着大雨。","skeleton":"It was ___ hard while we were ___ back.","ans":"It was raining hard while we were driving back.","tip":"while 连接两个同时进行的过去动作，两边都用 was/were doing","variants":["I was doing chores while my mother was preparing lunch.","What were you doing while it was snowing?"]},{"cn":"多亏她的知识和敏捷思考，她救了100多条生命。","skeleton":"Thanks to her ___ and quick ___, she saved over 100 lives.","ans":"Thanks to her knowledge and quick thinking, she saved over 100 lives.","tip":"thanks to + 名词：多亏……","variants":["Thanks to her knowledge, she knew what to do.","Thanks to quick thinking, they made it to safety."]}],"writing":{"title":"写一次灾害经历与准备（练习整理，非教材原文）","ladder":[{"step":"1 当时正在做什么（过去进行时）","cn":"台风来袭时，我们正在开车回家。","en":"We were driving home when the typhoon hit."},{"step":"2 突然发生了什么（when + 过去时）","cn":"强风刮起，雨下得很大。","en":"The strong winds started and it was raining hard."},{"step":"3 结果怎样","cn":"到家时到处都是水，房子看起来糟透了。","en":"When we got home, we found water everywhere and the house looked awful."},{"step":"4 下次怎样准备","cn":"下次我们会遮好窗户，储存食物和水。","en":"Next time we will cover our windows and store food and water."}]}},"6":{"passage":{"title":"Nancy's Email About Party Manners in France","titleZh":"Nancy 谈法国聚会礼仪的邮件 · Section B 1b 阅读（标题为整理标题）","sentences":[{"en":"Nancy lives in Paris and was a little lonely at first, but she is starting to make friends.","zh":"Nancy 住在巴黎，起初有点孤单，但她开始交到朋友了。"},{"en":"After some embarrassing experiences at a party last month, her friends helped her learn about French customs.","zh":"上个月在一次聚会上经历了一些尴尬事之后，朋友们帮她了解了法国的风俗。"},{"en":"First, do not arrive early for a party; being on time or a few minutes late is normal in France.","zh":"第一，参加聚会不要早到；在法国，准时或晚几分钟到都很正常。"},{"en":"Nancy once arrived ten minutes early, and her friend was surprised because he was still getting everything ready.","zh":"Nancy 有一次提前十分钟到，朋友很惊讶，因为他还在准备一切。"},{"en":"Second, bring a gift when you visit someone, such as chocolates or flowers.","zh":"第二，去拜访别人时要带礼物，比如巧克力或花。"},{"en":"Third, dress for the occasion; Nancy felt silly in a simple blouse and shorts when everyone else was dressed so well.","zh":"第三，要按场合穿着；当其他人都穿得很讲究时，Nancy 穿着简单的衬衫和短裤，觉得自己很傻。"},{"en":"Fourth, do not ask personal questions unless you know the person well, because many French people are quite private.","zh":"第四，除非你和对方很熟，否则不要问私人问题，因为许多法国人很注重隐私。"},{"en":"Questions about age, family, marriage or money can make people uncomfortable, but food and culture are safe topics.","zh":"问年龄、家庭、婚姻或收入会让人不自在，但食物和文化是安全的话题。"},{"en":"Last but not least, use French whenever you can, because it helps you build closer relationships.","zh":"最后但同样重要的是，尽量使用法语，因为这能帮你建立更亲密的关系。"},{"en":"Even a simple “merci” goes a long way, and Diana will see what Nancy means as soon as she arrives.","zh":"哪怕一句简单的“merci（谢谢）”也很有用，Diana 一到那里就会明白 Nancy 的意思。"}]},"dialogue":[{"who":"Sam","en":"What's wrong, Hongli?","zh":"怎么了，Hongli？","role":"boy"},{"who":"Hongli","en":"I'm having dinner at my friend's house tonight, but English table manners are so confusing that I'm a little worried.","zh":"我今晚要去朋友家吃饭，但英国餐桌礼仪太让人困惑了，我有点担心。","role":"girl"},{"who":"Sam","en":"Well, I'm from London. Ask me anything!","zh":"嗯，我来自伦敦。尽管问我吧！","role":"boy"},{"who":"Hongli","en":"Thanks! First, should I bring something?","zh":"谢谢！首先，我应该带点什么吗？","role":"girl"},{"who":"Sam","en":"Bring a small gift, but don't bring food unless the host asks you to.","zh":"带一份小礼物，但除非主人请你带食物，否则不要带。","role":"boy"},{"who":"Sam","en":"And remember to wait for the host to start before you eat.","zh":"还要记得等主人先开始吃，你才能吃。","role":"boy"},{"who":"Hongli","en":"Could you tell me the proper way to use a knife and fork too?","zh":"你也能告诉我正确使用刀叉的方法吗？","role":"girl"},{"who":"Sam","en":"Hold the knife in your right hand and the fork in your left. If you get confused, watch what everyone else does.","zh":"右手拿刀，左手拿叉。如果你感到困惑，就看看别人怎么做。","role":"boy"},{"who":"Hongli","en":"OK. Anything else?","zh":"好的。还有别的吗？","role":"girl"},{"who":"Sam","en":"After the meal, thank the host and say that everything was delicious.","zh":"饭后要感谢主人，并说一切都很美味。","role":"boy"},{"who":"Sam","en":"And most importantly, enjoy yourself!","zh":"而且最重要的是，尽情享受吧！","role":"boy"},{"who":"Hongli","en":"Thanks, I will!","zh":"谢谢，我会的！","role":"girl"}],"core":[{"en":"How do we communicate with people from different cultures?","zh":"我们怎样和不同文化的人交流？"},{"en":"In Japan, we bow as soon as we meet a teacher.","zh":"在日本，我们一见到老师就鞠躬。"},{"en":"In France, we kiss friends on the cheek to say hello.","zh":"在法国，我们亲吻朋友的脸颊来打招呼。"},{"en":"English table manners are so confusing that I'm a little worried.","zh":"英国餐桌礼仪太让人困惑了，我有点担心。"},{"en":"Don't bring food unless the host asks you to.","zh":"除非主人请你带食物，否则不要带。"},{"en":"You should always try to dress for the occasion.","zh":"你应该始终努力按场合穿着得体。"},{"en":"First impressions are so important that I don't want to do anything wrong.","zh":"第一印象非常重要，所以我不想做错任何事。"},{"en":"I'll meet the Zhaos as soon as I land in Shanghai.","zh":"我一到上海就会去见赵一家人。"}],"grammar":{"title":"so ... that / unless / as soon as + -ed/-ing 形容词","body":"so + 形容词/副词 + that ... 表示“如此……以至于……”；unless = if ... not，表示“除非；如果不”，从句用一般现在时表将来；as soon as 表示“一……就……”，同样遵循“主将从现”。-ed 形容词多表人的感受（confused/embarrassed/surprised），-ing 形容词多表事物令人产生的感受（confusing/embarrassing/surprising）。","examples":[{"en":"The manners were so confusing that Hongli felt worried.","zh":"这些礼仪太令人困惑了，以至于 Hongli 感到担心。（so ... that）"},{"en":"Don't ask personal questions unless you know the person well.","zh":"除非你和对方很熟，否则不要问私人问题。（unless）"},{"en":"We bow as soon as we meet a teacher.","zh":"我们一见到老师就鞠躬。（as soon as）"},{"en":"I felt embarrassed because the situation was embarrassing.","zh":"我感到尴尬，因为当时的情形令人难堪。（-ed 表感受，-ing 表令人……）"}]},"phrases":[["shake hands","握手"],["kiss sb. on the cheek","亲吻某人的脸颊"],["table manners","餐桌礼仪"],["a small gift","一份小礼物"],["wait for the host to start","等主人先开始"],["dress for the occasion","按场合穿着"],["personal questions","私人问题"],["conversation topics","聊天话题"],["last but not least","最后但同样重要的是"],["go a long way","很有用；大有帮助"],["as soon as","一……就……"],["first impressions","第一印象"],["look forward to hearing from you","期待收到你的回信"],["be worried about doing sth.","担心做某事"],["give sb. some advice","给某人一些建议"],["enjoy yourself","玩得开心；尽情享受"]],"readQs":[{"q":"Nancy 为什么给 Diana 分享聚会礼仪建议？","options":["她在法国聚会上经历过尴尬事，朋友帮她了解了当地风俗","她在巴黎开了一家餐厅","Diana 请她帮忙买礼物","她想教 Diana 做法国菜"],"answer":"她在法国聚会上经历过尴尬事，朋友帮她了解了当地风俗","explain":"邮件开头说她上个月在聚会上有些尴尬经历，朋友帮她了解这里的风俗。","evidenceIdx":1},{"q":"在法国参加聚会，到达时间怎样比较正常？","options":["提前十分钟到","准时或晚几分钟到","提前一小时去帮忙","越晚到越好"],"answer":"准时或晚几分钟到","explain":"Nancy 的第一条建议是不要早到，准时或晚几分钟都正常。","evidenceIdx":2},{"q":"Nancy 穿衬衫和短裤时为什么觉得自己很傻？","options":["天气太冷了","其他人都穿得很讲究","主人没有准备食物","她忘记带礼物了"],"answer":"其他人都穿得很讲究","explain":"她穿得很简单，而其他人穿得很好，所以要按场合穿着。","evidenceIdx":5},{"q":"下列哪一组是 Nancy 说的安全聊天话题？","options":["年龄和收入","家庭和婚姻","食物和文化","工作和房子"],"answer":"食物和文化","explain":"私人问题要避免，食物和文化是安全话题。","evidenceIdx":7},{"q":"Nancy 为什么建议尽量用法语？","options":["法国人完全不会说英语","用法语能建立更亲密的关系","法语比英语容易学","说“merci”可以代替带礼物"],"answer":"用法语能建立更亲密的关系","explain":"邮件最后一条建议强调用法语有助于拉近关系。","evidenceIdx":8}],"build":[{"cn":"英国餐桌礼仪太让人困惑了，我有点担心。","skeleton":"English table manners are so ___ that I'm ___.","ans":"English table manners are so confusing that I'm a little worried.","tip":"so + 形容词 + that ...：如此……以至于……","variants":["The custom is so surprising that I feel confused.","First impressions are so important that I don't want to do anything wrong."]},{"cn":"除非主人请你带食物，否则不要带。","skeleton":"Don't bring food unless ___.","ans":"Don't bring food unless the host asks you to.","tip":"unless = if ... not：除非；如果不","variants":["Don't ask personal questions unless you know the person well.","We don't usually kiss people unless we love them."]},{"cn":"我一到上海就会去见赵一家人。","skeleton":"I'll meet the Zhaos as soon as I ___.","ans":"I'll meet the Zhaos as soon as I land in Shanghai.","tip":"as soon as：一……就……；主将从现","variants":["We bow as soon as we meet a teacher.","You'll see what I mean as soon as you get here."]}],"writing":{"title":"给外国朋友写邮件：介绍做客礼仪（仿 Nancy / Tina 邮件）","ladder":[{"step":"1 开头问候","cn":"收到你的来信真是太好了。","en":"It's so great to hear from you."},{"step":"2 礼物建议","cn":"去拜访别人时，带一份小礼物。","en":"When you visit someone, bring a small gift."},{"step":"3 餐桌礼仪","cn":"等主人先开始吃，你才能吃。","en":"Wait for the host to start before you eat."},{"step":"4 聊天话题","cn":"食物和文化是安全的聊天话题。","en":"Food and culture are safe conversation topics."},{"step":"5 结尾期待","cn":"我期待很快见到你！","en":"I'm looking forward to seeing you soon!"}]}},"7":{"passage":{"title":"The Secret Garden","titleZh":"秘密花园 · Section B 1b 故事梗概","sentences":[{"en":"Mary Lennox is a spoiled and selfish ten-year-old girl who goes to live with Mr Craven after her parents pass away.","zh":"Mary Lennox 是一个被宠坏、自私的十岁女孩，父母去世后，她去和 Mr Craven 一起生活。"},{"en":"Mr Craven has a huge house but is seldom there, so Mary spends a lot of time alone and bored, and at night she hears crying.","zh":"Mr Craven 有一栋大房子，但很少在那里，所以 Mary 常常独自一人、感到无聊，夜里还听到哭声。"},{"en":"A beautiful garden belonged to Mr Craven's wife; after she died, he locked it up, and no one has seen it for ten years.","zh":"一座美丽的花园曾属于 Mr Craven 的妻子；她去世后，他把花园锁了起来，十年间没有人见过它。"},{"en":"One morning, Mary finds an old key and discovers the secret garden behind a half-hidden door.","zh":"一天早上，Mary 找到一把旧钥匙，发现了半掩的门后面的秘密花园。"},{"en":"Nobody has taken care of the plants, so Mary tells her new friend Dickon, who knows a lot about gardening, and they work together to make it beautiful again.","zh":"没有人照料这些植物，所以 Mary 把秘密告诉新朋友 Dickon，他很懂园艺，他们一起努力让花园重新变美。"},{"en":"One night, Mary hears crying again and discovers her cousin Colin, who has lived alone in a hidden room since his mother's death.","zh":"一天晚上，Mary 又听到哭声，发现了表弟 Colin；母亲去世后，他一直独自住在一间隐蔽的房间里。"},{"en":"Colin has not walked for years because he thinks he has an illness, so Mary and Dickon tell him stories and take him secretly to the garden.","zh":"Colin 多年没有走路，因为他以为自己有病，所以 Mary 和 Dickon 给他讲故事，还偷偷带他去花园。"},{"en":"Over time, Colin grows stronger in the fresh air and proves he is not ill when he gets to his feet for the first time in years.","zh":"渐渐地，Colin 在新鲜空气中变得强壮起来；他多年后第一次站起来，证明自己并没有病。"},{"en":"The three friends spend time together in the garden and grow happier day by day.","zh":"三个朋友在花园里一起度过时光，一天天变得更快乐。"},{"en":"In the end, Mr Craven returns home and is surprised to see Colin walking and running, and the garden alive and beautiful again.","zh":"最后，Mr Craven 回到家，惊讶地看到 Colin 在走、在跑，花园也恢复了生机与美丽。"}]},"dialogue":[{"who":"Peter","en":"What have you read recently, Fu Xing?","zh":"你最近读了什么书，Fu Xing？","role":"peter"},{"who":"Fu Xing","en":"I've just finished Alice's Adventures in Wonderland by Lewis Carroll.","zh":"我刚读完 Lewis Carroll 的《爱丽丝漫游奇境记》。","role":"boy"},{"who":"Fu Xing","en":"It's a fantasy classic about a girl who gets lost in a magical world. Have you ever read it?","zh":"这是一部关于一个女孩迷失在魔法世界的奇幻经典。你读过它吗？","role":"boy"},{"who":"Peter","en":"I've never read it, but I've watched the movie.","zh":"我从没读过它，但我看过电影。","role":"peter"},{"who":"Fu Xing","en":"You should read the book too. I've always preferred the book to the movie.","zh":"你也应该读读这本书。我一直觉得书比电影更好。","role":"boy"},{"who":"Peter","en":"I will! What's your favourite part of the book?","zh":"我会的！你最喜欢书中的哪一部分？","role":"peter"},{"who":"Fu Xing","en":"Do you remember when Alice finds a tiny door, drinks from a bottle and grows smaller?","zh":"你还记得爱丽丝发现一扇小门，喝下瓶子里的东西变小的时候吗？","role":"boy"},{"who":"Peter","en":"I remember! Then she realizes she has forgotten the key on the table, but she is too small to reach it.","zh":"我记得！然后她意识到自己把钥匙忘在桌子上了，可她已经变得太小，够不到了。","role":"peter"},{"who":"Fu Xing","en":"Yes, then she eats a magic cake and grows bigger!","zh":"对，然后她吃了一块魔法蛋糕，又变大了！","role":"boy"},{"who":"Peter","en":"I guess you really love this book!","zh":"我猜你真的很喜欢这本书！","role":"peter"},{"who":"Fu Xing","en":"Yes. I've always loved reading fantasy books.","zh":"是的。我一直喜欢读奇幻书。","role":"boy"},{"who":"Fu Xing","en":"And this story is about growing up. I find it interesting.","zh":"而且这个故事讲的是成长。我觉得它很有趣。","role":"boy"}],"core":[{"en":"Why should we read great books?","zh":"为什么要读好书？"},{"en":"What have you read recently?","zh":"你最近读了什么书？"},{"en":"Have you decided on a book for your report?","zh":"你选定要写进读书报告里的书了吗？"},{"en":"I've just finished Alice's Adventures in Wonderland.","zh":"我刚读完《爱丽丝漫游奇境记》。"},{"en":"I've never read it, but I've watched the movie.","zh":"我从没读过它，但我看过电影。"},{"en":"Zhong Yi has chosen The Romance of the Three Kingdoms for the book report.","zh":"Zhong Yi 选择了《三国演义》做读书报告。"},{"en":"Linda has already read Oliver Twist twice.","zh":"Linda 已经读过两遍《雾都孤儿》了。"},{"en":"This book has taught me not to give up or doubt myself.","zh":"这本书教会我不要放弃，也不要怀疑自己。"}],"grammar":{"title":"现在完成时 have/has done + ever/never/just/already/yet","body":"现在完成时 = have/has + 过去分词，表示过去发生的事与现在有关，或状态持续到现在。ever 常用于疑问句（曾经），never 表示“从未”，just 表示“刚刚”，already 表示“已经”（多用于肯定句），yet 表示“还；尚”（多用于否定句和疑问句句末）。","examples":[{"en":"Have you ever read Alice's Adventures in Wonderland?","zh":"你读过《爱丽丝漫游奇境记》吗？（ever 用于疑问句）"},{"en":"I've never read it, but I've watched the movie.","zh":"我从没读过它，但我看过电影。（never 表示从未）"},{"en":"She has just finished the book, and she has already read it twice.","zh":"她刚读完这本书，而且已经读过两遍了。（just / already）"},{"en":"I haven't read it yet, but I've already borrowed it from the library.","zh":"我还没读它，但我已经从图书馆借来了。（yet 用于否定句）"}]},"phrases":[["decide on a book","选定一本书"],["hear of","听说"],["get lost in a magical world","迷失在魔法世界"],["prefer the book to the movie","觉得书比电影更好"],["be forced to steal things","被迫偷东西"],["historical fiction","历史小说"],["the main character","主人公"],["pass away","去世"],["lock up","锁起来"],["take care of the plants","照料植物"],["know a lot about gardening","很懂园艺"],["get to one's feet","站起来"],["day by day","一天天地"],["in the end","最后"],["be inspired by","受到……的激励"],["recommend a book","推荐一本书"]],"readQs":[{"q":"Mary 为什么去和 Mr Craven 一起生活？","options":["她的父母去世了","她想学园艺","Mr Craven 请她修花园","她在学校放假了"],"answer":"她的父母去世了","explain":"故事开头说 Mary 的父母去世后，她去和 Mr Craven 一起生活。","evidenceIdx":0},{"q":"花园为什么被锁了十年？","options":["钥匙丢了","花园主人搬走了","Mr Craven 的妻子去世后，花园成了他痛苦的回忆","植物需要休息"],"answer":"Mr Craven 的妻子去世后，花园成了他痛苦的回忆","explain":"花园属于 Mr Craven 的妻子，她去世后他把花园锁了起来。","evidenceIdx":2},{"q":"Dickon 怎样帮助 Mary？","options":["他教 Mary 骑马","他很懂园艺，和 Mary 一起让花园重新变美","他把 Colin 带回家","他给 Mary 一把新钥匙"],"answer":"他很懂园艺，和 Mary 一起让花园重新变美","explain":"Dickon 懂园艺，两人一起打理花园。","evidenceIdx":4},{"q":"Colin 多年没有走路的原因是什么？","options":["他的腿受伤了","他以为自己有病","花园的门锁着","Mr Craven 不让他出门"],"answer":"他以为自己有病","explain":"Colin 以为自己有病，所以多年没有走路。","evidenceIdx":6},{"q":"故事结尾 Mr Craven 为什么惊讶？","options":["花园里种满了新花","Mary 学会了园艺","Colin 能走能跑，花园也恢复了生机","Dickon 住进了大房子"],"answer":"Colin 能走能跑，花园也恢复了生机","explain":"他回家看到 Colin 在走、在跑，花园像从前一样生机勃勃。","evidenceIdx":9}],"build":[{"cn":"我刚读完《爱丽丝漫游奇境记》。","skeleton":"I've just ___ Alice's Adventures in Wonderland.","ans":"I've just finished Alice's Adventures in Wonderland.","tip":"have just done：刚刚做完某事","variants":["I've just chosen Journey to the West for my book report.","She has just finished reading the story."]},{"cn":"我从没读过它，但我看过电影。","skeleton":"I've never ___ it, but I've ___ the movie.","ans":"I've never read it, but I've watched the movie.","tip":"never 表示“从未”，与现在完成时连用","variants":["I've never heard of The Three-Body Problem.","He has never read Ernest Hemingway."]},{"cn":"我还没读它，但我已经从图书馆借来了。","skeleton":"I haven't read it ___, but I've ___ borrowed it from the library.","ans":"I haven't read it yet, but I've already borrowed it from the library.","tip":"yet 用于否定句，already 用于肯定句","variants":["Have you chosen a book yet?","I've already read Oliver Twist twice."]}],"writing":{"title":"写一篇读书报告（仿 Section B 3a《老人与海》报告）","ladder":[{"step":"1 书的基本信息","cn":"我最喜欢的书是《秘密花园》。","en":"My favourite book is The Secret Garden."},{"step":"2 作者信息","cn":"它由 Frances Hodgson Burnett 所著。","en":"It was written by Frances Hodgson Burnett."},{"step":"3 故事梗概","cn":"故事讲的是 Mary 和朋友们让秘密花园重新变美。","en":"The story is about Mary and her friends making a secret garden beautiful again."},{"step":"4 读书感悟","cn":"这本书教会我，友谊和新鲜空气能让人变得更快乐、更强壮。","en":"This book has taught me that friendship and fresh air can make people happier and stronger."},{"step":"5 推荐","cn":"如果你从没读过它，我推荐这本书。","en":"If you've never read it, I recommend this book."}]}},"8":{"passage":{"title":"A Blue Sky Rescue Volunteer's Speech","titleZh":"蓝天救援队志愿者的演讲 · Section B 1b 阅读（标题为整理标题）","sentences":[{"en":"A Blue Sky Rescue volunteer begins the speech with a personal story.","zh":"一位蓝天救援队志愿者用自己的故事开始演讲。"},{"en":"In 2008, the speaker was hiking in the mountains with friends when one of them fell and got a bad head injury.","zh":"2008 年，演讲者和朋友在山里徒步时，其中一人摔倒，头部受了重伤。"},{"en":"It was dark and they could not see where they were, so they called an emergency number and waited for help.","zh":"天已经黑了，他们看不清自己在哪儿，于是拨打了紧急求救电话，等待救援。"},{"en":"After some time, they heard dogs barking and the voices of the Blue Sky Rescue team, and they were so thankful to be found.","zh":"过了一段时间，他们听到狗叫声和蓝天救援队的声音，非常感激自己被找到了。"},{"en":"The speaker has never forgotten that day and signed up with Blue Sky Rescue in 2009.","zh":"演讲者从未忘记那一天，并在 2009 年报名加入了蓝天救援队。"},{"en":"The team has been to schools and communities to teach children and adults how to stay safe and prepare for the worst.","zh":"救援队去过学校和社区，教孩子和大人如何保持安全、为最坏的情况做准备。"},{"en":"They have provided medical aid and searched for missing people after disasters, like the 2013 earthquake in Ya'an and the typhoon in the Philippines.","zh":"他们在灾害后提供医疗援助、搜寻失踪人员，比如 2013 年雅安地震和菲律宾台风。"},{"en":"In 2023, they even helped in places as far away as Türkiye.","zh":"2023 年，他们甚至远赴土耳其提供帮助。"},{"en":"Volunteering has taught the speaker practical life-saving skills, the power of teamwork and the value of every life.","zh":"志愿服务教会演讲者实用的救生技能、团队合作的力量，以及每一条生命的价值。"},{"en":"The work is difficult and unpaid, but together, volunteers can make a difference.","zh":"这项工作艰难、没有报酬，但志愿者们一起努力，就能带来改变。"}]},"dialogue":[{"who":"Ella","en":"Hi, Teng Fei. What are your plans for the summer holidays?","zh":"嗨，腾飞。你暑假有什么计划？","role":"girl"},{"who":"Teng Fei","en":"I think I'll do some volunteer work at a nursing home with my youth group.","zh":"我想和我的青年团体一起在养老院做一些志愿工作。","role":"boy"},{"who":"Teng Fei","en":"I've been a volunteer there since last year.","zh":"从去年起我就一直在那里做志愿者。","role":"boy"},{"who":"Ella","en":"Oh! What do you do there?","zh":"哦！你在那里都做些什么？","role":"girl"},{"who":"Teng Fei","en":"I exercise with the elderly to help them stay active.","zh":"我和老人们一起锻炼，帮助他们保持活力。","role":"boy"},{"who":"Teng Fei","en":"Sometimes I play Chinese chess with them, and I've even taught some of them how to use a mobile phone.","zh":"有时我和他们下中国象棋，我甚至还教过他们中的一些人怎么用手机。","role":"boy"},{"who":"Ella","en":"That's great. Do their families visit them often?","zh":"那真好。他们的家人常来看望他们吗？","role":"girl"},{"who":"Teng Fei","en":"Some do, but not all. Many elderly people are very lonely.","zh":"有些来，但不是所有人都来。许多老人很孤独。","role":"boy"},{"who":"Ella","en":"That makes me sad. We'll all be old one day too, so it's important to care for the elderly.","zh":"那让我很难过。我们有一天也都会变老，所以关爱老人很重要。","role":"girl"},{"who":"Teng Fei","en":"That's right! They have so many interesting life stories and experiences to share with us.","zh":"说得对！他们有很多有趣的人生故事和经历可以和我们分享。","role":"boy"},{"who":"Ella","en":"Can I join your group of volunteers? I'd love to help.","zh":"我可以加入你们的志愿者队伍吗？我很愿意帮忙。","role":"girl"},{"who":"Teng Fei","en":"Yes, come along! It's fun to volunteer together.","zh":"当然，一起来吧！一起做志愿者很有趣。","role":"boy"}],"core":[{"en":"Why should we help others?","zh":"为什么要帮助别人？"},{"en":"What are your plans for the summer holidays?","zh":"你暑假有什么计划？"},{"en":"I've been a volunteer there since last year.","zh":"从去年起我就一直在那里做志愿者。"},{"en":"How long have you been a volunteer?","zh":"你做志愿者多久了？"},{"en":"It's important to care for the elderly.","zh":"关爱老人很重要。"},{"en":"I signed up with Blue Sky Rescue in 2009.","zh":"2009 年我报名加入了蓝天救援队。"},{"en":"Do you want to make a difference in someone's life?","zh":"你想为别人的生活带来改变吗？"},{"en":"Together we can make a difference!","zh":"我们一起就能带来改变！"}],"grammar":{"title":"现在完成时表持续：since + 时间点 / for + 时间段","body":"表示从过去持续到现在的状态时，用 have/has done。since 后接时间点或过去时从句（since last year / since 2009 / since his mother died），for 后接时间段（for two years / for a long time）。问持续多久用 How long have you ...? 注意短暂性动词不能直接与 for/since 表持续，要换成延续性说法。","examples":[{"en":"I've been a volunteer there since last year.","zh":"从去年起我就一直在那里做志愿者。（since + 时间点）"},{"en":"Rose has been a volunteer at an animal shelter for two years.","zh":"Rose 在动物收容所做志愿者已经两年了。（for + 时间段）"},{"en":"How long have you been a volunteer?","zh":"你做志愿者多久了？（How long 提问持续时间）"},{"en":"He has lived alone in a hidden room since his mother died.","zh":"母亲去世后，他一直独自住在一间隐蔽的房间里。（since + 从句）"}]},"phrases":[["make a difference","带来改变；起重要作用"],["volunteer work","志愿工作"],["at a nursing home","在养老院"],["youth group","青年团体"],["the elderly","老年人"],["stay active","保持活力"],["play Chinese chess","下中国象棋"],["care for the elderly","关爱老人"],["sign up with","报名加入（组织）"],["emergency number","紧急求救电话"],["medical aid","医疗援助"],["search for missing people","搜寻失踪人员"],["life-saving skills","救生技能"],["the power of teamwork","团队合作的力量"],["be willing to help others","愿意帮助他人"],["drop sb. an email","给某人发邮件"]],"readQs":[{"q":"演讲者为什么想成为蓝天救援队志愿者？","options":["2008 年徒步时同伴受伤，他们被蓝天救援队救了","学校要求每个学生做志愿者","他想去土耳其旅行","他的朋友都在救援队"],"answer":"2008 年徒步时同伴受伤，他们被蓝天救援队救了","explain":"演讲从 2008 年山里遇险、被救援队找到的故事讲起。","evidenceIdx":3},{"q":"演讲者哪一年加入蓝天救援队？","options":["2008 年","2009 年","2013 年","2023 年"],"answer":"2009 年","explain":"他从未忘记遇险那天，2009 年报名加入。","evidenceIdx":4},{"q":"救援队在学校和社区做什么？","options":["教孩子和大人如何保持安全、做最坏的准备","卖救援装备","组织徒步比赛","教学生下中国象棋"],"answer":"教孩子和大人如何保持安全、做最坏的准备","explain":"他们去学校和社区教安全与应急准备。","evidenceIdx":5},{"q":"下列哪件事是演讲中提到的救援经历？","options":["2013 年雅安地震后提供医疗援助、搜寻失踪人员","在养老院陪老人锻炼","在动物收容所清理笼子","在海滩捡瓶子和罐子"],"answer":"2013 年雅安地震后提供医疗援助、搜寻失踪人员","explain":"演讲提到 2013 年雅安地震和同年菲律宾台风。","evidenceIdx":6},{"q":"志愿服务教会演讲者什么？","options":["怎样做生意","救生技能、团队合作的力量和每条生命的价值","怎样写演讲稿","怎样教老人用手机"],"answer":"救生技能、团队合作的力量和每条生命的价值","explain":"这是演讲后半部分总结的收获。","evidenceIdx":8}],"build":[{"cn":"从去年起我就一直在那里做志愿者。","skeleton":"I've been a volunteer there since ___.","ans":"I've been a volunteer there since last year.","tip":"since + 时间点：自从……以来","variants":["She has been a volunteer at a nursing home since last August.","I've been a volunteer ever since 2009."]},{"cn":"她在动物收容所做志愿者已经两年了。","skeleton":"She has been a volunteer at an animal shelter for ___.","ans":"She has been a volunteer at an animal shelter for two years.","tip":"for + 时间段：持续了多长时间","variants":["I've only been a guide here for two weeks.","He has volunteered here for a long time."]},{"cn":"你做志愿者多久了？","skeleton":"How long have you ___ a volunteer?","ans":"How long have you been a volunteer?","tip":"How long + 现在完成时：问持续多久","variants":["How long has he worked as a volunteer at the museum?","How long have you been a volunteer with this organization?"]}],"writing":{"title":"写一则学生志愿者招募广告（仿 Section B 3a）","ladder":[{"step":"1 标题吸引人","cn":"招募学生志愿者","en":"STUDENT VOLUNTEERS WANTED"},{"step":"2 开头提问","cn":"你想为别人的生活带来改变吗？","en":"Do you want to make a difference in someone's life?"},{"step":"3 志愿者任务","cn":"带国际学生参观你的家乡，介绍中国文化。","en":"Take the international students on a tour of your hometown and introduce Chinese culture to them."},{"step":"4 希望的条件","cn":"我们希望你愿意帮助他人，并且英语说得好。","en":"We hope you are willing to help others and speak good English."},{"step":"5 报名方式","cn":"想和我们一起做志愿者，就给我们发封邮件吧！","en":"To volunteer with us, just drop us an email!"}]}}};
 var CORE_SENTS=[
 {en:"How do you spend your free time?",zh:"你怎样度过空闲时间？"},
 {en:"Why are free-time activities important?",zh:"为什么空闲活动重要？"},
@@ -1103,10 +1113,7 @@ var EXAM=[
 var SHOP_DEFAULT=[{id:"shop1",name:"一本自己喜欢的书",price:250},
 {id:"shop2",name:"一次家庭活动（家长陪）",price:500},
 {id:"shop3",name:"一个大愿望（和家长商量）",price:1000}];
-var LISTEN_SENTS=[];
-PASSAGE.sentences.forEach(function(s,i){LISTEN_SENTS.push({id:"g8u1-p"+i,en:s.en,zh:s.zh,src:"阅读"});});
-DIALOGUE.forEach(function(s,i){LISTEN_SENTS.push({id:"g8u1-d"+i,en:s.en,zh:s.zh,src:"对话 · "+s.who,who:s.who});});
-CORE_SENTS.forEach(function(s,i){LISTEN_SENTS.push({id:"g8u1-c"+i,en:s.en,zh:s.zh,src:"核心句"});});
+var LISTEN_SENTS=[]; /* Unit1-8 课文/对话/核心句，LESSONS 建好后填充（见下方） */
 /* 等级阈值照口语王，称号换学生向；徽章随等级变 */
 var LEVEL_XP=[0,80,180,320,500,750,1050,1400,1800,2300];
 var LEVEL_TITLES=["拾光","启卷","听澜","识记","流畅","悦读","妙笔","达意","贯通","凌云"];
@@ -1160,7 +1167,7 @@ function allWords(units){var out=[];(units||[1,2,3,4,5,6,7,8]).forEach(function(
 /* ---------- 状态（0.1.1 存档兼容迁移，坏备份不砖机） ---------- */
 function defaultBook(){return{xp:0,xpLedger:{},tasks:{},examPassed:{},unlocked:[1],wrong:[],
  examHistory:[],listenHeard:{},srs:{},favSent:[],favWord:[],speakBest:{},studyMin:{},
- lastExamKeys:[],levelFloor:1,examBest:{},learnDays:{},unlockedLessons:[],passedLessons:{},firstPassClaimed:{},examDay:{},wordBatch:{},studySec:{},wrongCleared:0,wrongAdded:0,readingDay:{}};}
+ lastExamKeys:[],levelFloor:1,examBest:{},learnDays:{},unlockedLessons:[],passedLessons:{},firstPassClaimed:{},examDay:{},wordBatch:{},studySec:{},wrongCleared:0,wrongAdded:0,readingDay:{},writing:{},sectionDone:{}};}
 var SHOP_IMG_TOTAL_MAX=600000,SHOP_IMG_ONE_MAX=180000;
 function defaultWallet(){return{coins:0,coinLedger:{},coinDay:{},pendingCoins:[],
  shop:SHOP_DEFAULT.map(function(x){return{id:x.id,name:x.name,price:x.price,img:""};}),
@@ -1260,6 +1267,8 @@ function normBook(x){var b=defaultBook();if(!isObj(x))return b;
     total:clampInt(h.total,0,100,0),coins:clampNum(h.coins,0,1000,0),
     answered:clampInt(h.answered,0,100,-1),tainted:!!h.tainted,
     sub:isObj(h.sub)?h.sub:{}};});
+ if(isObj(x.writing))Object.keys(x.writing).slice(0,200).forEach(function(k){
+  if(x.writing[k]&&String(k).length<40)b.writing[k]=true;});
  if(isObj(x.listenHeard))Object.keys(x.listenHeard).slice(0,400).forEach(function(d){
   if(Array.isArray(x.listenHeard[d]))b.listenHeard[d]=x.listenHeard[d]
    .filter(function(id){return typeof id==="string"&&id.length<60;}).slice(0,400);});
@@ -1293,6 +1302,8 @@ function normBook(x){var b=defaultBook();if(!isObj(x))return b;
   b.readingDay={date:x.readingDay.date,
    heard:Array.isArray(x.readingDay.heard)?x.readingDay.heard.slice(0,40).map(function(v){return String(v).slice(0,60);}):[],
    passed:!!x.readingDay.passed};
+ b.writing=isObj(x.writing)?x.writing:{};
+ b.sectionDone=isObj(x.sectionDone)?x.sectionDone:{};
  b.wrongCleared=clampInt(x.wrongCleared,0,100000,0);
  b.wrongAdded=clampInt(x.wrongAdded,0,100000,0);
  /* 等级不倒退：旧 xp 按旧阈值算出的已显示等级记为下限 */
@@ -1489,7 +1500,7 @@ function openAutoBackup(){
  if(!list.length)html+='<p class="muted small">还没有自动备份，学一次就会生成。</p>';
  list.forEach(function(b){
   html+='<div class="setrow"><span class="grow"><b>'+esc(b.label)+'</b>'+
-   '<span class="desc">'+(b.ok?("金币 "+fmtCoin(b.coins)+" · 打卡 "+b.days+" 天"):"读不出来")+
+   '<span class="desc">'+(b.ok?("金币 "+fmtCoin(b.coins)+" · 学过 "+b.days+" 天"):"读不出来")+
    ' · '+fmtSize(b.size)+'</span></span>'+
    (b.ok?'<button class="btn sm ghost" data-k="'+esc(b.key)+
     '" onclick="restoreAutoBackup(this.getAttribute(\'data-k\'))">恢复</button>':"")+'</div>';});
@@ -1727,12 +1738,16 @@ function streakWeeks(atDate){
  return n;}
 function streak(){return streakWeeks();} /* 兼容旧调用，现为连续周数 */
 function weekStatusText(){
- var wi=weekInfo();
- if(wi.complete)return "本周已完成（学了 "+wi.days+" 天"+(wi.makeup?"，家长补周":"")+
-  "）· 连续 "+streakWeeks()+" 周";
- return "本周 "+wi.days+"/2 天，还差 "+(2-wi.days)+" 天 · 连续 "+streakWeeks()+
-  " 周（工作日在学校自动冻结，周末学满 2 天就行）";}
+ var wi=weekInfo(),total=Object.keys(S.checkin.days).length;
+ return "本周学了 "+wi.days+" 天 · 累计 "+total+" 天，时间不固定，学多少算多少";}
 function taskState(id){var t=curBook().tasks[todayStr()]||{};return t[id]||"";}
+var STEP4={lr:["listen","read"],sp:["speak"],wt:["write","practice"],rv:["review"]};
+function stepState(id){var ids=STEP4[id]||[id];
+ if(ids.some(function(x){return taskState(x)==="done";}))return "done";
+ if(ids.some(function(x){return taskState(x)==="doing";}))return "doing";
+ return "";}
+function stepsDoneN(){return ["lr","sp","wt","rv"].filter(function(x){
+ return stepState(x)==="done";}).length;}
 function touchTask(id){
  if(taskState(id)!=="done")setTask(id,"doing");}
 function setTask(id,st){var b=curBook(),d=todayStr();
@@ -1743,51 +1758,20 @@ function touchLearning(what){ markActivity();
  var b=curBook();
  if(!b.learnDays)b.learnDays={};
  b.learnDays[todayStr()]=true;
- if(!S.checkin.days[todayStr()]){
-  S.checkin.days[todayStr()]=true;save();
-  /* 打卡币两钱包各2.5，不因先学哪个身份吃亏 */
-  var got=awardCat("task",2.5,"task-checkin",null,true);
-  var _curId=S.identity,_other=_curId==="zero"?"textbook":"zero";
-  S.identity=_other;var got2=awardCat("task",2.5,"task-checkin",null,true);
-  S.identity=_curId;got=Math.round((got+got2)*10)/10;save();
-  var wi=weekInfo();
-  toast(wi.complete?("本周打卡完成，连续 "+streakWeeks()+" 周"+
-    (got?" · +"+fmtCoin(got)+" 任务金币":""))
-   :("已打卡，本周 "+wi.days+"/2 天"+(got?" · +"+fmtCoin(got)+" 任务金币":"")));
-  renderTopbar();
- }else save();}
-function doMakeupWeek(ws){ /* 家长 PIN 免费补一周，不扣币、不发币 */
- if(ws>=weekStartOf(todayStr())){toast("只能补过去没学满的周，本周还没结束");return;}
- if(weekComplete(ws)){toast("这一周已经完成了，不用补");return;}
- if(S.installDate&&offsetDay(ws,6)<S.installDate){
-  toast("这是装 App 之前的周，不用补");return;}
- parentGate(function(){
-  confirmModal("家长补周 "+ws+" 这一周",
-   "免费补上这一周，只恢复连续周数，不扣金币、不发金币。孩子生病/放假没学时用。",
-   "确认补周",function(){
-   if(!S.checkin.makeupWeeks)S.checkin.makeupWeeks={};
-   S.checkin.makeupWeeks[ws]=true;save();
-   toast("补周成功，连续 "+streakWeeks()+" 周");
-   closeModal();render();renderTopbar();});});}
-function openMakeup(){ /* 周打卡一览 + 家长补周（已取消扣币补签） */
- var html='<h2>周打卡</h2><p class="muted small">自然周（周一到周日）学满 2 天='+
-  '本周完成。工作日在学校自动冻结，假期多学照常算；整周没学满才断连续。'+
-  '家长可用 PIN 免费补一周，不扣币。</p>'+
-  '<p class="small"><b>'+esc(weekStatusText())+'</b>'+
-  (S.checkin.legacyDays?' · 以前连续 '+S.checkin.legacyDays+' 天（已改按周算）':"")+'</p>';
+ if(!S.checkin.days[todayStr()]){S.checkin.days[todayStr()]=true;renderTopbar();}
+ save();}
+function openMakeup(){ /* 学习记录一览（原周打卡已取消，不补周不施压） */
+ var html='<h2>学习记录</h2><p class="muted small">时间不固定，不打卡、不算连续。'+
+  '学了就记一笔，家长看个大概就行。</p>'+
+  '<p class="small"><b>'+esc(weekStatusText())+'</b></p>';
  var cur=weekStartOf(todayStr());
  for(var i=0;i<8;i++){
   var ws=offsetDay(cur,-7*i),wi=weekInfo(ws);
-  var isCur=i===0;
   var label=ws.slice(5)+" ~ "+offsetDay(ws,6).slice(5);
-  var st=wi.complete?'<span class="pill green">已完成'+(wi.makeup?"（补周）":"")+'</span>'
-   :isCur?'<span class="pill goldp">'+wi.days+'/2 待补</span>'
-   :'<span class="pill redp">没学满 '+wi.days+'/2</span>';
-  html+='<div class="weekrow"><span class="grow"><b>'+(isCur?"本周 ":i===1?"上周 ":"")+
+  html+='<div class="weekrow"><span class="grow"><b>'+(i===0?"本周 ":i===1?"上周 ":"")+
    label+'</b><span class="desc" style="display:block;color:var(--muted);font-size:12px">'+
-   '学了 '+wi.days+' 天</span></span>'+st+
-   (!isCur&&!wi.complete?'<button class="btn sm ghost" onclick="doMakeupWeek(\''+ws+
-    '\')">家长补周</button>':"")+'</div>';}
+   '学了 '+wi.days+' 天</span></span>'+
+   '<span class="pill'+(wi.days?" green":"")+'">'+wi.days+' 天</span></div>';}
  html+='<button class="btn ghost" style="width:100%;margin-top:12px" onclick="closeModal()">关闭</button>';
  openModal(html);}
 
@@ -1964,7 +1948,7 @@ function speak(text,rate,pitch,lang,role){
   pendingSpeak={id:id,res:res,timer:timer,text:text,rate:rate,pitch:pitch,lang:lang};
   if(window.TBNative&&typeof TBNative.playVoice==="function"){
    try{
-    var cls=lang==="zh"?"zh":(role==="peter"||role==="yaming"?role:"main");
+    var cls=lang==="zh"?"zh":(["peter","yaming","male","female","young","elder","boy","girl"].indexOf(role)>=0?role:"main");
     if(TBNative.playVoice(text,lang,cls,rate||1,id))return;
    }catch(e){}}
   if(window.TBNative&&typeof TBNative.speak==="function"){
@@ -2382,8 +2366,8 @@ function renderTopbar(){
   '<button class="'+(isZero()?"on":"")+'" onclick="switchIdentity(\'zero\')">零基础</button></div>'+
   (!isZero()?'<button class="chip gradepill" onclick="openGradePicker()">'+gradeShort()+' ⇄</button>':"")+
   '<div class="spacer"></div>'+
-  '<button class="statpill streakchip" onclick="go(\'growth\')" title="'+esc(weekStatusText())+'">'+
-  ICONS.flame+streakWeeks()+' 周'+(wi.complete?"":" · "+wi.days+"/2")+'</button>'+
+  '<button class="statpill" onclick="go(\'growth\')" title="'+esc(weekStatusText())+'">'+
+  '本周 '+wi.days+' 天</button>'+
   '<button class="statpill" onclick="mineGroup=0;go(\'mine\',true)">'+ICONS.coin+
   fmtCoin(W().coins)+'</button></div>';}
 function resetTransientViews(){
@@ -2415,11 +2399,11 @@ function navGo(id){
 
 /* ---------- 路由/返回子层级 ---------- */
 var view="today",viewStack=[],navSource="today";
-var lessonTab="read",lessonIdx=0,myRole="Peter";
+var lessonTab="read",lessonIdx=0,myRole="Peter",lessonUnit=1,lessonSection="A";
 var roleState={playing:false,idx:-1,scores:{}};
 var passageState={playing:false,idx:0,scores:{}};
 var carouselIdx=0,examState=null,examResult=null,quizState=null;
-var libSeg="sent",libUnit=1,libIdx=0,libGrade=null,libBook=null;
+var libSeg="sent",libUnit=1,libIdx=0,libGrade=null,libBook=null,nbLibCatOpen=false;
 var libQ={sent:"",word:"",text:""},libScroll={sent:0,word:0,text:0};
 var lessonDirectBack=false;
 var mineGroup=0,noteTab="fav",historyAll=false,packsOpen=false;
@@ -2496,6 +2480,8 @@ function render(){
  else if(view==="grammarbook")el.innerHTML=viewGrammarBook();
  else if(view==="quicktb")el.innerHTML=viewQuickTb();
  else if(view==="bargain")el.innerHTML=viewBargain();
+ else if(view==="writing")el.innerHTML=viewWriting();
+ else if(view==="flow")el.innerHTML=viewFlow();
  if(banner)el.innerHTML=banner+el.innerHTML;
  Object.keys(saved).forEach(function(id){var n=document.getElementById(id);
   if(n&&saved[id]&&document.activeElement!==n)n.value=saved[id];});
@@ -2592,13 +2578,15 @@ function heroHtml(){
    '<div class="hero-btns"><button class="hero-mainbtn" onclick="switchBook(8,\'下\')">去八年级下册 ›</button>'+
    '<button class="hero-subbtn" onclick="go(\'lib\',true)">词句库</button></div>';
  }else if(carouselIdx===0){
-  body=   '<div class="hero-unitno">Unit 1</div>'+
-   '<div class="hero-title">Time to Relax</div>'+
-   '<div class="hero-sub">放松时光 · Why are free-time activities important?</div>'+
-   '<div><span class="flowpill">○ 听→读→说→写→练→复 · ≥80解锁</span></div>'+
-   '<div class="hero-btns"><button class="hero-mainbtn" onclick="lessonTab=\'read\';go(\'lesson\')">'+
+  var _hu=UNITS[lessonUnit-1]||UNITS[0];
+  var _sec=currentSection(_hu.n),_dow=new Date().getDay();
+  body=   '<div class="hero-unitno">Unit '+_hu.n+_sec+' · '+(_sec==="A"?"对话课":"阅读课")+'</div>'+
+   '<div class="hero-title">'+esc(_hu.name)+'</div>'+
+   '<div class="hero-sub">'+esc(_hu.zh)+' · '+esc(_hu.bq)+'</div>'+
+   '<div><span class="flowpill">听读→开口→写练→复习 · '+(_dow===6?"周六学A课":_dow===0?"周日学B课":"周六A · 周日B")+' · 单元考≥80解锁</span></div>'+
+   '<div class="hero-btns"><button class="hero-mainbtn" onclick="startFlow()">'+
    ICONS.play.replace("<svg",'<svg width="17" height="17"')+' 开始练习 ›</button>'+
-   '<button class="hero-subbtn" onclick="scrollCourseStrip()">8 单元 ›</button></div>';
+   '<button class="hero-subbtn" onclick="openCoursePicker()">选课 · 16 课 ›</button></div>';
  }else if(carouselIdx===1){
   body=   '<div class="hero-unitno">到期复习</div>'+
    '<div class="hero-title">'+(due+wrongN>0?(due+wrongN)+" 项待清":"今天没有到期")+'</div>'+
@@ -2624,17 +2612,72 @@ function dotsHtml(){
 function heroListenSub(){
  var b=curBook();
  var open=b.unlocked.filter(function(u){return u>=1&&u<=8;});
- var txt="已解锁 Unit "+open.join("、")+" · 课文句 Unit 1 已装";
- if(open.some(function(u){return u>1;}))txt+="，其余单元课文待补齐、词表可听";
+ var txt="已解锁 Unit "+open.join("、")+" · 8 单元课文句已装";
  return txt+" · 听满10句+1金币";}
 function speakBubble(i){touchLearning("listen");
  speak(i===0?"I do calligraphy to relax.":"Do not give up. Give it a go!",S.settings.rate,1);}
+
+function openCoursePicker(){
+ var html="";
+ if(isZero()){
+  if(!NB_READY){loadNB();toast("零基础数据加载中，稍等一下");return;}
+  var cur=nbCurrentLesson(),curBookId=cur?cur.book.id:"";
+  html='<h3 style="margin:0 0 4px">选一册</h3><div class="small muted" style="margin-bottom:10px">点册进课程，选了就开始学</div>'+
+   NB.books.map(function(book){
+    var recs=NB_LESSONS.filter(function(r){return r.book.id===book.id;});
+    var passed=recs.filter(function(r){return nbLessonPassed(r.lesson.id);}).length;
+    var open=recs.some(function(r){return nbLessonUnlocked(r.lesson.id);});
+    var st=passed+"/"+recs.length+" 课"+(book.id===curBookId?" · 正在学":open?" · 已解锁":" · 未解锁");
+    return '<button class="word" onclick="closeModal();nbOpenBook(\''+book.id+'\')">'+
+     '<span class="grow"><b>'+esc(book.id)+' '+esc(book.title)+'</b><br>'+
+     '<span class="small muted">'+st+'</span></span>'+
+     (book.id===curBookId?'<span class="pill green">当前</span>':open?'<span class="pill">›</span>':'<span class="pill">🔒</span>')+'</button>';
+   }).join("");
+ }else{
+  var b=curBook(),school=S.settings.schoolUnit||1;
+  var doneN=0;UNITS.forEach(function(u){["A","B"].forEach(function(sec){
+   if(sectionState(u.n,sec))doneN++;});});
+  html='<h3 style="margin:0 0 4px">选一课（16 课 · 已过 '+doneN+'/16）</h3>'+
+   '<div class="small muted" style="margin-bottom:10px">每单元 A 对话课 + B 阅读课，两课小测过后考单元考</div>'+
+   UNITS.map(function(u){
+    return ["A","B"].map(function(sec){
+     var done=sectionState(u.n,sec),cur=u.n===lessonUnit&&sec===currentSection(u.n);
+     var passed=!!b.examPassed[u.n],open=b.unlocked.indexOf(u.n)>=0;
+     var st=(sec==="A"?"对话听力新词":"阅读语法写作")+" · "+
+      (done?"已过 ✓":cur?"正在学":open?"已解锁":"未解锁 · 可预习")+
+      (u.n===school?" · 学校在学":"")+(passed?" · 单元已过关":"");
+     return '<button class="word" onclick="closeModal();openUnitCourse('+u.n+',\''+sec+'\')">'+
+      '<span class="grow"><b>Unit '+u.n+sec+' · '+esc(u.name)+'</b><br>'+
+      '<span class="small muted">'+st+'</span></span>'+
+      (cur?'<span class="pill green">当前</span>':done?'<span class="pill green">✓</span>':'<span class="pill">›</span>')+'</button>';
+    }).join("");
+   }).join("");
+ }
+ openModal(html);}
 function scrollCourseStrip(){var el=document.getElementById("course-strip");
  if(el)el.scrollIntoView({behavior:"smooth",block:"center"});}
-function openUnitCourse(n){
- if(n===1){lessonTab="read";go("lesson");return;}
- libUnit=n;libSeg="sent";libIdx=0;go("lib",true);
- toast("Unit "+n+" 课文待补齐，先看词表和主题句预习");}
+function sectionDoneMap(b){b=b||curBook();if(!b.sectionDone)b.sectionDone={};
+ /* 旧进度迁移：单元考已过=A/B都过；课文/对话句评过半=对应课已学完 */
+ for(var u=1;u<=8;u++){
+  if(b.examPassed&&b.examPassed[u]){b.sectionDone[u+"A"]=true;b.sectionDone[u+"B"]=true;continue;}
+  var les=(typeof LESSONS!=="undefined")?LESSONS[u]:null;if(!les)continue;
+  var pc=0,dc=0;
+  Object.keys(b.srs||{}).forEach(function(k){
+   if(k.indexOf("g8u"+u+"-p")===0)pc++;
+   if(k.indexOf("g8u"+u+"-d")===0)dc++;});
+  if(dc>=Math.ceil(les.dialogue.length/2))b.sectionDone[u+"A"]=true;
+  if(pc>=Math.ceil(les.passage.sentences.length/2))b.sectionDone[u+"B"]=true;}
+ return b.sectionDone;}
+function sectionState(u,sec){return !!sectionDoneMap()[u+sec];}
+function currentSection(u){return sectionState(u,"A")?(sectionState(u,"B")?"B":"B"):"A";}
+function sectionLabel(u,sec){return "Unit "+u+sec;}
+function openUnitCourse(n,section){
+ if(section)lessonSection=section;else lessonSection=currentSection(n);
+ lessonUnit=n;lessonTab=lessonSection==="A"?"dialogue":"read";lessonIdx=0;
+ passageState={playing:false,idx:0,scores:{}};
+ roleState={playing:false,idx:-1,scores:{}};
+ var roles=lessonRoles(n);if(roles.length)myRole=roles[0];
+ go("lesson");}
 function textbookCourseStrip(){
  if(!hasContent())return "";
  var b=curBook(),school=S.settings.schoolUnit||1;
@@ -2642,9 +2685,9 @@ function textbookCourseStrip(){
   '<b>课程 · 八下 8 单元</b><span>点单元进课程</span></div>'+
   '<div class="cs-row" data-noswipe>'+UNITS.map(function(u){
    var passed=!!b.examPassed[u.n],open=b.unlocked.indexOf(u.n)>=0;
-   var st=passed?"已过关 ✓":u.n===1?"正在学":open?"已解锁":"未解锁 · 可预习";
+   var st=passed?"已过关 ✓":u.n===lessonUnit?"正在学":open?"已解锁":"未解锁 · 可预习";
    if(u.n===school)st+=" · 学校在学";
-   return '<button class="cs-btn'+(u.n===1?" cur":"")+(open?"":" locked")+
+   return '<button class="cs-btn'+(u.n===lessonUnit?" cur":"")+(open?"":" locked")+
     '" onclick="openUnitCourse('+u.n+')"><b>Unit '+u.n+'</b><small>'+
     esc(u.zh)+' · '+st+'</small></button>';}).join("")+'</div></section>';}
 function nbOpenBook(bookId){
@@ -2673,48 +2716,40 @@ function viewToday(){
  var wrongN=content?b.wrong.length:0;
  if(content&&srsDueCount()+wrongN===0&&taskState("review")!=="done")
   setTask("review","done"); /* 无到期复自动完成，不永远差一件 */
- var doneN=["listen","read","speak","write","practice","review"].filter(
-  function(t){return taskState(t)==="done";}).length;
+ var doneN=stepsDoneN();
  var dow=new Date().getDay();
  var weekendPlan=dow===6?"周六学新 · ":dow===0?"周日巩固 · ":"";
  var bestExam=b.examHistory.reduce(function(m,h){return Math.max(m,h.score);},0);
  var u2open=b.unlocked.indexOf(2)>=0;
  var firstEver=Object.keys(S.checkin.days).length===0;
  function taskRow(id,icon,title,sub,target){
-  var st=content?taskState(id):"";
+  var st=content?stepState(id):"";
   var pill=!content?'<span class="pill st">待补齐 ›</span>'
    :st==="done"?'<span class="pill green st">✓ 完成</span>'
    :st==="doing"?'<span class="pill goldp st">进行中 ›</span>':'<span class="pill st">待完成 ›</span>';
   return '<button class="task" onclick="'+target+'"><span class="ic">'+ICONS[icon]+'</span>'+
    '<span class="grow"><b>'+title+'</b><span class="sub">'+sub+'</span></span>'+pill+'</button>';}
- var html=heroHtml()+dotsHtml()+textbookCourseStrip();
+ var html=heroHtml()+dotsHtml();
  if(firstEver&&content)html+='<div class="card"><div class="row between"><div class="grow">'+
-  '<b>先听一句课文</b><div class="small muted">点右边听 Unit 1 第一句，听完就自动打卡</div></div>'+
+  '<b>先听一句课文</b><div class="small muted">点右边听 Unit 1 第一句，听完就记上今天学过</div></div>'+
   '<button class="btn sm primary" onclick="speakBubble(0);setTimeout(render,300)">'+ICONS.play+' 听一句</button></div></div>';
- html+='<div class="today-head"><h2>今天六件事</h2><span class="meta">'+doneN+'/6'+
-  (doneN>=(S.settings.dailyGoal||3)?' · 目标达成 ✓':'')+
-  ' · '+weekendPlan+'本周 '+weekInfo().days+'/2 天 · 金币 '+
+ html+='<div class="today-head"><h2>今天四步</h2><span class="meta">'+doneN+'/4'+
+  (doneN>=Math.min(4,S.settings.dailyGoal||3)?' · 目标达成 ✓':'')+
+  ' · '+weekendPlan+'本周学了 '+weekInfo().days+' 天 · 金币 '+
   fmtCoin(coinsTodayCap())+'/60</span></div>';
  html+='<div class="card tasklist">'+
-  taskRow("listen","listen","听 · 磨耳朵","随身听连播 / 听音选意思",
-   content?"openListen('today')":"switchBook(8,'下')")+
-  taskRow("read","book","读 · 课文朗读","整篇连读 + 阅读理解",
-   content?"lessonTab='read';go('lesson')":"switchBook(8,'下')")+
-  taskRow("speak","chat","说 · 开口说","跟读评分 / 对话扮演",
-   content?"startTool('recall')":"switchBook(8,'下')")+
-  taskRow("write","practice","写 · 动手写","挖空拼写 / 听写",
+  taskRow("lr","listen","1 听读","随身听连播 + 课文朗读",
+   content?"openUnitCourse(lessonUnit)":"switchBook(8,'下')")+
+  taskRow("sp","chat","2 开口","跟读评分 + 对话扮演",
+   content?"openUnitCourse(lessonUnit,'A')":"switchBook(8,'下')")+
+  taskRow("wt","practice","3 写练","拼写听写 + 专项练习",
    content?"startTool('spell')":"switchBook(8,'下')")+
-  taskRow("practice","refresh","练 · 专项练","四角度专项 + 语法单词",
-   content?"startTool('sq')":"switchBook(8,'下')")+
-  taskRow("review","note","复 · 复习清仓",
+  taskRow("rv","note","4 复习",
    (srsDueCount()+wrongN)>0?("到期 "+srsDueCount()+" 项 · 错题 "+wrongN+" 道"):"今天没有到期，点开看看",
    content?"go('review')":"switchBook(8,'下')")+'</div>';
- html+='<div class="dualbtns">'+
-  '<button onclick="'+(content?"go('examcenter')":"switchBook(8,'下')")+'">错题与考试 · '+
-   wrongN+'道'+(bestExam?" · 最高"+bestExam+"分":"")+' ›</button>'+
-  '<button onclick="libUnit=2;go(\'lib\',true)">接下来 Unit 2 '+(u2open?"已解锁":"未解锁")+' ›</button></div>';
- html+='<button class="growthbtn" onclick="go(\'growth\')">成长记录 · 连续 '+streakWeeks()+
-  ' 周 · '+fmtCoin(W().coins)+'金币≈'+(safeCoinNum(W().coins)/10).toFixed(1)+'元 ›</button>';
+ html+='<button class="btn ghost" style="width:100%;margin-top:10px" onclick="'+
+  (content?"go('examcenter')":"switchBook(8,'下')")+'">错题与考试 · '+
+   wrongN+'道'+(bestExam?" · 最高"+bestExam+"分":"")+' ›</button>';
  return html;}
 function openGradePicker(){
  var html='<h2>选年级和册</h2><div class="small muted" style="margin-bottom:12px">'+
@@ -2744,7 +2779,7 @@ function viewLevel(){var b=curBook(),info=levelInfo(b),lv=info.lv;
  var html=pageHead("等级",(isZero()?"零基础":gradeLabel())+" · 成长值和金币分开算，两身份分开",true);
  html+='<div class="levelhero'+(isZero()?" zero":"")+'"><div class="row between"><span class="pill" '+
   'style="background:rgba(255,255,255,.18);color:#fff;border:none">'+(isZero()?"零基础":gradeShort()+' · 学生')+'</span>'+
-  '<span class="small">'+ICONS.flame+' 连续 '+streakWeeks()+' 周</span></div>'+
+  '<span class="small">'+'本周学了 '+weekInfo().days+' 天</span></div>'+
   '<div class="bigbadge" style="'+badgeStyle(isZero()?"zero":"textbook",lv.lv)+'">'+lv.badge+'</div>'+
   '<div style="text-align:center"><b style="font-size:24px">Lv.'+lv.lv+' · '+lv.title+'</b>'+
   '<div class="small" style="color:rgba(255,255,255,.88)">成长值 '+info.xp+
@@ -2769,16 +2804,16 @@ function viewLevel(){var b=curBook(),info=levelInfo(b),lv=info.lv;
    '<span class="muted small">'+l.xp+' 成长值</span></div>';});
  return html;}
 function viewGrowth(){var b=curBook(),info=levelInfo(b);
- var html=pageHead("成长记录","打卡、金币和考试都在这里",true);
+ var html=pageHead("成长记录","学习记录、金币和考试都在这里",true);
  var totalDays=Object.keys(S.checkin.days).length;
  var mins=studyMinutes(b);
- html+='<div class="card"><div class="row between"><h2 style="margin:0">周打卡</h2>'+
-  '<button class="btn sm ghost" onclick="openMakeup()">周一览/补周</button></div>'+
+ html+='<div class="card"><div class="row between"><h2 style="margin:0">学习记录</h2>'+
+  '<button class="btn sm ghost" onclick="openMakeup()">周一览</button></div>'+
   '<div class="small muted" style="margin:6px 0 10px">'+esc(weekStatusText())+
   ' · 累计学了 '+totalDays+' 天'+
-  (S.checkin.legacyDays?' · 以前连续 '+S.checkin.legacyDays+' 天（已改按周）':"")+
-  ' · '+(S.checkin.days[todayStr()]?"今天已打卡（自动）":"今天学一下就自动打卡")+
-  '<br>周一到周五在学校自动冻结；假期多学照常算，六件事每天刷新。</div><div class="calgrid">';
+  (S.checkin.legacyDays?' · 以前累计 '+S.checkin.legacyDays+' 天':"")+
+  ' · '+(S.checkin.days[todayStr()]?"今天已学 ✓":"今天还没学，学一下就记上")+
+  '<br>不打卡、不算连续，时间不固定学多少算多少；四步每天刷新。</div><div class="calgrid">';
  for(var i=27;i>=0;i--){var d=offsetDay(todayStr(),-i),done=!!S.checkin.days[d];
   var pre=S.installDate&&d<S.installDate;
   html+='<div class="calday'+(done?" done":pre?" pre":"")+(i===0?" today":"")+'"><span>'+d.slice(5)+'</span>'+
@@ -2810,7 +2845,13 @@ function viewGrowth(){var b=curBook(),info=levelInfo(b);
  return html;}
 
 /* ---------- 课程页：课文朗读 + 对话扮演 ---------- */
-function sentId(prefix,i){return "g8u1-"+prefix+i;}
+function lessonOf(u){return LESSONS[u]||LESSONS[1];}
+function curLesson(){return lessonOf(lessonUnit);}
+function lessonRoles(u){var out=[];(lessonOf(u).dialogue||[]).forEach(function(l){
+ if(l.who&&out.indexOf(l.who)<0)out.push(l.who);});return out;}
+function roleClsOf(line){return line&&line.role?line.role:
+ (line&&line.who==="Peter"?"peter":line&&line.who==="Yaming"?"yaming":"main");}
+function sentId(prefix,i){return "g8u"+lessonUnit+"-"+prefix+i;}
 function triRow(en,id,rate){
  return '<div class="trirow">'+
   '<button class="btn sm primary" onclick="event.stopPropagation();speakSent(\''+id+'\',1)">'+
@@ -2821,19 +2862,19 @@ function triRow(en,id,rate){
 function sentById(id){
  if(id&&id.indexOf("nb-")===0&&typeof NB_SENT!=="undefined"&&NB_SENT[id])
   return NB_SENT[id];
- var all=LISTEN_SENTS.concat(GRAMMAR.examples.map(function(e,i){
-  return{id:"g8u1-g"+i,en:e.en,zh:e.zh,src:"语法"};}));
+ var all=LISTEN_SENTS.slice();
+ for(var gu=1;gu<=8;gu++)(lessonOf(gu).grammar.examples||[]).forEach(function(e,i){
+  all.push({id:"g8u"+gu+"-g"+i,en:e.en,zh:e.zh,src:"语法",unit:gu});});
  for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i];
  if(id.indexOf("lib-")===0){
-  for(var u=2;u<=8;u++){var ls=libSentencesFor(u);
+  for(var u=1;u<=8;u++){var ls=libSentencesFor(u);
    for(var j=0;j<ls.length;j++)if(ls[j].id===id)return ls[j];}}
  return null;}
 function speakSent(id,rate){var s=sentById(id);if(!s)return;
  if(rate==="slow")rate=slowRate();
  touchLearning("read");
- var pitch=s.who&&!s.speakText?rolePitch(s.who):1;
- speak(s.speakText||s.en,rate||S.settings.rate,pitch,"en",
-  s.role||(s.who==="Peter"?"peter":s.who==="Yaming"?"yaming":"main"));}
+ var pitch=s.who&&!s.speakText?rolePitch(s):1;
+ speak(s.speakText||s.en,rate||S.settings.rate,pitch,"en",roleClsOf(s));}
 async function followSent(id){var s=sentById(id);if(!s)return;
  touchLearning("speak");toast("请读："+s.en);
  var r=await startScore(s.en);
@@ -2851,35 +2892,55 @@ async function followSent(id){var s=sentById(id);if(!s)return;
   renderTopbar();}
  return r;}
 function viewLesson(){
- var html=pageHead("Unit 1 · Time to Relax",
-  hasContent()?"人教版八年级下册 · Section A / B":gradeLabel()+" · 内容待补齐",true);
+ var u=UNITS[lessonUnit-1]||UNITS[0];
+ var html=pageHead("Unit "+u.n+lessonSection+" · "+u.name,
+  hasContent()?(lessonSection==="A"?"Section A 课 · 对话听力新词":"Section B 课 · 阅读语法写作"):gradeLabel()+" · 内容待补齐",true);
  if(!hasContent())return html+'<div class="card"><h2>待补齐</h2><p class="muted">'+gradeLabel()+
-  '的课文还没补进来。现在先学八年级下册 Unit 1。</p>'+
+  '的课文还没补进来。现在先学八年级下册。</p>'+
   '<button class="btn primary" onclick="switchBook(8,\'下\')">去八年级下册</button></div>';
- var steps=[taskState("read")==="done",taskState("dialogue")==="done",!!curBook().examPassed[1]];
+ var steps=[sectionState(lessonUnit,"A"),sectionState(lessonUnit,"B"),!!curBook().examPassed[lessonUnit]];
+
  html+='<div class="segprogress">'+steps.map(function(on){
   return '<i class="'+(on?"on":"")+'"></i>';}).join("")+'</div>'+
-  '<div class="small muted" style="margin:-4px 0 10px">目标：读懂课文 → 演对话 → 考试≥80解锁 Unit 2（'+
+  '<div class="small muted" style="margin:-4px 0 10px">目标：A课小测 → B课小测 → 单元考≥80'+
+  (lessonUnit<8?"解锁 Unit "+(lessonUnit+1):"全册过关")+'（'+
   steps.filter(Boolean).length+'/3）</div>';
+ html+='<div class="seg" style="margin-bottom:10px">'+
+  ["A","B"].map(function(sec){
+   return '<button class="'+(lessonSection===sec?"on":"")+'" onclick="openUnitCourse('+lessonUnit+',\''+sec+'\')">'+
+    'Unit '+lessonUnit+sec+' '+(sec==="A"?"对话课":"阅读课")+(sectionState(lessonUnit,sec)?" ✓":"")+'</button>';
+  }).join("")+'</div>';
  html+='<div class="skillrow">'+
-  [["listen","听","随身听","openListen('today')"],
-   ["read","读","课文","lessonTab='read';render()"],
-   ["speak","说","看中文说","startTool('recall')"],
-   ["write","写","听写拼写","startTool('dictation')"],
-   ["practice","练","四角度","startTool('sq')"],
-   ["review","复","到期复习","go('review')"]].map(function(sk){
-    var done=taskState(sk[0])==="done";
+  (lessonSection==="A"?
+  [["lr","听读","听对话","playDialogue()"],
+   ["sp","开口","角色扮演","lessonTab='dialogue';render()"],
+   ["wt","写练","听写拼写","startTool('dictation')"],
+   ["rv","复习","到期复习","go('review')"]]:
+  [["lr","听读","课文朗读","lessonTab='read';render()"],
+   ["sp","开口","跟读评分","lessonTab='read';render()"],
+   ["wt","写练","写作阶梯","WRITING_UNIT="+lessonUnit+";go('writing')"],
+   ["rv","复习","到期复习","go('review')"]]).map(function(sk){
+    var done=stepState(sk[0])==="done";
     return '<button class="skillbtn'+(done?" done":"")+'" onclick="'+sk[3]+'">'+
      sk[1]+'<small>'+(done?"✓ ":"")+sk[2]+'</small></button>';}).join("")+'</div>';
  html+='<div class="seg" style="margin-bottom:12px">'+
   '<button class="'+(lessonTab==="read"?"on":"")+'" onclick="lessonTab=\'read\';stopAll(true);render()">课文朗读</button>'+
   '<button class="'+(lessonTab==="dialogue"?"on":"")+'" onclick="lessonTab=\'dialogue\';stopAll(true);render()">对话扮演</button></div>';
  html+=lessonTab==="read"?lessonRead():lessonDialogue();
+ var bothDone=sectionState(lessonUnit,"A")&&sectionState(lessonUnit,"B");
+ html+='<div class="card"><h3>本课小测与单元考</h3>'+
+  '<div class="small muted" style="margin-bottom:10px">'+
+  (sectionState(lessonUnit,lessonSection)?"Unit "+lessonUnit+lessonSection+" 已过 ✓":"Unit "+lessonUnit+lessonSection+" 小测 ≥80 算过本课")+
+  (bothDone?" · A/B 两课都过了，可以考单元考":" · A/B 两课都过后才能考单元考")+'</div>'+
+  '<div class="row" style="gap:8px">'+
+  '<button class="btn primary grow" onclick="startSectionQuiz('+lessonUnit+',\''+lessonSection+'\')">本课小测</button>'+
+  '<button class="btn '+(bothDone?"gold":"ghost")+' grow" onclick="startUnitExam('+lessonUnit+')">单元考'+(bothDone?"":"（先过A/B）")+'</button>'+
+  '</div></div>';
  return html;}
 function lessonRead(){
- var s=PASSAGE.sentences[lessonIdx],id=sentId("p",lessonIdx);
- var html='<div class="card" style="padding:13px 16px"><h2 class="en" style="margin:0">'+PASSAGE.title+'</h2>'+
-  '<div class="muted small">'+PASSAGE.titleZh+' · 点句子听，再点重播</div></div>';
+ var s=curLesson().passage.sentences[lessonIdx],id=sentId("p",lessonIdx);
+ var html='<div class="card" style="padding:13px 16px"><h2 class="en" style="margin:0">'+curLesson().passage.title+'</h2>'+
+  '<div class="muted small">'+curLesson().passage.titleZh+' · 点句子听，再点重播</div></div>';
  html+='<div class="toolbar">'+
   '<button class="btn sm primary" onclick="playPassage()">'+ICONS.play+
   (passageState.idx>0?" 继续连读":" 整篇连读")+'</button>'+
@@ -2889,7 +2950,7 @@ function lessonRead(){
   '<span class="small muted" id="score-status">'+esc(scoreStatus)+'</span></div>';
  if(!hasNative)html+='<div class="tiny muted" style="margin-bottom:9px">当前是浏览器预览：朗读用浏览器声音，跟读为模拟评分。手机 App 里下好离线识别包后断网真评分。</div>';
  html+='<div class="sent big-sent" id="ps-'+lessonIdx+'" onclick="tapSentence('+lessonIdx+')">'+
-  '<span class="pill green">第 '+(lessonIdx+1)+' / '+PASSAGE.sentences.length+' 句</span>'+
+  '<span class="pill green">第 '+(lessonIdx+1)+' / '+curLesson().passage.sentences.length+' 句</span>'+
   '<div class="en" style="margin-top:8px">'+richSentHtml({id:id,en:s.en,zh:s.zh})+'</div>'+
   '<div class="ipa">'+esc(sentIpa(s.en))+'</div>'+zhHtml(id,s.zh)+
   triRow(s.en,id)+
@@ -2898,22 +2959,64 @@ function lessonRead(){
   '<button class="good" onclick="event.stopPropagation();gradeSent(\''+id+'\',\'good\',this)">记得</button></div>'+
   '<div id="score-'+id+'">'+(passageState.scores[lessonIdx]?scoreHtml(passageState.scores[lessonIdx],s.en):"")+'</div></div>';
  html+='<div class="card"><h3>句子清单</h3>';
- PASSAGE.sentences.forEach(function(x,i){
+ curLesson().passage.sentences.forEach(function(x,i){
   html+='<button class="word" onclick="lessonIdx='+i+';renderKeepScroll()">'+
    '<span class="unitnum" style="width:30px;height:30px;font-size:12px">'+(i+1)+'</span>'+
    '<span class="grow"><span class="en">'+esc(x.en)+'</span>'+
    (S.settings.hideZh?"":'<br><span class="small muted">'+esc(x.zh)+'</span>')+'</span>'+
    (passageState.scores[i]?'<span class="pill green">'+passageState.scores[i].score+'分</span>':"")+'</button>';});
- html+='</div>'+difficultyCard(PASSAGE.sentences,'这篇难在哪')+grammarCard();
+ html+='</div>'+difficultyCard(curLesson().passage.sentences,'这篇难在哪')+grammarCard();
  return html;}
 function gradeSent(id,grade,btn){var s=sentById(id);if(!s)return;
  srsGrade(id,grade,s.en,s.zh,"sent");touchLearning("review");
  awardCat("review",0.5,null,"srs-"+id);
  toast(grade==="again"?"已标记忘了，10 分钟后再复习":grade==="hard"?"模糊，间隔减半再见":"记得，下次间隔拉长");
- /* 原地标选中，不重渲染、画面不动 */
+ /* 先看清选中态，短暂停留后自动进下一句；画面不跳顶部 */
  if(btn&&btn.parentElement)btn.parentElement.querySelectorAll("button")
-  .forEach(function(el){el.classList.toggle("sel",el===btn);});
- renderTopbar();}
+  .forEach(function(el){el.classList.toggle("sel",el===btn);el.disabled=true;});
+ renderTopbar();
+ setTimeout(function(){advanceAfterGrade(id,btn);},450);}
+function gradeDoneModal(kind,unit){
+ var nextUnit=unit<8?unit+1:0;
+ var html='<h3 style="margin:0 0 6px">这一组评完啦 ✓</h3>'+
+  '<div class="small muted" style="margin-bottom:12px">忘了/模糊的句子已进到期复习，记得的下次间隔拉长。</div>';
+ if(kind==="passage")html+='<button class="btn primary" style="width:100%;margin-bottom:8px" '+
+  'onclick="closeModal();lessonTab=\'dialogue\';renderKeepScroll()">下一篇：演对话 ›</button>';
+ if(nextUnit)html+='<button class="btn '+(kind==="passage"?"ghost":"primary")+'" style="width:100%;margin-bottom:8px" '+
+  'onclick="closeModal();openTextLesson(\'read\','+nextUnit+')">下一篇：Unit '+nextUnit+' 课文 ›</button>';
+ html+='<button class="btn ghost" style="width:100%" onclick="closeModal()">就到这里</button>';
+ openModal(html);}
+function advanceAfterGrade(id,btn){
+ var m=/^g8u(\d+)-([pdc])(\d+)$/.exec(id);
+ if(m&&view==="lesson"&&lessonTab==="read"&&m[2]==="p"){
+  var total=curLesson().passage.sentences.length;
+  if(lessonIdx<total-1){lessonIdx++;renderKeepScroll();
+   var el=document.getElementById("ps-"+lessonIdx);
+   if(el)el.scrollIntoView({block:"nearest"});}
+  else gradeDoneModal("passage",lessonUnit);
+  return;}
+ if(m&&view==="lesson"&&lessonTab==="dialogue"&&m[2]==="d"){
+  var idx=parseInt(m[3],10),dtotal=curLesson().dialogue.length;
+  if(idx<dtotal-1){var nx=document.getElementById("ds-"+(idx+1));
+   if(nx){nx.scrollIntoView({block:"center",behavior:"smooth"});
+    nx.classList.add("playing");
+    setTimeout(function(){nx.classList.remove("playing");},900);}}
+  else gradeDoneModal("dialogue",lessonUnit);
+  return;}
+ if(view==="lib"&&libSeg==="sent"){
+  var sents=libSentences();
+  if(libIdx<sents.length-1)libMove(1,sents.length);
+  else gradeDoneModal("lib",libUnit);
+  return;}
+ /* 零基础等列表卡：滚到下一张句卡，最后一张提示完成 */
+ var card=btn?btn.closest(".sent"):null;
+ if(card){var cards=[].slice.call(document.querySelectorAll(".sent"));
+  var pos=cards.indexOf(card);
+  if(pos>=0&&pos<cards.length-1){var nxt=cards[pos+1];
+   nxt.scrollIntoView({block:"center",behavior:"smooth"});
+   nxt.classList.add("playing");
+   setTimeout(function(){nxt.classList.remove("playing");},900);return;}}
+ toast("这一组评完啦 ✓");}
 var zhRevealed={};
 function zhHtml(id,zh){
  if(!S.settings.hideZh)return '<div class="zh">'+esc(zh)+'</div>';
@@ -2930,18 +3033,20 @@ function toggleHideZh(btn){S.settings.hideZh=!S.settings.hideZh;save();
  if(btn)btn.textContent=S.settings.hideZh?"看中文":"藏中文";
  document.querySelectorAll(".sent .zh").forEach(function(el){
   el.style.display=S.settings.hideZh?"none":"";});}
-function grammarCard(){
- var html='<div class="card"><h3>语法 · '+esc(GRAMMAR.title)+'</h3>'+
-  '<p class="small muted">'+esc(GRAMMAR.body)+'</p>';
- GRAMMAR.examples.forEach(function(e,i){
-  html+='<div class="sent" style="box-shadow:none;border:1px solid var(--line)" onclick="speakGrammar('+i+')">'+
-   '<span class="en">'+richSentHtml({id:"g8u1-g"+i,en:e.en,zh:e.zh})+'</span>'+
+function grammarCard(unit){
+ var g=lessonOf(unit||lessonUnit).grammar,gu=unit||lessonUnit;
+ var html='<div class="card"><h3>语法 · '+esc(g.title)+'</h3>'+
+  '<p class="small muted">'+esc(g.body)+'</p>';
+ g.examples.forEach(function(e,i){
+  html+='<div class="sent" style="box-shadow:none;border:1px solid var(--line)" onclick="speakGrammar('+i+','+gu+')">'+
+   '<span class="en">'+richSentHtml({id:"g8u"+gu+"-g"+i,en:e.en,zh:e.zh})+'</span>'+
    '<div class="ipa">'+esc(sentIpa(e.en))+'</div><div class="zh">'+esc(e.zh)+'</div>'+
    '<button class="btn sm ghost" style="margin-top:8px" '+
-   'onclick="event.stopPropagation();speakGrammar('+i+',true)">慢速 '+slowRate()+'×</button></div>';});
+   'onclick="event.stopPropagation();speakGrammar('+i+','+gu+',true)">慢速 '+slowRate()+'×</button></div>';});
  return html+'</div>';}
-function speakGrammar(i,slow){touchLearning("read");
- speak(GRAMMAR.examples[i].en,slow?slowRate():S.settings.rate,1);}
+function speakGrammar(i,unit,slow){touchLearning("read");
+ if(typeof unit==="boolean"){slow=unit;unit=lessonUnit;}
+ speak(lessonOf(unit||lessonUnit).grammar.examples[i].en,slow?slowRate():S.settings.rate,1);}
 function highlightSent(prefix,i){
  document.querySelectorAll(".sent.playing").forEach(function(el){el.classList.remove("playing");});
  var el=document.getElementById(prefix+i);
@@ -2952,10 +3057,10 @@ async function playPassage(){
  setTask("read",taskState("read")==="done"?"done":"doing");
  var okCount=0,failCount=0;
  var _startIdx=passageState.idx;
- for(var i=passageState.idx;i<PASSAGE.sentences.length;i++){
+ for(var i=passageState.idx;i<curLesson().passage.sentences.length;i++){
   if(!passageState.playing)return;
   passageState.idx=i;lessonIdx=i;render();highlightSent("ps-",i);
-  var r=await speak(PASSAGE.sentences[i].en,S.settings.rate,1);
+  var r=await speak(curLesson().passage.sentences[i].en,S.settings.rate,1);
   if(!passageState.playing||r==="stopped"){passageState.playing=false;return;}
   if(r)okCount++;else failCount++;
  }
@@ -2972,16 +3077,16 @@ function tapSentence(i){ /* 单声音打断：连读中点句直接切过去 */
  passageState.playing=false;lessonIdx=i;touchLearning("read");
  render();highlightSent("ps-",i);
  var token=playToken;
- speak(PASSAGE.sentences[i].en,S.settings.rate,1).then(function(){
+ speak(curLesson().passage.sentences[i].en,S.settings.rate,1).then(function(){
   if(token!==playToken)return;
   var el=document.getElementById("ps-"+i);if(el)el.classList.remove("playing");});}
 function completeRead(){
  if(taskState("read")!=="done"){setTask("read","done");
-  awardCat("read",5,bookKey()+"-read-done",null);
-  awardCat("new",5,bookKey()+"-read-new",null);
+  awardCat("read",5,bookKey()+"-u"+lessonUnit+"-read-done",null);
+  awardCat("new",5,bookKey()+"-u"+lessonUnit+"-read-new",null);
   toast("课文读完啦，今天第一件事完成");}}
 async function followOne(i){
- var s=PASSAGE.sentences[i],id=sentId("p",i);lessonIdx=i;render();
+ var s=curLesson().passage.sentences[i],id=sentId("p",i);lessonIdx=i;render();
  toast("请读："+s.en);
  var r=await startScore(s.en);
  if(r&&r.ok&&!r.self){passageState.scores[i]=r;recordSpeak(id,s.en,r);}
@@ -2991,7 +3096,7 @@ async function followPassage(){
  touchLearning("speak");
  setTask("read",taskState("read")==="done"?"done":"doing");
  var scores=[],skipped=0;
- for(var i=0;i<PASSAGE.sentences.length;i++){
+ for(var i=0;i<curLesson().passage.sentences.length;i++){
   var r=await followOne(i);
   if(r&&r.cancelled)return;
   if(r&&r.later){toast("先去下载识别包，回来点跟读整篇继续");return;}
@@ -3000,19 +3105,23 @@ async function followPassage(){
  addStudyMin(3);
  if(!scores.length){toast("这次没有评上分，先听原句，或下好离线识别包再跟读");render();return;}
  var avg=Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length);
- if(avg>=60&&scores.length>=Math.ceil(PASSAGE.sentences.length/2)){
+ if(avg>=60&&scores.length>=Math.ceil(curLesson().passage.sentences.length/2)){
   setTask("read","done");
-  awardCat("read",5,bookKey()+"-follow-passage",null);
+  awardCat("read",5,bookKey()+"-u"+lessonUnit+"-follow-passage",null);
   toast("整篇跟读平均 "+avg+" 分"+(skipped?"（跳过 "+skipped+" 句）":"")+"，开口最值钱");}
  else toast("跟读平均 "+avg+" 分（评了 "+scores.length+" 句），还差一点，先听再跟读");
  render();}
-function rolePitch(who){return who==="Peter"?0.9:1.05;}
+function rolePitch(line){var c=typeof line==="string"?line:roleClsOf(line);
+ return (c==="peter"||c==="male"||c==="boy")?0.9:(c==="elder"?0.95:1.05);}
 function lessonDialogue(){
- var other=myRole==="Peter"?"Yaming":"Peter";
- var html='<div class="card" style="padding:13px 16px"><h3 style="margin:0">Section A 对话 · Peter 与 Yaming</h3>'+
-  '<div class="small muted">书法和吉他 · 点句子听，再点重播 · 内容与课本同步</div>'+
+ var roles=lessonRoles(lessonUnit);
+ if(roles.indexOf(myRole)<0)myRole=roles[0];
+ var other=roles.filter(function(r){return r!==myRole;})[0]||roles[0];
+ var dlg=curLesson().dialogue;
+ var html='<div class="card" style="padding:13px 16px"><h3 style="margin:0">Section A 对话 · '+esc(roles.join(" 与 "))+'</h3>'+
+  '<div class="small muted">点句子听，再点重播 · 内容与课本同步 · 角色按性别年龄配声</div>'+
   '<div class="chiprow" style="margin:10px 0 0">'+
-  ["Peter","Yaming"].map(function(r){
+  roles.map(function(r){
    return '<button class="chip'+(myRole===r?" on":"")+'" onclick="setRole(\''+r+'\')">我演 '+r+'</button>';}).join("")+
   '<button class="chip" onclick="swapRole()">换角色</button></div>'+
   '<div class="small muted">对方（'+other+'）自动说话，轮到你时高亮并开麦评分，读完自动下一句。</div></div>';
@@ -3024,36 +3133,42 @@ function lessonDialogue(){
   '<button class="btn sm ghost" onclick="toggleHideZh(this)">'+(S.settings.hideZh?"看中文":"藏中文")+'</button>'+
   '<span class="small muted" id="score-status">'+esc(scoreStatus)+'</span></div>';
  if(!hasNative)html+='<div class="tiny muted" style="margin-bottom:9px">当前是浏览器预览：跟读为模拟评分，手机 App 里用麦克风真评分。</div>';
- DIALOGUE.forEach(function(s,i){
+ curLesson().dialogue.forEach(function(s,i){
   var mine=s.who===myRole,sc=roleState.scores[i],id=sentId("d",i);
   html+='<div class="sent'+(mine?" mine":"")+'" id="ds-'+i+'" onclick="tapDialogue('+i+')">'+
-   '<div class="row"><span class="avatar '+(s.who==="Peter"?"av-peter":"av-yaming")+'">'+
+   '<div class="row"><span class="avatar '+((roleClsOf(s)==="peter"||roleClsOf(s)==="male"||roleClsOf(s)==="boy")?"av-peter":"av-yaming")+'">'+
    s.who.charAt(0)+'</span><div class="grow"><b>'+s.who+'</b>'+
    (mine?' <span class="pill goldp">你演</span>':'')+
-   '<div class="en">'+richSentHtml({id:id,en:s.en,zh:s.zh,who:s.who})+'</div>'+
+   '<div class="en">'+richSentHtml({id:id,en:s.en,zh:s.zh,who:s.who,role:roleClsOf(s)})+'</div>'+
    '<div class="ipa">'+esc(sentIpa(s.en))+'</div>'+zhHtml(id,s.zh)+
    '<div id="score-'+id+'">'+(sc?scoreHtml(sc,s.en):"")+'</div>'+
-   '</div></div>'+triRow(s.en,id)+'</div>';});
- html+=difficultyCard(DIALOGUE,'这段对话难在哪');
+   '</div></div>'+triRow(s.en,id)+
+   '<div class="srsrow"><button class="again" onclick="event.stopPropagation();gradeSent(\''+id+'\',\'again\',this)">忘了</button>'+
+   '<button onclick="event.stopPropagation();gradeSent(\''+id+'\',\'hard\',this)">模糊</button>'+
+   '<button class="good" onclick="event.stopPropagation();gradeSent(\''+id+'\',\'good\',this)">记得</button></div>'+
+   '</div>';});
+ html+=difficultyCard(curLesson().dialogue,'这段对话难在哪');
  return html;}
 function setRole(r){stopAll(true);myRole=r;roleState={playing:false,idx:-1,scores:{}};render();}
-function swapRole(){setRole(myRole==="Peter"?"Yaming":"Peter");toast("换好了，你现在演 "+myRole);}
+function swapRole(){var roles=lessonRoles(lessonUnit);
+ var nxt=roles[(roles.indexOf(myRole)+1)%roles.length];setRole(nxt);
+ toast("换好了，你现在演 "+myRole);}
 function tapDialogue(i){roleState.playing=false;touchLearning("read");
  highlightSent("ds-",i);
- var s=DIALOGUE[i],token=playToken;
- speak(s.en,S.settings.rate,rolePitch(s.who),"en",s.who==="Peter"?"peter":"yaming").then(function(){
+ var s=curLesson().dialogue[i],token=playToken;
+ speak(s.en,S.settings.rate,rolePitch(s),"en",roleClsOf(s)).then(function(){
   if(token!==playToken)return;
   var el=document.getElementById("ds-"+i);if(el)el.classList.remove("playing");});}
 async function playDialogue(){
  if(roleState.playing)return;
  touchLearning("read");
- for(var i=0;i<DIALOGUE.length;i++){
+ for(var i=0;i<curLesson().dialogue.length;i++){
   highlightSent("ds-",i);
-  var r=await speak(DIALOGUE[i].en,S.settings.rate,rolePitch(DIALOGUE[i].who),"en",DIALOGUE[i].who==="Peter"?"peter":"yaming");
+  var _dl=curLesson().dialogue[i];var r=await speak(_dl.en,S.settings.rate,rolePitch(_dl),"en",roleClsOf(_dl));
   if(r==="stopped")return;
   if(!r){toast("有句子没读出来，检查声音后再听");return;}}
  document.querySelectorAll(".sent.playing").forEach(function(el){el.classList.remove("playing");});
- awardCat("read",3,bookKey()+"-dialogue-listen",null);
+ awardCat("read",3,bookKey()+"-u"+lessonUnit+"-dialogue-listen",null);
  toast("整段听完啦");renderTopbar();}
 function stopRolePlay(){roleState.playing=false;stopSpeak();cancelScore();toast("已停下扮演");}
 async function startRolePlay(){
@@ -3061,10 +3176,10 @@ async function startRolePlay(){
  touchLearning("speak");roleState.playing=true;
  setTask("dialogue",taskState("dialogue")==="done"?"done":"doing");
  var start=roleState.idx>0?roleState.idx:0;
- for(var i=start;i<DIALOGUE.length;i++){
+ for(var i=start;i<curLesson().dialogue.length;i++){
   if(!roleState.playing)return;
   roleState.idx=i;
-  var s=DIALOGUE[i];highlightSent("ds-",i);
+  var s=curLesson().dialogue[i];highlightSent("ds-",i);
   if(s.who===myRole){
    toast("轮到你啦，读这一句");
    var r=await startScore(s.en);
@@ -3077,7 +3192,7 @@ async function startRolePlay(){
    var el=document.getElementById("score-"+sentId("d",i));
    if(el)el.innerHTML=scoreHtml(r,s.en);
   }else{
-   var rr=await speak(s.en,S.settings.rate,rolePitch(s.who),"en",s.who==="Peter"?"peter":"yaming");
+   var rr=await speak(s.en,S.settings.rate,rolePitch(s),"en",roleClsOf(s));
    if(!roleState.playing||rr==="stopped")return;
    if(!rr){roleState.playing=false;toast("对方这句没读出来，检查声音后点继续扮演");render();return;}
   }
@@ -3086,20 +3201,16 @@ async function startRolePlay(){
  document.querySelectorAll(".sent.playing").forEach(function(el){el.classList.remove("playing");});
  var vals=Object.keys(roleState.scores).map(function(k){return roleState.scores[k].score;});
  var avg=vals.length?Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length):0;
- var _myTotal=DIALOGUE.filter(function(x){return x.who===myRole;}).length;
+ var _myTotal=curLesson().dialogue.filter(function(x){return x.who===myRole;}).length;
  if(avg>=60&&vals.length>=Math.ceil(_myTotal/2)){setTask("dialogue","done");setTask("speak","done");
-  awardCat("read",5,bookKey()+"-dialogue-done",null);
+  awardCat("read",5,bookKey()+"-u"+lessonUnit+"-dialogue-done",null);
   toast("对话演完啦，你的句子平均 "+avg+" 分");}
  else toast("对话演完啦，平均 "+avg+" 分（评了 "+vals.length+"/"+_myTotal+" 句），评满半数且≥60才算完成");
  render();}
 
 /* ---------- 词句库整页：句子库 / 单词库 / 课文库 ---------- */
-function libSentencesFor(unit){ /* U1课文对话核心句28；U2-8教材目录主题句3（课文待补齐不假装） */
- if(unit===1)return LISTEN_SENTS;
- var u=UNITS[unit-1];
- return[{id:"lib-u"+unit+"-bq",en:u.bq,zh:u.bqZh,src:"Big Question",unit:unit},
-  {id:"lib-u"+unit+"-a",en:u.secA,zh:u.secAZh||"",src:"Section A",unit:unit},
-  {id:"lib-u"+unit+"-b",en:u.secB,zh:u.secBZh||"",src:"Section B",unit:unit}];}
+function libSentencesFor(unit){ /* 每单元课文+对话+核心句，与随身听同池 */
+ return LISTEN_SENTS.filter(function(x){return x.unit===unit;});}
 function libSentences(){return libSentencesFor(libUnit);}
 function setLibSeg(seg){
  if(libSeg===seg)return;
@@ -3134,11 +3245,12 @@ function viewLib(){
  html+='<input class="searchbox" id="lib-search" data-noswipe placeholder="'+ph+'" value="'+
   esc(libQ[libSeg])+'" oninput="libQ[libSeg]=this.value;if(libSeg===\'sent\')libIdx=0;renderLibList()">';
  if(libSeg!=="text"){
-  html+='<div class="catgrid">'+UNITS.map(function(u){
+  html+='<div class="catgroup" style="margin-top:2px">选单元</div><div class="catgrid">'+UNITS.map(function(u){
    var open=b.unlocked.indexOf(u.n)>=0,passed=!!b.examPassed[u.n];
+   var cnt=libSeg==="word"?(unitVocab(u.n)||[]).length+" 词":libSentencesFor(u.n).length+" 句";
    return '<button class="catbtn'+(libUnit===u.n?" on":"")+(open?"":" locked")+
     '" onclick="libUnit='+u.n+';libIdx=0;render()">Unit '+u.n+
-    '<small>'+u.zh+(passed?" · 已过关":open?"":" · 未解锁")+'</small></button>';}).join("")+'</div>';}
+    '<small>'+u.zh+' · '+cnt+(passed?" · 已过关":open?"":" · 未解锁")+'</small></button>';}).join("")+'</div>';}
  html+='<div id="lib-list">'+libListHtml()+'</div>';
  return html;}
 function renderLibList(){var el=document.getElementById("lib-list");
@@ -3151,8 +3263,8 @@ function textCardsHtml(){
   if(!q)return true;
   var hay=(u.name+" "+u.zh+" unit "+u.n+" unit"+u.n+" 第"+u.n+"单元 第"+CN_NUM[u.n]+"单元 "+
    u.bq+" "+u.bqZh+" "+u.grammar+" "+u.secA+" "+u.secB).toLowerCase();
-  if(u.n===1)hay+=(" "+PASSAGE.title+" "+PASSAGE.titleZh+
-   " Peter Yaming 对话 阅读 课文").toLowerCase();
+  hay+=(" "+lessonOf(u.n).passage.title+" "+lessonOf(u.n).passage.titleZh+" "+
+   lessonRoles(u.n).join(" ")+" 对话 阅读 课文").toLowerCase();
   return hay.indexOf(q)>=0;});
  var html='<div class="small muted" style="margin:0 2px 10px">'+
   (q?("搜到 "+cards.length+" 个单元"):"共 8 个单元")+'</div>';
@@ -3162,8 +3274,8 @@ function textCardsHtml(){
   var passed=!!b.examPassed[u.n],open=b.unlocked.indexOf(u.n)>=0;
   var pill=passed?'<span class="pill green">已过关</span>'
    :open?'<span class="pill green">已解锁</span>'
-   :'<span class="pill">未解锁 · 词表可预习</span>';
-  if(u.n===1){
+   :'<span class="pill">未解锁 · 可预习</span>';
+  if(u.n===lessonUnit){
    if(todayTasks.read==="done")pill+=' <span class="pill goldp">今日已读</span>';
    if(todayTasks.dialogue==="done")pill+=' <span class="pill goldp">今日已演</span>';}
   var vocabN=(unitVocab(u.n)||[]).length||u.words;
@@ -3174,37 +3286,33 @@ function textCardsHtml(){
    '<div class="small" style="margin-top:8px">Big Question: <span class="en">'+esc(u.bq)+'</span>'+
    '<br><span class="muted">'+esc(u.bqZh)+'</span></div>'+
    '<div class="small muted" style="margin-top:4px">语法：'+esc(u.grammar)+'</div>';
-  if(u.n===1){
-   html+='<button class="word" onclick="openTextLesson(\'read\')">'+
-    '<span class="grow"><span class="en">课文朗读 · '+esc(PASSAGE.title)+'</span>'+
-    '<br><span class="small muted">'+esc(PASSAGE.titleZh)+' · '+PASSAGE.sentences.length+'句</span></span>'+
-    '<span class="pill green">去读 ›</span></button>'+
-    '<button class="word" onclick="openTextLesson(\'dialogue\')">'+
-    '<span class="grow"><span class="en">对话扮演 · Peter 与 Yaming</span>'+
-    '<br><span class="small muted">Section A 对话 · '+DIALOGUE.length+'句</span></span>'+
-    '<span class="pill green">去演 ›</span></button>';
-  }else{
-   html+='<div class="small" style="margin-top:8px">课文和对话待补齐'+
-    '<span class="muted">（补齐前先预习词表和主题句，不拿别的内容冒充）</span></div>'+
-    '<div class="small muted" style="margin-top:4px">Section A: <span class="en">'+esc(u.secA)+'</span>'+
-    '<br>Section B: <span class="en">'+esc(u.secB)+'</span></div>'+
-    '<div class="row" style="margin-top:10px;gap:8px">'+
-    '<button class="btn sm ghost grow" onclick="libUnit='+u.n+';setLibSeg(\'word\')">查看词表（'+vocabN+'词）</button>'+
-    '<button class="btn sm ghost grow" onclick="libUnit='+u.n+';libIdx=0;setLibSeg(\'sent\')">查看主题句</button>'+
-    '</div><div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">'+
-    '<button class="btn sm ghost" onclick="startUnitTool('+u.n+',\'listen\')">听音选义</button>'+
-    '<button class="btn sm ghost" onclick="startUnitTool('+u.n+',\'speak\')">单词跟读</button>'+
-    '<button class="btn sm ghost" onclick="startUnitTool('+u.n+',\'spell\')">挖空拼写</button>'+
-    '<button class="btn sm ghost" onclick="startUnitTool('+u.n+',\'dict\')">单词听写</button>'+
-    (u.n===4?'<button class="btn sm ghost" onclick="startTool(\'numberBig\')">大数听读（Unit 4 教材）</button>':"")+
-    '</div>';
-  }
+  var _les=lessonOf(u.n);
+  html+='<button class="word" onclick="openTextLesson(\'read\','+u.n+')">'+
+   '<span class="grow"><span class="en">课文朗读 · '+esc(_les.passage.title)+'</span>'+
+   '<br><span class="small muted">'+esc(_les.passage.titleZh)+' · '+_les.passage.sentences.length+'句 · 生词标黄/难点橙词/点词弹窗</span></span>'+
+   '<span class="pill green">去读 ›</span></button>'+
+   '<button class="word" onclick="openTextLesson(\'dialogue\','+u.n+')">'+
+   '<span class="grow"><span class="en">对话扮演 · '+esc(lessonRoles(u.n).join(" 与 "))+'</span>'+
+   '<br><span class="small muted">Section A 对话 · '+_les.dialogue.length+'句 · 角色配声可换位</span></span>'+
+   '<span class="pill green">去演 ›</span></button>'+
+   '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">'+
+   '<button class="btn sm ghost grow" onclick="libUnit='+u.n+';setLibSeg(\'word\')">词表（'+vocabN+'词）</button>'+
+   '<button class="btn sm ghost grow" onclick="libUnit='+u.n+';libIdx=0;setLibSeg(\'sent\')">句子库</button>'+
+   '<button class="btn sm ghost" onclick="startUnitTool('+u.n+',\'listen\')">听音选义</button>'+
+   '<button class="btn sm ghost" onclick="startUnitTool('+u.n+',\'spell\')">挖空拼写</button>'+
+   '<button class="btn sm ghost" onclick="startUnitExam('+u.n+')">单元考</button>'+
+   (u.n===4?'<button class="btn sm ghost" onclick="startTool(\'numberBig\')">大数听读</button>':"")+
+   '</div>';
   html+='</div>';});
  return html;}
-function openTextLesson(tab){
+function openTextLesson(tab,unit){
  var inp=document.getElementById("lib-search");
  if(inp)inp.blur();
  if(!(S.grade===8&&S.book==="下"))switchBook(8,"下");
+ if(unit){lessonUnit=unit;lessonIdx=0;
+  passageState={playing:false,idx:0,scores:{}};
+  roleState={playing:false,idx:-1,scores:{}};
+  var roles=lessonRoles(unit);if(roles.length)myRole=roles[0];}
  lessonTab=tab;lessonDirectBack=true;go("lesson");}
 function libListHtml(){
  if(libSeg!=="text"){
@@ -3220,8 +3328,8 @@ function libListBody(){
  var html='<div class="card" style="padding:13px 16px"><h2 style="margin:0">Unit '+u.n+' · '+esc(u.name)+'</h2>'+
   '<div class="small muted">'+u.zh+' · Big Question: <span class="en">'+esc(u.bq)+'</span></div>'+
   '<div class="small muted">语法：'+esc(u.grammar)+
-  (libUnit>1&&!open?' · <span class="pill">未解锁，词表可预习</span>':"")+'</div>'+
-  (libUnit===1?'<button class="btn sm primary" style="margin-top:9px" onclick="openUnit1()">进入课文和对话</button>':"")+
+  (!open?' · <span class="pill">未解锁，可预习</span>':"")+'</div>'+
+  '<button class="btn sm primary" style="margin-top:9px" onclick="openTextLesson(\'read\','+libUnit+')">进入课文和对话</button>'+
   '</div>';
  if(libSeg==="sent"){
   var sents=libSentences().filter(function(s){
@@ -3239,6 +3347,9 @@ function libListBody(){
    '<button class="iconbtn'+(isFav("sent",s.id)?" on":"")+'" onclick="toggleFav(\'sent\',\''+s.id+'\',this)" data-fav="sent:'+s.id+'" aria-label="收藏">'+
    (isFav("sent",s.id)?"★":"☆")+'</button>'+
    '<button class="btn sm ghost" onclick="markHard(\''+s.id+'\',this)">标记不熟</button></div>'+
+   '<div class="srsrow"><button class="again" onclick="event.stopPropagation();gradeSent(\''+s.id+'\',\'again\',this)">忘了</button>'+
+   '<button onclick="event.stopPropagation();gradeSent(\''+s.id+'\',\'hard\',this)">模糊</button>'+
+   '<button class="good" onclick="event.stopPropagation();gradeSent(\''+s.id+'\',\'good\',this)">记得</button></div>'+
    '<div id="score-'+s.id+'"></div></div>';
   html+='<div class="card"><h3>本类清单（'+sents.length+' 句）</h3>'+
    sents.map(function(x,i){
@@ -3253,10 +3364,8 @@ function libListBody(){
   html+='<div class="card"><h3>Unit '+u.n+' 单词（'+vocab.length+' 个，点词听发音）</h3>'+
    '<div class="small muted">新词分3批引入（当前第 '+(((peekBook(8,"下").wordBatch||{})["u"+libUnit]||0)+1)+'/3 批，未引入不进拼写/听写）'+
    '<button class="btn sm ghost" style="margin-left:8px" onclick="advanceWordBatch('+libUnit+')">引入下一批</button></div>'+
-   (libUnit===1?'<div class="small" style="margin:8px 0"><b>短语搭配</b>：'+PHRASES.map(function(ph){
+   '<div class="small" style="margin:8px 0"><b>短语搭配</b>：'+lessonOf(libUnit).phrases.map(function(ph){
      return '<button class="chip" onclick="speak(\''+esc(ph[0])+'\',0.92,1)">'+esc(ph[0])+' '+esc(ph[1])+'</button>';}).join(" ")+'</div>'+
-    '<div class="small muted">词形变化：express→expression，manage→manager，collect→collection，achieve→achievement（点单词听原形，例句在课文句里）</div>'
-    :'<div class="small muted" style="margin:8px 0">短语/例句随本单元补课一起补齐，先用主题句和词表，不编造。</div>')+
    vocab.map(function(w){
     return '<div class="word"><button class="grow" style="text-align:left" '+
      'onclick="speakWord(\''+w.id+'\')"><span class="en">'+esc(w.en)+'</span> '+
@@ -3269,14 +3378,14 @@ function libListBody(){
      'onclick="openWordPopupById(\''+w.id+'\')">详情 ›</button>'+
      '<button class="iconbtn" onclick="markHardWord(\''+w.id+'\',this)" aria-label="标记不熟">!</button></div>';
    }).join("")+'</div>';
-  if(libUnit===1)html+='<div class="card"><h3>Unit 1 短语（16 个）</h3>'+
-   PHRASES.map(function(p,i){
+  html+='<div class="card"><h3>Unit '+libUnit+' 短语（'+lessonOf(libUnit).phrases.length+' 个）</h3>'+
+   lessonOf(libUnit).phrases.map(function(p,i){
     return '<div class="word"><button class="grow" style="text-align:left" '+
-     'onclick="speakPhrase('+i+')"><span class="en">'+esc(p[0])+'</span> '+
+     'onclick="speakPhrase('+i+','+libUnit+')"><span class="en">'+esc(p[0])+'</span> '+
      '<b class="small">'+esc(p[1])+'</b></button>'+
      '<button class="iconbtn" style="width:auto;padding:0 8px;font-size:11px;font-weight:700" '+
-     'onclick="speakPhraseSlow('+i+')">慢速 '+slowRate()+'×</button></div>';
-   }).join("")+'</div>'+grammarCard();
+     'onclick="speakPhraseSlow('+i+','+libUnit+')">慢速 '+slowRate()+'×</button></div>';
+   }).join("")+'</div>'+grammarCard(libUnit);
  }
  return html;}
 function markHard(id,btn){var s=sentById(id)||libSentences().filter(function(x){return x.id===id;})[0];
@@ -3296,18 +3405,16 @@ function markHardWord(id,btn){var w=wordById(id);if(!w)return;
  srsGrade(id,"again",w.en,w.zh,"word");toast("已标记不熟，进到期复习");
  if(btn){btn.classList.add("marked");btn.textContent="✓";}}
 function speakVocab(u,i){speakWord("w"+u+"-"+i);}
-function speakPhrase(i){touchLearning("read");speak(PHRASES[i][0],0.92,1);}
-function speakPhraseSlow(i){touchLearning("read");speak(PHRASES[i][0],slowRate(),1);}
-function openUnit1(){
- if(!(S.grade===8&&S.book==="下"))switchBook(8,"下");
- lessonTab="read";lessonDirectBack=true;go("lesson");}
+function speakPhrase(i,unit){touchLearning("read");speak(lessonOf(unit||lessonUnit).phrases[i][0],0.92,1);}
+function speakPhraseSlow(i,unit){touchLearning("read");speak(lessonOf(unit||lessonUnit).phrases[i][0],slowRate(),1);}
+function openUnit1(){openTextLesson("read",1);}
 
 /* ---------- 随身听：照《口语王》控制台移植（教材适配单元多选） ----------
    repeat=英文每句读几遍（旧 all/one/off 循环模式去掉：整组播完自动回头，
    单句范围原地循环）；rate 档位 0.5/0.8/1/1.5/2 与设置共用落盘。 */
 var LP={open:false,mini:false,playing:false,idx:0,queue:[],base:[],scope:"cats",
  pick:null,listOpen:false,catOpen:false,timerMin:0,deadline:0,phase:"",token:0,clock:null};
-function unitPool(units){ /* 可听池诚实口径：Unit1 28句；Unit2-8 主题句3句 */
+function unitPool(units){ /* 每单元课文+对话+核心句 */
  var out=[];
  (units&&units.length?units:[1,2,3,4,5,6,7,8]).forEach(function(u){
   libSentencesFor(u).forEach(function(s){out.push(s);});});
@@ -3325,9 +3432,7 @@ function listenQueueFor(scope){
  if(scope==="wrong")return wrongQueue();
  if(isZero())return nbListenQueue(scope);
  if(scope==="today"){var su=S.settings.schoolUnit||1;
-  if(su===1)return LISTEN_SENTS.slice();
-  return libSentencesFor(su).concat(unitWords(su).map(function(w){
-   return{id:w.id,en:w.en,zh:w.zh,ipa:w.ipa,kind:"word",src:"Unit "+su+" 单词"};}));}
+  return libSentencesFor(su);}
  return unitPool(S.settings.listenUnits);}
 function listenSrcLabel(){
  if(LP.scope==="single")return "单句";
@@ -3366,14 +3471,8 @@ function stopListenClock(){
  if(LP.clock){clearInterval(LP.clock);LP.clock=null;}}
 function listenLibUnit(){
  if(isZero()){nbListenLib();return;}
- /* 词句库当前单元连听：Unit1 课文句 / Unit2-8 主题句+词表词 */
- var items=[];
- if(libUnit===1)items=LISTEN_SENTS.filter(function(s){
-  return s.id.indexOf("lib-")!==0;});
- else{
-  items=libSentencesFor(libUnit).slice();
-  items=items.concat(unitWords(libUnit).map(function(w){
-   return{id:w.id,en:w.en,zh:w.zh,ipa:w.ipa,kind:"word"};}));}
+ /* 词句库当前单元连听：课文+对话+核心句 */
+ var items=libSentencesFor(libUnit).slice();
  if(!items.length){toast("这一类还没有可听的");return;}
  LP.open=true;LP.mini=false;startListenClock();
  listenPlayQueue("cats",items.slice(),"连听 Unit "+libUnit+"（"+items.length+" 项）");}
@@ -3817,29 +3916,29 @@ function viewPractice(){
   '" onclick="toggleChallengeAll()">全册挑战 '+(S.settings.challengeAll?"开":"关")+
   '</button></div></div>';
  var groups=[
-  ["听",["ear","听力练习","听音选意思","startTool('listen')"],
+  ["听读",["ear","听力练习","听音选意思","startTool('listen')"],
    ["num","数字与钱","0–100 · 数字规律","startTool('number')"]],
-  ["读",["book","课文朗读","Unit 1 阅读","lessonTab='read';go('lesson')"],
-   ["book","阅读理解","按课文出题","startTool('readQ')"],
+  ["阅读",["book","阅读理解","按课文出题","startTool('readQ')"],
    ["sound","48音标","先音标后例词","go('ipa')"],
    ["book","阅读故事","Today篇·生词标黄","go('reading')"],
    ["puzzle","句子拆解","每个词干嘛","go('breakdown')"]],
-  ["说",["mic","跟读评分","开口评分","startTool('speak')"],
+  ["开口",["mic","跟读评分","开口评分","startTool('speak')"],
    ["chat","看中文说","主动回忆","startTool('recall')"],
-   ["puzzle","换词造句","自己拼·to do","startTool('build')"],
+   ["puzzle","换词造句","自己拼整句","startTool('build')"],
    ["chat","现场速查","一句就能说","go('quicktb')"],
-   ["chat","对话扮演","Peter/Yaming","lessonTab='dialogue';go('lesson')"]],
-  ["写",["pen","挖空拼写","拼单词","startTool('spell')"],
+   ],
+  ["写练",["pen","挖空拼写","拼单词","startTool('spell')"],
    ["listen","听写","听词听句写","startTool('dictation')"],
-   ["note","看中文写","排序+填词","startTool('writeZh')"]],
-  ["练",["practice","四角度专项","16题一轮","startTool('sq')"],
+   ["note","看中文写","排序+填词","startTool('writeZh')"],
+   ["pen","写作阶梯","抄→仿→段","go('writing')"]],
+  ["专项",["practice","四角度专项","16题一轮","startTool('sq')"],
    ["abc","单词问答",(S.settings.challengeAll?"全册 458 词":"已解锁 "+allWords(pu).length+" 词"),"startTool('word')"],
-   ["puzzle","语法","to do","startTool('grammar')"],
+   ["puzzle","语法","8单元例句","startTool('grammar')"],
    ["sound","发音规则","弱读·连读·重音","go('pron')"],
    ["book","语法手册","8单元语法线","go('grammarbook')"],
    ["abc","翻译互查","离线词典","go('dict')"],
    ["practice","考试中心","单元/单词综合考","go('examcenter')"]],
-  ["复",["refresh","到期复习",srsDueCount()>20?("积压 "+srsDueCount()+" 项，先清一点"):
+  ["复习",["refresh","到期复习",srsDueCount()>20?("积压 "+srsDueCount()+" 项，先清一点"):
     srsDueCount()+" 项到期","go('review')"],
    ["note","错题本",b.wrong.length+" 道待清","noteTab='wrong';go('notebook')"],
    ["star","我的本子","收藏句词","noteTab='fav';go('notebook')"],
@@ -3866,7 +3965,7 @@ function viewPractice(){
 function examKindName(kind,unit,lessonId){
  if(kind&&kind.indexOf("nb-")===0&&typeof nbExamKindName==="function")
   return nbExamKindName(kind,lessonId);
- return kind==="mid"?"单词综合考（U1–4）":kind==="final"?"单词综合考（U1–8）":
+ return kind==="mid"?"综合考（U1–4）":kind==="final"?"综合考（U1–8）":
   kind==="today"?"今日考":kind==="section"?"Section 小测":
   "Unit "+(unit||1)+" 单元考";}
 
@@ -3915,6 +4014,23 @@ var BUILD_GROUPS=[
  {id:"bd4",cn:"我开始游泳，为了克服恐惧。",skeleton:"I started ___ to ___.",
   ans:"I started swimming to get over my fear.",tip:"started doing + to do 表目的",
   variants:["I started skating to get over my fear.","I started yoga to reduce stress."]}];
+var LESSONS={1:{passage:PASSAGE,dialogue:DIALOGUE,core:CORE_SENTS,grammar:GRAMMAR,
+ phrases:PHRASES,readQs:READ_QS,build:BUILD_GROUPS,
+ writing:{title:"写我的爱好",ladder:[
+  {step:"抄一句",cn:"我练书法是为了放松。",en:"I do calligraphy to relax."},
+  {step:"仿一句",cn:"我读故事书是为了放松。",en:"I read story books to relax."},
+  {step:"写两句",cn:"我的爱好能帮我保持健康。它也能减少压力。",en:"My hobby helps me keep fit. It can also reduce stress."},
+  {step:"成一段",cn:"写三句：你的爱好是什么、为什么喜欢、它怎样帮你。",en:"I like reading. It helps me relax after school. It also helps me learn new words."}]}}};
+for(var _lu=2;_lu<=8;_lu++)if(UNIT_LESSONS[_lu])LESSONS[_lu]=UNIT_LESSONS[_lu];
+for(var _lu2=1;_lu2<=8;_lu2++){(function(u){
+ var les=LESSONS[u];if(!les)return;
+ les.passage.sentences.forEach(function(x,i){
+  LISTEN_SENTS.push({id:"g8u"+u+"-p"+i,en:x.en,zh:x.zh,src:"Unit "+u+" 阅读",unit:u});});
+ les.dialogue.forEach(function(x,i){
+  LISTEN_SENTS.push({id:"g8u"+u+"-d"+i,en:x.en,zh:x.zh,src:"对话 · "+x.who,who:x.who,role:roleClsOf(x),unit:u});});
+ les.core.forEach(function(x,i){
+  LISTEN_SENTS.push({id:"g8u"+u+"-c"+i,en:x.en,zh:x.zh,src:"Unit "+u+" 核心句",unit:u});});
+})(_lu2);}
 function isListenQ(q){return q.type==="listenMeaning"||q.type==="listenSentence"||
  q.type==="sqListen";}
 function makeOptions(answer,pool,n){
@@ -3955,10 +4071,11 @@ function isProperWord(w){
  return /^[A-Z]/.test(w.en)||/（人名）|（.*首都）/.test(w.zh||"");}
 function genQuestions(kind,units,quota,fixedSent){
  var words=introducedWords(allWords(units));
- var sents=LISTEN_SENTS.slice();
- (units||[1]).forEach(function(u){if(u>1)libSentencesFor(u).forEach(function(x){sents.push(x);});});
- if((units||[1]).indexOf(1)>=0)PHRASES.forEach(function(ph,i){
-  sents.push({id:"ph-u1-"+i,en:ph[0],zh:ph[1],src:"Unit 1 短语"});});
+ var sents=[];
+ (units||[1]).forEach(function(u){
+  libSentencesFor(u).forEach(function(x){sents.push(x);});
+  lessonOf(u).phrases.forEach(function(ph,i){
+   sents.push({id:"ph-u"+u+"-"+i,en:ph[0],zh:ph[1],src:"Unit "+u+" 短语",unit:u});});});
  var wrong=curBook().wrong.slice();
  var qs=[],used={},usedSent={},usedWord={};
  function sentKeyOf(q){
@@ -4025,9 +4142,9 @@ function genQuestions(kind,units,quota,fixedSent){
   his:1,her:1,in:1,on:1,at:1,to:1,of:1,for:1,and:1,or:1,is:1,are:1,was:1,
   were:1,do:1,does:1,can:1,me:1,us:1,this:1,that:1,with:1,from:1,by:1};
  var CORE_WORDS={};
- WORDS.forEach(function(w){CORE_WORDS[w[0].toLowerCase()]=1;});
- PHRASES.forEach(function(p){p[0].toLowerCase().split(/\s+/).forEach(function(w){
-  CORE_WORDS[w]=1;});});
+ words.forEach(function(w){CORE_WORDS[w.en.toLowerCase()]=1;});
+ (units||[1]).forEach(function(u){lessonOf(u).phrases.forEach(function(p){
+  p[0].toLowerCase().split(/\s+/).forEach(function(w){CORE_WORDS[w]=1;});});});
  function blankTarget(en){
   var ws=en.replace(/[.,!?]/g,"").split(/\s+/);
   var cand=ws.filter(function(w){
@@ -4106,12 +4223,21 @@ function genQuestions(kind,units,quota,fixedSent){
   while(got<need&&tries<80){tries++;
    var cand;
    if(type==="readQ"){
-    var rq=shuffle(READ_QS)[0];
-    cand={key:"rq-"+rq.id,type:"readQ",q:rq.q,options:shuffle(rq.options),
-     answer:rq.answer,explain:rq.explain,evidence:rq.evidence};
+    var rqPool=[];(units||[1]).forEach(function(u){
+     (lessonOf(u).readQs||[]).forEach(function(rq,i){
+      rqPool.push({rq:rq,unit:u,idx:i});});});
+    var pick=shuffle(rqPool)[0];if(!pick)continue;
+    var rq=pick.rq;
+    cand={key:"rq-u"+pick.unit+"-"+pick.idx,type:"readQ",q:rq.q,options:shuffle(rq.options),
+     answer:rq.answer,explain:rq.explain,
+     evidence:rq.evidence||("g8u"+pick.unit+"-p"+(rq.evidenceIdx||0))};
    }else if(type==="build"){
-    var bg=shuffle(BUILD_GROUPS)[0];
-    cand={key:"bd-"+bg.id,type:"build",q:"看中文和骨架，开口说整句。",
+    var bgPool=[];(units||[1]).forEach(function(u){
+     (lessonOf(u).build||[]).forEach(function(bg,i){
+      bgPool.push({bg:bg,unit:u,idx:i});});});
+    var bpick=shuffle(bgPool)[0];if(!bpick)continue;
+    var bg=bpick.bg;
+    cand={key:"bd-u"+bpick.unit+"-"+bpick.idx,type:"build",q:"看中文和骨架，开口说整句。",
      zh:bg.cn,skeleton:bg.skeleton,speak:bg.ans,tip:bg.tip,
      variants:bg.variants,answer:"__speak__",explain:bg.ans,
      resultEn:bg.ans,resultZh:bg.cn};
@@ -4133,8 +4259,15 @@ function examQuota(kind){
   blankWrite:1,order:1,speak:1}; /* Section A 对话听辨为主，与今日考不同卷 */
  return{listenMeaning:5,listenSentence:4,speak:2,recall:1,readQ:3,spell:3,
   blankWrite:3,zhEn:5,order:2,judge:2};} /* 共30，听力9题门槛75 */
-function examUnits(kind){return kind==="mid"?[1,2,3,4]:kind==="final"?[1,2,3,4,5,6,7,8]:
- kind==="section"?[S.settings.schoolUnit||1]:kind==="today"?practiceUnits():[1];}
+function examUnits(kind,unit){return kind==="mid"?[1,2,3,4]:kind==="final"?[1,2,3,4,5,6,7,8]:
+ kind==="section"?[unit||S.settings.schoolUnit||1]:kind==="today"?practiceUnits():[unit||lessonUnit||1];}
+function startUnitExam(unit){
+ if(!curBook().examPassed[unit]&&!(sectionState(unit,"A")&&sectionState(unit,"B"))){
+  toast("先过 Unit "+unit+"A 和 "+unit+"B 两课小测，再考单元考");return;}
+ startExam("unit",null,unit);}
+function startSectionQuiz(unit,section){
+ lessonUnit=unit;lessonSection=section;
+ startExam("section",null,unit);}
 var EXAM_FIRST_PASS={today:5,section:10,unit:20,mid:30,final:30,"nb-lesson":10,"nb-book":20,"nb-today":5};
 function viewExamCenter(){
  if(examResult)return examResultView();
@@ -4148,35 +4281,38 @@ function viewExamCenter(){
   '<button class="btn sm primary" style="margin-left:8px" onclick="resumeExam()">继续本卷</button></div>';
  var cards=[
   {kind:"today",t:"今日考",d:"10 题 · 听读说写练复全覆盖 · 首过 +5 金币"},
-  {kind:"section",t:"Section 小测",d:"10 题 · 学校当前单元听辨/回忆为主，与今日考不同卷 · 首过 +10 金币"},
-  {kind:"unit",t:"Unit 1 单元考",d:"30 题 · 过线解锁 Unit 2 · 首过 +20 金币"},
-  {kind:"mid",t:"单词综合考（U1–4）",d:"30 题 · 单词按 U1–4，课文句仍只有 Unit 1（预演）· 首过 +30 金币"},
-  {kind:"final",t:"单词综合考（U1–8）",d:"30 题 · 单词按 U1–8，课文句仍只有 Unit 1（预演）· 首过 +30 金币"}];
+  {kind:"section",t:"Section 小测",d:"10 题 · 学校当前单元听辨/回忆为主，与今日考不同卷 · 首过 +10 金币"}];
+ UNITS.forEach(function(u){
+  cards.push({kind:"unit",unit:u.n,t:"Unit "+u.n+" 单元考 · "+u.name,
+   d:"30 题 · 课文/对话/语法/单词"+(u.n<8?" · 过线解锁 Unit "+(u.n+1):" · 全册最后一关")+" · 首过 +20 金币"});});
+ cards.push({kind:"mid",t:"综合考（U1–4）",d:"30 题 · 单词和课文句按 U1–4 · 首过 +30 金币"});
+ cards.push({kind:"final",t:"综合考（U1–8）",d:"30 题 · 单词和课文句按 U1–8 · 首过 +30 金币"});
  cards.forEach(function(c){
-  var best=b.examBest[c.kind],passed=best>=80;
+  var best=b.examBest[c.kind==="unit"?(c.unit===1?"unit":"unit"+c.unit):c.kind],passed=best>=80;
   html+='<div class="card"><div class="row between"><div class="grow"><h3 style="margin:0">'+c.t+'</h3>'+
    '<div class="small muted">'+c.d+'</div></div>'+
    (best!==undefined?'<span class="pill '+(passed?"green":"goldp")+'">最高 '+best+' 分</span>'
     :'<span class="pill">还没考</span>')+'</div>'+
-   '<button class="btn primary" style="width:100%;margin-top:11px" onclick="startExam(\''+c.kind+'\')">开始考</button></div>';});
- html+='<div class="notice">解锁口径：词表/主题句/随身听/单元练习可预习开放；课文顺序和综合考首过币要按解锁来（综合考先过 Unit 单元考）。单词综合考的课文句池目前只有 Unit 1（其余单元课文待补齐），单词题按对应单元词表出，不冒充期中/期末全册课文。考试中只显示已答，交卷后看错题讲解。</div>';
+   '<button class="btn primary" style="width:100%;margin-top:11px" onclick="startExam(\''+c.kind+'\',null,'+(c.unit||0)+')">开始考</button></div>';});
+ html+='<div class="notice">解锁口径：课文/词表/随身听/单元练习可预习开放；单元考过线解锁下一单元，综合考首过币要按解锁来。考试中只显示已答，交卷后看错题讲解。</div>';
  return html;}
-function startExam(kind,lessonId){
+function startExam(kind,lessonId,unit){
  if(kind&&kind.indexOf("nb-")===0){nbStartExam(kind,lessonId);return;}
  if(!hasContent())return;
  var _b=curBook(),_d=todayStr();
  if(!_b.examDay)_b.examDay={};if(!_b.examDay[_d])_b.examDay[_d]={};
- if((_b.examDay[_d][kind]||0)>=2){
+ var dayKey=kind==="unit"?"unit"+(unit||lessonUnit):kind;
+ if((_b.examDay[_d][dayKey]||0)>=2){
   toast("今天这卷已考 2 次，先清错题复习，明天再考（防背答案）");return;}
- if(_b.wrong.length>=8&&(_b.examDay[_d][kind]||0)>=1){
+ if(_b.wrong.length>=8&&(_b.examDay[_d][dayKey]||0)>=1){
   toast("错题还有 "+_b.wrong.length+" 道，先清一轮错题再重考");
   go("review");return;}
  if(LP.playing)pauseListen(); /* 考试开始停随身听 */
  touchLearning("exam");
- var qs=genQuestions(kind,examUnits(kind),examQuota(kind));
+ var qs=genQuestions(kind,examUnits(kind,unit),examQuota(kind));
  _b.lastExamKeys=qs.map(function(q){return q.key;});save();
  examResult=null;
- examState={book:bookKey(),kind:kind,idx:0,answers:{},speakScores:{},
+ examState={book:bookKey(),kind:kind,unit:unit||lessonUnit||1,section:lessonSection,idx:0,answers:{},speakScores:{},
   speakTries:{},submitting:false,tainted:false,questions:qs,startedAt:Date.now()};
  view="practice";render();window.scrollTo(0,0);}
 /* ---------- 听说读写练共享题卡（练习/考试共用，照口语王专项练题卡） ---------- */
@@ -4459,7 +4595,8 @@ function selfGrade(mode,grade){
  if(mode==="exam"){toast("考试中不能自评");return;}
  var q=curQ(mode);if(q._done)return;
  q._revealed=true;
- finishQ(mode,q,grade!=="again",grade);}
+ finishQ(mode,q,grade!=="again",grade);
+ setTimeout(function(){if(curQ(mode)===q&&q._done&&quizState)nextQuiz();},1100);}
 async function speakQScore(mode){
  var q=curQ(mode);
  if(mode==="exam"){
@@ -4571,7 +4708,8 @@ function finishExam(){
  /* 零基础课末考：总分≥80 解锁下一课（听力分单列展示） */
  var pass=nbExam?score>=80:(score>=80&&listenScore>=75);
  var bestKey=kind==="nb-lesson"?("nb-lesson-"+examState.lessonId)
-  :kind==="nb-book"?("nb-book-"+examState.lessonId):kind;
+  :kind==="nb-book"?("nb-book-"+examState.lessonId)
+  :kind==="unit"?((examState.unit||1)===1?"unit":"unit"+examState.unit):kind;
  var tainted=!!examState.tainted;
  var answered=qs.filter(function(q){
   return examState.answers[q.key]!==undefined&&
@@ -4589,8 +4727,11 @@ function finishExam(){
  /* 首过只认真过线（总分+听力都过）：听力没过线不吃首过资格 */
  var firstPass=pass&&!tainted&&eligible&&!b.firstPassClaimed[bestKey];
  if(b.examBest[bestKey]===undefined||score>b.examBest[bestKey])b.examBest[bestKey]=score;
- if(kind==="unit"&&pass&&!tainted){b.examPassed[1]=true;
-  if(b.unlocked.indexOf(2)<0)b.unlocked.push(2);}
+ if(kind==="section"&&pass&&!tainted){var _su=examState.unit||1;
+  sectionDoneMap()[_su+(examState.section||"A")]=true;}
+ if(kind==="unit"&&pass&&!tainted){var _eu=examState.unit||1;
+  b.examPassed[_eu]=true;
+  if(_eu<8&&b.unlocked.indexOf(_eu+1)<0)b.unlocked.push(_eu+1);}
  var nbUnlockedTitle="";
  if(nbExam&&pass&&!tainted&&typeof nbOnExamPass==="function")
   nbUnlockedTitle=nbOnExamPass(kind,examState.lessonId)||"";
@@ -4615,7 +4756,8 @@ function finishExam(){
  else if(pass&&!tainted)coinGot=awardCat("exam",5,
   bookKey()+"-exam-"+bestKey+"-repeat-"+todayStr(),null,true); /* 重复过线每日每种一次 */
  if(!b.examDay)b.examDay={};if(!b.examDay[todayStr()])b.examDay[todayStr()]={};
- b.examDay[todayStr()][kind]=(b.examDay[todayStr()][kind]||0)+1;
+ var _dk=kind==="unit"?"unit"+(examState.unit||1):kind;
+ b.examDay[todayStr()][_dk]=(b.examDay[todayStr()][_dk]||0)+1;
  b.examHistory.unshift({date:todayStr(),unit:examState.unit||1,
   lessonId:examState.lessonId||"",kind:kind,score:score,
   listen:listenScore,speak:speakScore,use:useScore,pass:pass,
@@ -4627,16 +4769,16 @@ function finishExam(){
  examResult={score:score,listen:listenScore,speak:speakScore,use:useScore,
   pass:pass,wrong:wrongQs,causes:causes,firstPass:firstPass,coinGot:coinGot,
   tainted:tainted,eligible:eligible,
-  kind:kind,lessonId:examState.lessonId||"",unlockedTitle:nbUnlockedTitle,
+  kind:kind,unit:examState.unit||1,lessonId:examState.lessonId||"",unlockedTitle:nbUnlockedTitle,
   total:total,attempts:b.examHistory.filter(function(h){
    return h.kind===kind&&(!examState.lessonId||h.lessonId===examState.lessonId);}).length};
  examState=null;view="practice";render();renderTopbar();}
 function examResultView(){
  var r=examResult;
- var html=pageHead("考试成绩",examKindName(r.kind,1,r.lessonId)+" · 共 "+r.total+" 题 · 第 "+r.attempts+" 次",true);
+ var html=pageHead("考试成绩",examKindName(r.kind,r.unit||1,r.lessonId)+" · 共 "+r.total+" 题 · 第 "+r.attempts+" 次",true);
  html+='<div class="card" style="text-align:center">'+
   '<div style="font-size:52px;font-weight:900;color:'+(r.pass?"var(--brand-d)":"var(--danger)")+'">'+r.score+'</div>'+
-  '<b>'+(r.pass?(r.kind==="unit"?"过线啦！Unit 2 已解锁":
+  '<b>'+(r.pass?(r.kind==="unit"?((r.unit||1)<8?"过线啦！Unit "+((r.unit||1)+1)+" 已解锁":"过线啦！全册过关"):
     r.unlockedTitle?"过线啦！"+esc(r.unlockedTitle):"过线啦！"):
    r.kind.indexOf("nb-")===0?"还没过线（总分≥80 解锁下一课）":
    r.score>=80?"总分够了，但听力没到 75，还不能过线":"还没过线（总分≥80 且听力≥75）")+'</b>'+
@@ -4918,41 +5060,50 @@ function startTool(tool){
  var ALL=practiceUnits(),qs,skill="practice";
  if(tool==="word")qs=genQuestions("tool",ALL,{zhEn:5,listenMeaning:3,judge:2});
  else if(tool==="grammar"){
-  qs=GRAMMAR.examples.map(function(e,i){
-   return{key:"gr-"+i,type:"fill",q:"语法 to do："+e.en.replace(/\bto\b/,"___")+
-    "（"+e.zh+"）",options:shuffle(["to","for","with","at"]),answer:"to",
-    explain:GRAMMAR.body,sentId:"g8u1-g"+i};});
-  qs=qs.concat(genQuestions("tool",[1],{fill:4,judge:2,build:2}));}
+  qs=[];
+  ALL.forEach(function(u){lessonOf(u).grammar.examples.forEach(function(e,i){
+   var ws=e.en.replace(/[.,!?]/g,"").split(/\s+/).filter(Boolean);
+   var blocks=ws.length>8?[ws.slice(0,3).join(" "),ws.slice(3,6).join(" "),ws.slice(6).join(" ")]:ws;
+   qs.push({key:"gr-u"+u+"-"+i,type:"order",
+    q:"语法 · "+lessonOf(u).grammar.title+"：把词块排成例句。",
+    zh:e.zh,blocks:shuffle(blocks),answer:ws.join(" "),
+    explain:lessonOf(u).grammar.body,sentId:"g8u"+u+"-g"+i,
+    resultEn:e.en,resultZh:e.zh});});});
+  qs=shuffle(qs).slice(0,6).concat(genQuestions("tool",ALL,{fill:4,build:2}));}
  else if(tool==="listen"){skill="listen";
   qs=genQuestions("tool",ALL,{listenMeaning:4,sqListen:2,listenSentence:2});}
  else if(tool==="speak"){skill="speak";
-  qs=genQuestions("tool",[1],{speak:3,recall:3});}
+  qs=genQuestions("tool",ALL,{speak:3,recall:3});}
  else if(tool==="build"){skill="speak";
-  qs=BUILD_GROUPS.map(function(bg){
-   return{key:"bd-"+bg.id,type:"build",q:"看中文和骨架，开口说整句。",
+  qs=[];
+  ALL.forEach(function(u){(lessonOf(u).build||[]).forEach(function(bg,i){
+   qs.push({key:"bd-u"+u+"-"+i,type:"build",q:"看中文和骨架，开口说整句。",
     zh:bg.cn,skeleton:bg.skeleton,speak:bg.ans,tip:bg.tip,
     variants:bg.variants,answer:"__speak__",explain:bg.ans,
-    resultEn:bg.ans,resultZh:bg.cn};});
-  qs=shuffle(qs);}
+    resultEn:bg.ans,resultZh:bg.cn});});});
+  qs=shuffle(qs).slice(0,8);}
  else if(tool==="spell"){skill="write";
   qs=genQuestions("tool",ALL,{spell:8});}
  else if(tool==="dictation"){skill="write";
   qs=genQuestions("tool",ALL,{dictWord:3}).concat(
-   genQuestions("tool",[1],{dictation:3}));qs=shuffle(qs);}
+   genQuestions("tool",ALL,{dictation:3}));qs=shuffle(qs);}
  else if(tool==="writeZh"){skill="write";
-  qs=genQuestions("tool",[1],{order:4,blankWrite:4});qs=shuffle(qs);}
+  qs=genQuestions("tool",ALL,{order:4,blankWrite:4});qs=shuffle(qs);}
  else if(tool==="recall"){skill="speak";
-  qs=genQuestions("tool",[1],{recall:6});}
+  qs=genQuestions("tool",ALL,{recall:6});}
  else if(tool==="readQ"){skill="read";
-  qs=READ_QS.map(function(rq){
-   return{key:"rq-"+rq.id,type:"readQ",q:rq.q,options:shuffle(rq.options),
-    answer:rq.answer,explain:rq.explain,evidence:rq.evidence};});}
+  qs=[];
+  ALL.forEach(function(u){(lessonOf(u).readQs||[]).forEach(function(rq,i){
+   qs.push({key:"rq-u"+u+"-"+i,type:"readQ",q:rq.q,options:shuffle(rq.options),
+    answer:rq.answer,explain:rq.explain,
+    evidence:rq.evidence||("g8u"+u+"-p"+(rq.evidenceIdx||0))});});});
+  qs=shuffle(qs).slice(0,8);}
  else if(tool==="sq"){skill="practice";qs=sqRound();}
  else if(tool==="number"){view="number";render();window.scrollTo(0,0);return;}
  else if(tool==="numberBig"){skill="listen";qs=numberBigQuestions();}
- else qs=genQuestions("tool",[1],{zhEn:5,speak:2,fill:3});
+ else qs=genQuestions("tool",ALL,{zhEn:5,speak:2,fill:3});
  startQuiz(qs,tool,skill);}
-function startUnitTool(unit,kind){ /* Unit2-8 词表练习（课文待补齐不假装） */
+function startUnitTool(unit,kind){ /* 指定单元词表练习 */
  if(!hasContent()){switchBook(8,"下");return;}
  touchLearning("quiz");
  var quota,skill="practice";
@@ -5101,11 +5252,11 @@ function mineAssets(b,info){
   '<button class="setrow" onclick="noteTab=\'wrong\';go(\'notebook\')"><span class="grow"><b>错题本</b>'+
   '<span class="desc">先清错题再学新</span></span><span class="valpill">'+b.wrong.length+' 道 ›</span></button>'+
   '<button class="setrow" onclick="go(\'growth\')"><span class="grow"><b>成长记录</b>'+
-  '<span class="desc">打卡、分钟、考试趋势</span></span><span class="valpill">查看 ›</span></button></div>';
+  '<span class="desc">学习天数、分钟、考试趋势</span></span><span class="valpill">查看 ›</span></button></div>';
  html+='<div class="card"><h3>家长看进度（'+identityLabel()+'）</h3>'+
-  '<div class="setrow"><span class="grow"><b>周打卡</b><span class="desc">'+
+  '<div class="setrow"><span class="grow"><b>学习记录</b><span class="desc">'+
   esc(weekStatusText())+'</span></span>'+
-  '<span class="valpill">连续 '+streakWeeks()+' 周</span></div>'+
+  '<span class="valpill">本周 '+weekInfo().days+' 天</span></div>'+
   '<button class="setrow" onclick="go(\'level\')"><span class="minibadge" style="'+badgeStyle(isZero()?"zero":"textbook",info.lv.lv)+'">'+info.lv.badge+'</span>'+
   '<span class="grow"><b>等级</b><span class="desc">成长值 '+info.xp+
   '（两身份分开）· 点看等级页</span></span>'+
@@ -5142,7 +5293,7 @@ function mineSettings(){
   "openGradePicker()");
  html+=setRow("学校当前单元","在校学到哪，练习范围跟到哪",
   "Unit "+(st.schoolUnit||1),"pickSetting('schoolUnit')","val-schoolUnit");
- html+=setRow("每日目标","今天六件事完成几件算达标",st.dailyGoal+" 件",
+ html+=setRow("每日目标","今天四步完成几件算达标",st.dailyGoal+" 件",
   "pickSetting('dailyGoal')","val-dailyGoal");
  html+='</div><div class="card"><h3>声音</h3>';
  html+='<div style="padding:10px 0;border-bottom:1px solid var(--line)">'+
@@ -5194,12 +5345,12 @@ function mineAbout(){
  html+='<div class="card"><h3>关于同步英语</h3>'+
   '<p class="small muted">安装包 <b>'+REAL_APP_VERSION+'</b> · 页面 <b>'+PAGE_VERSION+
   '</b>。同步教材（七到九年级）+ 零基础（14 册 94 课），进度金币两身份各一份，'+
-  '周打卡共用。八下：人教版 2025年10月第1版，ISBN 978-7-107-38945-0，'+
-  'Unit 1 完整课已装，其余单元待补齐不冒充。</p></div>';
+  '学习记录共用。八下：人教版 2025年10月第1版，ISBN 978-7-107-38945-0，'+
+  'Unit 1–8 完整课已装（课文逐句同步练习整理）。</p></div>';
  return html;}
 function pickSetting(key){
  var opts={
-  dailyGoal:[[1,"1 件"],[2,"2 件"],[3,"3 件"],[4,"4 件"],[5,"5 件"],[6,"6 件"]],
+  dailyGoal:[[1,"1 步"],[2,"2 步"],[3,"3 步"],[4,"4 步"]],
   theme:[["system","跟随系统"],["light","浅色"],["dark","深色"]],
   rate:[[0.5,"0.5x 慢"],[0.8,"0.8x"],[1,"1x 原速"],[1.5,"1.5x 快"],[2,"2x"]],
   slowRate:[[0.2,"0.2× 最慢"],[0.4,"0.4×"],[0.6,"0.6×"],[0.8,"0.8×"]],
@@ -5837,7 +5988,7 @@ function viewPacks(){
   '<button class="btn sm ghost" onclick="importPackUi()">导入本地语音包</button>'+
   '<button class="btn sm ghost" onclick="editPackBase()">下载源</button></div></div>';
  html+='<div class="card"><h3>数据包</h3>'+
-  '<p class="small muted">八下 8 个单元目录、458 词表、语法主线和 Unit 1 '+
+  '<p class="small muted">八下 8 个单元目录、458 词表、语法主线和 8 单元完整课 '+
   '课文对话已随页面装好；零基础 14 册 94 课 828 句、故事 18 篇、快捷句、'+
   '词句库、语法 12 讲也已随页面装好，都不用下载。Unit 2–8 课文和七、九年级'+
   '数据待补齐，补齐后会在这里按年级/册/单元可选下载。语音包在下面按册选下。</p></div>';
@@ -5938,18 +6089,18 @@ function viewPacks(){
    return !c.identity&&c.unit===u.n&&c.accent===pa;})[0];
   if(!cat)return;
   html+=packRow(cat,"Unit "+u.n+" · "+(pa==="us"?"美音 Aria":"英音 Hollie"),
-   "（含中文轨"+(u.n===1?"和对话角色声":"")+"）");});
+   "（含中文轨和对话角色声）");});
  var extraCat=PACK_CATALOG.filter(function(c){return c.book==="extra"&&c.accent===pa;})[0];
  if(extraCat)html+=packRow(extraCat,"补录包 · 数字/音标例词/弱读/缺句","（两身份共用，下一次）");
  html+='</div>';
  html+='<div class="card"><h3>语音包（零基础 · 按册选下 · '+(pa==="us"?"美音":"英音")+'）</h3>'+
   '<div class="small muted">B0–B13 每册一个包（约 0.3–1.7MB），学哪册下哪册；'+
-  '故事包目前是主女声台词（角色声待补）。补录包含数字、音标例词、弱读形和零基础缺句，两身份共用。</div>'+
+  '故事包台词按角色性别年龄配声。补录包含数字、音标例词、弱读形和零基础缺句，两身份共用。</div>'+
   selBar("zero");
  PACK_CATALOG.filter(function(c){
   return (c.identity==="zero"||c.identity==="both")&&c.accent===pa;}).forEach(function(cat){
   var title=cat.book==="extra"?"补录包 · 数字/音标/弱读/缺句"
-   :cat.book==="story"?"故事包 · 主女声（角色声待补）"
+   :cat.book==="story"?"故事包 · 角色配声"
    :cat.book+" · "+(typeof nbBookTitle==="function"?nbBookTitle(cat.book):"");
   html+=packRow(cat,title+" · "+(pa==="us"?"美音":"英音"),
    cat.book==="story"?"（故事/快捷/词句库句）":"");});
@@ -6138,7 +6289,7 @@ function viewBackup(){
  if(!list.length)html+='<p class="small muted">还没有自动备份，学一次就会生成。</p>';
  list.forEach(function(b){
   html+='<div class="setrow"><span class="grow"><b>'+esc(b.label)+'</b>'+
-   '<span class="desc">'+(b.ok?("金币 "+fmtCoin(b.coins)+" · 打卡 "+b.days+" 天"):"读不出来")+
+   '<span class="desc">'+(b.ok?("金币 "+fmtCoin(b.coins)+" · 学过 "+b.days+" 天"):"读不出来")+
    ' · '+fmtSize(b.size)+'</span></span>'+
    (b.ok?'<button class="btn sm ghost" data-k="'+esc(b.key)+
     '" onclick="restoreAutoBackup(this.getAttribute(\'data-k\'))">恢复</button>':"")+'</div>';});
@@ -6356,7 +6507,7 @@ function nbBuildIndex(){
  });
  (NB.stories||[]).forEach(function(st){
   (st.lines||[]).forEach(function(s,i){
-   nbSentObj("nb-story-"+st.id+"-"+i,s,"故事《"+st.titleZh+"》",{storyId:st.id,who:s.speaker||""});
+   nbSentObj("nb-story-"+st.id+"-"+i,s,"故事《"+st.titleZh+"》",{storyId:st.id,who:s.speaker||"",role:nbStoryCls(st.id,i)});
   });
   (st.words||[]).forEach(function(w,i){nbWordObj("nb-sw-"+st.id+"-"+i,w,"故事《"+st.titleZh+"》");});
  });
@@ -6475,7 +6626,7 @@ function nbResetTransient(){
 }
 function openIdentityPicker(){
  openModal('<h2>切换身份</h2>'+
-  '<div class="small muted" style="margin-bottom:12px">进度、考试、错题、金币钱包、物品库两身份各一份；周打卡共用，任务币进当前钱包。</div>'+
+  '<div class="small muted" style="margin-bottom:12px">进度、考试、错题、金币钱包、物品库两身份各一份；学习记录共用，任务币进当前钱包。</div>'+
   '<button class="opt'+(!isZero()?" sel":"")+'" onclick="closeModal();switchIdentity(\'textbook\')">📗 同步教材（七至九年级）'+(!isZero()?" · 当前":"")+'</button>'+
   '<button class="opt'+(isZero()?" sel":"")+'" onclick="closeModal();switchIdentity(\'zero\')">🌱 零基础（14 册 94 课）'+(isZero()?" · 当前":"")+'</button>'+
   '<button class="btn ghost" style="width:100%;margin-top:6px" onclick="closeModal()">取消</button>');
@@ -6601,10 +6752,10 @@ function nbHeroHtml(){
   body='<div class="hero-unitno">'+esc(cur?cur.book.id+" "+cur.book.title:"")+'</div>'+
    '<div class="hero-title">'+esc(cur?cur.lesson.title:"")+'</div>'+
    '<div class="hero-sub">'+esc(cur?(cur.lesson.goal||cur.lesson.tip||""):"")+'</div>'+
-   '<div><span class="flowpill">○ 听→读→说→写→练→复 · ≥80解锁</span></div>'+
-   '<div class="hero-btns"><button class="hero-mainbtn" onclick="nbOpenLesson(\''+(cur?cur.lesson.id:"")+'\')">'+
+   '<div><span class="flowpill">听读→开口→写练→复习 · ≥80解锁</span></div>'+
+   '<div class="hero-btns"><button class="hero-mainbtn" onclick="startFlow()">'+
    ICONS.play.replace("<svg",'<svg width="17" height="17"')+' 开始练习 ›</button>'+
-   '<button class="hero-subbtn" onclick="scrollCourseStrip()">14 册 ›</button></div>';
+   '<button class="hero-subbtn" onclick="openCoursePicker()">选册 · 14 册 ›</button></div>';
  }else if(carouselIdx===1){
   cls="hero-review";
   body='<div class="hero-unitno">到期复习</div>'+
@@ -6629,36 +6780,28 @@ function nbViewToday(){
  nbEnsureUnlock();
  var b=S.zero,cur=nbCurrentLesson();
  var wrongN=b.wrong.length,due=srsDue(b).length;
- var doneN=["listen","read","speak","write","practice","review"].filter(
-  function(t){return taskState(t)==="done";}).length;
+ var doneN=stepsDoneN();
  function taskRow(id,icon,title,sub,target){
-  var st=taskState(id);
+  var st=stepState(id);
   var pill=st==="done"?'<span class="pill green st">✓ 完成</span>'
    :st==="doing"?'<span class="pill goldp st">进行中 ›</span>':'<span class="pill st">待完成 ›</span>';
   return '<button class="task" onclick="'+target+'"><span class="ic">'+ICONS[icon]+'</span>'+
    '<span class="grow"><b>'+title+'</b><span class="sub">'+sub+'</span></span>'+pill+'</button>';}
- var html=nbHeroHtml()+dotsHtml()+zeroCourseStrip();
- html+='<div class="today-head"><h2>今天六件事</h2><span class="meta">'+doneN+'/6'+
-  ' · 本周 '+weekInfo().days+'/2 天 · 金币 '+fmtCoin(coinsTodayCap())+'/60</span></div>';
+ var html=nbHeroHtml()+dotsHtml();
+ html+='<div class="today-head"><h2>今天四步</h2><span class="meta">'+doneN+'/4'+
+  ' · 本周学了 '+weekInfo().days+' 天 · 金币 '+fmtCoin(coinsTodayCap())+'/60</span></div>';
  html+='<div class="card tasklist">'+
-  taskRow("listen","listen","听 · 磨耳朵","随身听连播本课 / 听音选意思","openListen('today')")+
-  taskRow("read","book","读 · 逐句读",cur?("读《"+esc(cur.lesson.title)+"》"):"","nbOpenCurrentLesson()")+
-  taskRow("speak","chat","说 · 开口说","看中文说 / 跟读评分","nbStartTool('recall')")+
-  taskRow("write","practice","写 · 动手写","挖空拼写 / 听写","nbStartTool('spell')")+
-  taskRow("practice","refresh","练 · 专项练","四角度专项 + 语法单词","nbStartTool('sq')")+
-  taskRow("review","note","复 · 复习清仓",
+  taskRow("lr","listen","1 听读","随身听连播 + 逐句读","openListen('today')")+
+  taskRow("sp","chat","2 开口","跟读评分 + 看中文说","nbStartTool('recall')")+
+  taskRow("wt","practice","3 写练","拼写听写 + 专项练习","nbStartTool('spell')")+
+  taskRow("rv","note","4 复习",
    (due+wrongN)>0?("到期 "+due+" 项 · 错题 "+wrongN+" 道，一次最多 30 项"):"今天没有到期，点开看看",
    "go('review')")+'</div>';
  var next=cur?NB_LESSONS[cur.idx+1]:null;
  html+='<div class="dualbtns">'+
   '<button onclick="go(\'examcenter\')">错题与考试 · '+wrongN+'道 ›</button>'+
-  '<button onclick="'+(next?"nbOpenLesson('"+next.lesson.id+"')":"go('nbstory')")+'">接下来 '+
-  (next?esc(next.lesson.title)+(nbLessonUnlocked(next.lesson.id)?" 已解锁":" 未解锁"):"故事扮演")+' ›</button></div>';
- html+='<div class="dualbtns">'+
-  '<button onclick="go(\'nbstory\')">故事扮演 · 18 篇 ›</button>'+
-  '<button onclick="go(\'nbquick\')">快捷句 · 48 句 ›</button></div>';
- html+='<button class="growthbtn" onclick="go(\'growth\')">成长记录 · 连续 '+streakWeeks()+
-  ' 周 · '+fmtCoin(W().coins)+'金币≈'+(safeCoinNum(W().coins)/10).toFixed(1)+'元 ›</button>';
+  '<button onclick="go(\'nbstory\')">故事扮演 · 18 篇 ›</button></div>'+
+  '<button class="btn ghost" style="width:100%;margin-top:8px" onclick="go(\'nbquick\')">快捷句 · 48 句 ›</button>';
  return html;
 }
 function nbOpenCurrentLesson(){
@@ -6690,10 +6833,24 @@ function nbViewLib(){
   esc(isWord?nbWordQuery:nbLibQuery)+'" oninput="'+(isWord?"nbWordQuery":"nbLibQuery")+
   '=this.value;nbLibIdx=0;renderNbLibList()">';
  if(!isWord){
-  html+='<div class="chiprow">'+NB_LIB_GROUPS.map(function(g,i){
-   return '<button class="chip'+(i===nbLibGroup&&!nbLibQuery?" on":"")+
-    '" onclick="nbLibGroup='+i+';nbLibIdx=0;nbLibQuery=\'\';render()">'+
-    esc(g.name)+" "+g.ids.length+'</button>';}).join("")+'</div>';
+  var curG=NB_LIB_GROUPS[nbLibGroup]||{name:"",ids:[]};
+  html+='<button class="catbar" onclick="nbLibCatOpen=!nbLibCatOpen;render()">'+
+   '<span class="grow"><b>'+esc(curG.name)+'</b><small>本类 '+curG.ids.length+' 句 · 共 '+NB_LIB_GROUPS.length+' 类</small></span>'+
+   '<span class="chev">'+(nbLibCatOpen?"收起 ▲":"换分类 ▼")+'</span></button>';
+  if(nbLibCatOpen){
+   var topic=NB_LIB_GROUPS.map(function(g,i){return{g:g,i:i};})
+    .filter(function(x){return x.g.name.indexOf("快捷·")!==0;});
+   var quick=NB_LIB_GROUPS.map(function(g,i){return{g:g,i:i};})
+    .filter(function(x){return x.g.name.indexOf("快捷·")===0;});
+   function catBtn(x,label){
+    return '<button class="catbtn'+(x.i===nbLibGroup&&!nbLibQuery?" on":"")+
+     '" onclick="nbLibGroup='+x.i+';nbLibIdx=0;nbLibQuery=\'\';nbLibCatOpen=false;render()">'+
+     '<b>'+esc(label)+'</b><small>'+x.g.ids.length+' 句</small></button>';}
+   html+='<div class="catpanel"><div class="catgroup">专题句</div><div class="catgrid2">'+
+    topic.map(function(x){return catBtn(x,x.g.name);}).join("")+'</div>'+
+    '<div class="catgroup">快捷句</div><div class="catgrid2">'+
+    quick.map(function(x){return catBtn(x,x.g.name.replace("快捷·",""));}).join("")+'</div></div>';
+  }
  }
  html+='<div class="toolbar"><button class="btn sm primary" onclick="'+
   (isWord?"nbListenLibWords()":"nbListenLib()")+'">'+ICONS.play+
@@ -6825,13 +6982,11 @@ function nbViewLesson(){
   return '<i class="'+(on?"on":"")+'"></i>';}).join("")+'</div>'+
   '<div class="small muted" style="margin:-4px 0 10px">目标：先听 → 逐句跟读 → 遮盖回忆 → 课末考试≥80解锁</div>';
  html+='<div class="skillrow">'+
-  [["listen","听","连听本课","nbPlayLesson()"],
-   ["read","读","逐句读","window.scrollTo(0,document.body.scrollHeight/3)"],
-   ["speak","说","看中文说","nbStartTool('recall')"],
-   ["write","写","挖空听写","nbStartTool('spell')"],
-   ["practice","练","选择判断","nbStartTool('sq')"],
-   ["review","复","到期复习","go('review')"]].map(function(sk){
-   var done=taskState(sk[0])==="done";
+  [["lr","听读","连听本课","nbPlayLesson()"],
+   ["sp","开口","看中文说","nbStartTool('recall')"],
+   ["wt","写练","挖空听写","nbStartTool('spell')"],
+   ["rv","复习","到期复习","go('review')"]].map(function(sk){
+   var done=stepState(sk[0])==="done";
    return '<button class="skillbtn'+(done?" done":"")+'" onclick="'+sk[3]+'">'+
     sk[1]+'<small>'+(done?"✓ ":"")+sk[2]+'</small></button>';}).join("")+'</div>';
  if(lesson.goal||lesson.tip)
@@ -6928,6 +7083,8 @@ async function nbPlayLesson(){
  render();renderTopbar();
 }
 /* ---------- 故事 / 语法 / 快捷句 ---------- */
+var NB_STORY_CLS={"101:0":"male","101:1":"male","101:2":"male","101:3":"male","101:4":"male","101:5":"male","102:0":"male","102:1":"main","102:2":"male","102:3":"main","102:4":"male","102:5":"main","103:0":"male","103:1":"male","103:2":"male","103:3":"male","103:4":"male","103:5":"male","104:0":"male","104:1":"male","104:2":"male","104:3":"male","104:4":"male","104:5":"male","105:0":"male","105:1":"elder","105:2":"male","105:3":"elder","105:4":"male","105:5":"elder","106:0":"male","106:1":"main","106:2":"male","106:3":"main","106:4":"male","106:5":"main","107:0":"male","107:1":"main","107:2":"male","107:3":"main","107:4":"male","107:5":"main","108:0":"male","108:1":"main","108:2":"male","108:3":"main","108:4":"male","108:5":"main","109:0":"male","109:1":"male","109:2":"male","109:3":"male","109:4":"male","109:5":"male","110:0":"male","110:1":"male","110:2":"male","110:3":"male","110:4":"male","110:5":"male","111:0":"male","111:1":"male","111:2":"male","111:3":"male","111:4":"male","111:5":"male","112:0":"male","112:1":"male","112:2":"male","112:3":"male","112:4":"male","112:5":"male","113:0":"main","113:1":"girl","113:2":"main","113:3":"girl","113:4":"main","113:5":"girl","114:0":"elder","114:1":"male","114:2":"elder","114:3":"male","114:4":"elder","114:5":"male","115:0":"male","115:1":"main","115:2":"male","115:3":"main","115:4":"male","115:5":"main","116:0":"male","116:1":"main","116:2":"male","116:3":"main","116:4":"male","116:5":"main","117:0":"main","117:1":"male","117:2":"main","117:3":"male","117:4":"main","117:5":"male","118:0":"main","118:1":"male","118:2":"main","118:3":"male","118:4":"main","118:5":"male"};
+function nbStoryCls(id,i){return NB_STORY_CLS[id+":"+i]||"main";}
 function nbStoryById(id){return (NB.stories||[]).filter(function(s){return s.id===id;})[0]||null;}
 function nbViewStory(){
  if(!NB_READY){loadNB();return pageHead("故事扮演","",true)+nbLoadingHtml();}
@@ -6986,7 +7143,7 @@ async function nbPlayStory(rolePlay){
    if(r&&r.ok&&!r.self){recordSpeak(s.id,s.en,r);scores.push(r.score);}
    else if(r&&r.cancelled)return;
   }else{
-   var rr=await speak(s.speakText,S.settings.rate,1);
+   var rr=await speak(s.speakText,S.settings.rate,rolePitch(s),"en",roleClsOf(s));
    if(token!==nbPlayToken||rr==="stopped")return;
    await new Promise(function(res){setTimeout(res,500);});
   }
@@ -7059,7 +7216,8 @@ function dictEntries(){
  allWords([1,2,3,4,5,6,7,8]).forEach(function(w){
   var k=w.en.toLowerCase();if(seen[k])return;seen[k]=1;
   out.push({id:w.id,en:w.en,ipa:w.ipa,zh:w.zh,unit:w.unit,src:"Unit "+w.unit+" 词表"});});
- PHRASES.forEach(function(ph,i){out.push({id:"ph-u1-"+i,en:ph[0],ipa:"",zh:ph[1],unit:1,src:"Unit 1 短语"});});
+ for(var pu=1;pu<=8;pu++)(function(u){lessonOf(u).phrases.forEach(function(ph,i){
+  out.push({id:"ph-u"+u+"-"+i,en:ph[0],ipa:"",zh:ph[1],unit:u,src:"Unit "+u+" 短语"});});})(pu);
  if(typeof NB_READY!=="undefined"&&NB_READY&&typeof NB_WORD!=="undefined")
   Object.keys(NB_WORD).forEach(function(id){var w=NB_WORD[id],k=String(w.en).toLowerCase();
    if(seen[k])return;seen[k]=1;
@@ -7082,8 +7240,9 @@ function dictLookup(word){
  if(!w)return null;
  var entries=dictEntries(),vars=stemVariants(w);
  for(var i=0;i<vars.length;i++)
-  for(var j=0;j<entries.length;j++)
-   if(entries[j].en.toLowerCase()===vars[i])return entries[j];
+  for(var j=0;j<entries.length;j++){
+   var en=entries[j].en.toLowerCase();
+   if(en===vars[i]||stemVariants(en).indexOf(w)>=0)return entries[j];}
  return null;}
 function posOf(entry,word){
  var zh=entry?entry.zh:"";
@@ -7264,13 +7423,152 @@ function viewReading(){
      '<span class="small muted" style="display:block">'+esc(s.titleZh)+" · "+s.lines.length+' 句 · 读全文/演一遍可换位</span></span><span>›</span></button>';
    }).join("")+'</div>';
  }else{
-  html+='<div class="card" style="margin-top:12px"><h3>课文列表</h3>'+
-   '<button class="lessonrow" onclick="openTextLesson(\'read\')"><span class="grow"><b>NO.101 '+
-   esc(PASSAGE.title)+'</b><span class="small muted" style="display:block">Unit 1 阅读 · 读全文/跟读打分</span></span><span>›</span></button>'+
-   '<button class="lessonrow" onclick="openTextLesson(\'dialogue\')"><span class="grow"><b>NO.102 Peter 与 Yaming 对话</b>'+
-   '<span class="small muted" style="display:block">Unit 1 对话 · 演一遍可换位</span></span><span>›</span></button>'+
-   '<div class="small muted" style="margin-top:8px">Unit 2–8 课文补齐后每篇都这样：生词标黄、难点橙词、每句中文/听这句/打分。</div></div>';}
+  html+='<div class="card" style="margin-top:12px"><h3>课文列表 · 8 单元</h3>'+
+   UNITS.map(function(u){var les=lessonOf(u.n);
+    return '<button class="lessonrow" onclick="openTextLesson(\'read\','+u.n+')"><span class="grow"><b>NO.'+(100+u.n)+' '+
+     esc(les.passage.title)+'</b><span class="small muted" style="display:block">Unit '+u.n+' 阅读 · 读全文/跟读打分</span></span><span>›</span></button>'+
+     '<button class="lessonrow" onclick="openTextLesson(\'dialogue\','+u.n+')"><span class="grow"><b>NO.'+(200+u.n)+' '+
+     esc(lessonRoles(u.n).join(" 与 "))+' 对话</b><span class="small muted" style="display:block">Unit '+u.n+' 对话 · 演一遍可换位</span></span><span>›</span></button>';
+   }).join("")+'</div>';}
  return html;}
+/* 写作阶梯：抄一句→仿一句→写两句→成一段（每单元） */
+var WRITING_UNIT=null;
+
+/* ---------- 一条龙向导：复习热身→听读→开口→写练→小测→总结 ---------- */
+var FLOW_STEPS=["复习热身","听读新课","开口说","写练","本课小测","总结"];
+function flowState(){var b=curBook();if(!b.flow)b.flow=null;return b.flow;}
+function startFlow(){
+ var b=curBook(),f=b.flow;
+ var unit=isZero()?0:lessonUnit,sec=isZero()?"":currentSection(lessonUnit);
+ var lessonId=isZero()?(nbCurrentLesson()?nbCurrentLesson().lesson.id:""):"";
+ if(!f||f.identity!==S.identity||f.unit!==unit||f.section!==sec||f.lessonId!==lessonId){
+  f={identity:S.identity,unit:unit,section:sec,lessonId:lessonId,step:0,
+   coinsStart:W().coins,wrongStart:b.wrong.length,skipped:[],date:todayStr()};
+  b.flow=f;save();}
+ if(!isZero()){lessonSection=sec;lessonTab=sec==="A"?"dialogue":"read";}
+ go("flow");}
+function flowNext(skip){
+ var b=curBook(),f=b.flow;if(!f)return;
+ if(skip){f.skipped.push(f.step);save();}
+ if(f.step<5){f.step++;save();render();window.scrollTo(0,0);}
+ else{b.flow=null;save();go("today");}}
+function flowSkip(){
+ confirmModal("跳过这一步？","跳过不发这一步的任务币，其他步照常。可以随时回来补。",
+  "跳过这步",function(){closeModal();flowNext(true);});}
+function flowPause(){save();toast("已暂停，下次点开始练习从这一步接着学");go("today");}
+function flowSents(){
+ if(isZero()){var cur=nbCurrentLesson();return cur?nbLessonSents(cur):[];}
+ var les=curLesson();
+ return (lessonSection==="A"?les.dialogue:les.passage.sentences).map(function(x,i){
+  return{id:sentId(lessonSection==="A"?"d":"p",i),en:x.en,zh:x.zh,who:x.who,role:roleClsOf(x)};});}
+function viewFlow(){
+ var b=curBook(),f=b.flow;
+ if(!f)return pageHead("一条龙学习","按四步一步一步学",true)+
+  '<div class="card"><h3>还没开始</h3><p class="muted small">复习热身 → 听读 → 开口 → 写练 → 小测 → 总结，点开始就按顺序走。</p>'+
+  '<button class="btn primary" style="width:100%" onclick="startFlow()">开始一条龙</button></div>';
+ var step=f.step;
+ var title=isZero()?("零基础 · "+(nbCurrentLesson()?nbCurrentLesson().lesson.title:""))
+  :("Unit "+f.unit+f.section+" · "+UNITS[f.unit-1].name);
+ var html=pageHead("一条龙学习",title,true);
+ html+='<div class="progress"><i style="width:'+Math.round((step+1)/6*100)+'%"></i></div>'+
+  '<div class="row between" style="margin:6px 2px 12px"><b>第 '+(step+1)+' / 6 步 · '+FLOW_STEPS[step]+'</b>'+
+  '<span class="small muted">'+FLOW_STEPS.map(function(x,i){
+   return (i<step?"✓":i===step?"●":"○")+x;}).join(" → ")+'</span></div>';
+ var sents=flowSents();
+ if(step===0){
+  var due=srsDueCount(),wrong=b.wrong.length;
+  html+='<div class="card"><h3>先热身：到期复习</h3>'+
+   '<p class="muted small">到期 '+due+' 项 · 错题 '+wrong+' 道。先清一点（一次最多 30 项），再学新课记得牢。'+
+   (due+wrong===0?"今天没有到期，直接下一步。":"")+'</p>'+
+   (due+wrong>0?'<button class="btn primary" style="width:100%" onclick="go(\'review\')">去复习热身</button>':"")+
+   '</div>';
+ }else if(step===1){
+  html+='<div class="card"><h3>听读新课</h3><p class="muted small">点句子听，点橙色/黄色词看意思。先听懂，再开口。</p>'+
+   sents.map(function(x){
+    return '<button class="word" onclick="speakSent(\''+x.id+'\',1)"><span class="grow">'+
+     (x.who?'<b>'+esc(x.who)+'</b> ':"")+'<span class="en">'+esc(x.en)+'</span><br>'+
+     '<span class="small muted">'+esc(x.zh)+'</span></span><span class="pill green">听</span></button>';
+   }).join("")+'</div>';
+ }else if(step===2){
+  html+='<div class="card"><h3>开口说</h3><p class="muted small">逐句跟读评分；对话课再演一遍角色。</p>'+
+   sents.slice(0,8).map(function(x){
+    return '<div class="word"><span class="grow"><span class="en">'+esc(x.en)+'</span><br>'+
+     '<span class="small muted">'+esc(x.zh)+'</span></span>'+
+     '<button class="btn sm gold" onclick="followSent(\''+x.id+'\')">跟读</button></div>';
+   }).join("")+
+   (!isZero()&&lessonSection==="A"?'<button class="btn primary" style="width:100%;margin-top:10px" onclick="openUnitCourse('+f.unit+',\'A\')">去对话扮演</button>':"")+
+   '</div><div id="score-status" class="small muted"></div>';
+ }else if(step===3){
+  html+='<div class="card"><h3>写练</h3><p class="muted small">拼写听写 + 专项，写一遍记得最牢。练完回主页点开始练习，接着下一步。</p>'+
+   '<button class="btn primary" style="width:100%;margin-bottom:8px" onclick="'+
+   (isZero()?"nbStartTool('spell')":"startTool('spell')")+'">挖空拼写</button>'+
+   '<button class="btn ghost" style="width:100%" onclick="'+
+   (isZero()?"nbStartTool('sq')":"startTool('grammar')")+'">'+
+   (isZero()?"专项练习":"语法专项")+'</button></div>';
+ }else if(step===4){
+  html+='<div class="card"><h3>本课小测</h3><p class="muted small">'+
+   (isZero()?"课末考试 ≥80 解锁下一课。":"小测 ≥80 算过本课，A/B 两课都过后考单元考。")+
+   '考完回主页点开始练习看总结。</p>'+
+   '<button class="btn primary" style="width:100%" onclick="'+
+   (isZero()?"startExam('nb-lesson','"+f.lessonId+"')":"startSectionQuiz("+f.unit+",'"+f.section+"')")+
+   '">开始小测</button></div>';
+ }else{
+  var gained=Math.round((W().coins-f.coinsStart)*10)/10;
+  html+='<div class="card"><h3>这一课学完啦 ✓</h3>'+
+   '<div class="setrow"><span class="grow"><b>金币</b><span class="desc">这条龙里挣的</span></span>'+
+   '<span class="valpill">+'+fmtCoin(gained)+'</span></div>'+
+   '<div class="setrow"><span class="grow"><b>错题</b><span class="desc">待清错题</span></span>'+
+   '<span class="valpill">'+b.wrong.length+' 道</span></div>'+
+   '<div class="setrow"><span class="grow"><b>下次</b><span class="desc">'+
+   (isZero()?"下一课或故事扮演":(f.section==="A"?"Unit "+f.unit+"B 阅读课":"单元考或下一单元"))+
+   '</span></span><span class="valpill">›</span></div>'+
+   (f.skipped.length?'<p class="small muted">跳过了 '+f.skipped.length+' 步，没发那步的币，有空补上。</p>':"")+
+   '</div>';
+ }
+ html+='<div class="row" style="gap:8px;margin-top:12px">'+
+  '<button class="btn ghost" onclick="flowPause()">暂停退出</button>'+
+  (step<5?'<button class="btn ghost grow" onclick="flowSkip()">跳过这步</button>':"")+
+  '<button class="btn primary grow" onclick="flowNext(false)">'+
+  (step===5?"完成，回今日":"完成这步，下一步 ›")+'</button></div>';
+ return html;}
+function viewWriting(){
+ var unit=WRITING_UNIT||lessonUnit,les=lessonOf(unit),w=les.writing||{title:"写作",ladder:[]};
+ var b=curBook();if(!b.writing)b.writing={};
+ var html=pageHead("写作阶梯","Unit "+unit+" · "+esc(w.title)+" · 抄→仿→段",true);
+ html+='<div class="chiprow" data-noswipe>'+UNITS.map(function(u){
+   return '<button class="chip'+(u.n===unit?" on":"")+'" onclick="WRITING_UNIT='+u.n+';render()">Unit '+u.n+'</button>';
+  }).join("")+'</div>';
+ html+=w.ladder.map(function(st,i){
+  var key="u"+unit+"-w"+i,done=!!b.writing[key];
+  return '<div class="card"><div class="row between"><h3 style="margin:0">第 '+(i+1)+' 阶 · '+esc(st.step)+'</h3>'+
+   (done?'<span class="pill green">已完成 ✓</span>':'<span class="pill">待写</span>')+'</div>'+
+   '<div class="small muted" style="margin:6px 0">'+esc(st.cn)+'</div>'+
+   '<div class="row" style="gap:8px;margin-bottom:8px">'+
+   '<button class="btn sm listenbtn" onclick="speak(\''+esc(st.en).replace(/'/g,"\\'")+'\',0.92,1)">听范文</button>'+
+   '<button class="btn sm ghost" onclick="var e=document.getElementById(\'wr-ref-'+i+'\');e.style.display=e.style.display===\'none\'?\'\':\'none\'">看范文</button></div>'+
+   '<div id="wr-ref-'+i+'" class="en" style="display:none;margin-bottom:8px">'+esc(st.en)+'</div>'+
+   '<textarea id="wr-in-'+i+'" data-noswipe rows="3" style="width:100%;box-sizing:border-box" placeholder="在这里写英文…"></textarea>'+
+   '<div id="wr-fb-'+i+'" class="small" style="margin:6px 0"></div>'+
+   '<button class="btn primary" style="width:100%" onclick="checkWriting('+unit+','+i+')">交这一阶</button></div>';
+ }).join("");
+ return html;}
+function checkWriting(unit,i){
+ var st=lessonOf(unit).writing.ladder[i];
+ var inp=document.getElementById("wr-in-"+i),fb=document.getElementById("wr-fb-"+i);
+ var mine=normAns(inp?inp.value:""),ref=normAns(st.en);
+ if(!mine){if(fb)fb.textContent="先写一句再交。";return;}
+ var refWords=ref.split(" ").filter(function(w){return w.length>2;});
+ var hit=refWords.filter(function(w){return mine.indexOf(w)>=0;}).length;
+ var ratio=refWords.length?hit/refWords.length:0;
+ var b=curBook();if(!b.writing)b.writing={};
+ if(mine===ref||ratio>=0.6){
+  var key="u"+unit+"-w"+i,first=!b.writing[key];
+  b.writing[key]=true;save();touchLearning("write");
+  if(first)awardCat("write",2,bookKey()+"-writing-"+key,null);
+  if(fb)fb.innerHTML='<b style="color:var(--brand-d)">写得好，这一阶完成 ✓</b> 范文：'+esc(st.en);
+  setTask("write",taskState("write")==="done"?"done":"doing");
+  renderTopbar();
+ }else if(fb)fb.innerHTML='还差一点，范文里的关键词再用上几个。点“看范文”对照一下再交。';}
 /* 翻译互查：离线词典（词表+短语+零基础词） */
 function viewDict(){
  var q=DICT_Q.trim().toLowerCase();
@@ -7283,7 +7581,7 @@ function viewDict(){
  html+='<div id="dict-list">'+dictListHtml(hits,q)+'</div>';
  return html;}
 function dictListHtml(hits,q){
- if(!q)return '<div class="card"><p class="muted small">收了教材 458 词、Unit 1 短语'+
+ if(!q)return '<div class="card"><p class="muted small">收了教材 458 词、8 单元短语'+
   (NB_READY?"和零基础常用词":"（零基础词切到零基础身份后一起查）")+
   '。点词看详情、例句和发音。查不到的词不会编造。</p></div>';
  if(!hits.length)return '<div class="card"><p class="muted">离线词典里没查到，换个词试试。</p></div>';
@@ -7364,25 +7662,25 @@ function viewPronRules(){
  return html;}
 /* 语法手册 */
 function viewGrammarBook(){
- if(isZero()){go("nbgrammar");return "";}
+ if(isZero()){view="nbgrammar";return nbViewGrammar();}
  var html=pageHead("语法手册","八年级下册 8 单元语法线",true);
  html+=UNITS.map(function(u){
   return '<div class="card"><h3>Unit '+u.n+' · '+esc(u.name)+'</h3>'+
    '<div class="small">'+esc(u.grammar)+'</div>'+
    '<div class="small muted" style="margin-top:4px">'+esc(u.bq)+' '+esc(u.bqZh)+'</div>'+
-   (u.n===1?'<button class="btn sm primary" style="margin-top:8px" onclick="startTool(\'grammar\')">练 Unit 1 语法</button>'
-    :'<div class="small muted" style="margin-top:6px">详细讲解随本单元补课一起补齐，先看语法线和词表。</div>')+
-   '</div>';}).join("");
- html+=grammarCard();
+   '</div>'+grammarCard(u.n);}).join("");
  return html;}
 /* 现场速查（教材）：短语+核心句一句就能说 */
 function viewQuickTb(){
- var html=pageHead("现场速查","一句就能说 · Unit 1 短语和核心句",true);
- html+='<div class="card"><h3>短语速查</h3>'+PHRASES.map(function(ph,i){
+ var html=pageHead("现场速查","一句就能说 · Unit "+lessonUnit+" 短语和核心句",true);
+ html+='<div class="chiprow" data-noswipe>'+UNITS.map(function(u){
+   return '<button class="chip'+(u.n===lessonUnit?" on":"")+'" onclick="lessonUnit='+u.n+';render()">Unit '+u.n+'</button>';
+  }).join("")+'</div>';
+ html+='<div class="card"><h3>短语速查</h3>'+lessonOf(lessonUnit).phrases.map(function(ph,i){
   return '<div class="word"><span class="grow"><span class="en">'+esc(ph[0])+
    '</span><br><span class="small muted">'+esc(ph[1])+'</span></span>'+
    '<button class="btn sm listenbtn" onclick="speakPhrase('+i+')">听</button></div>';}).join("")+'</div>';
- html+='<div class="card"><h3>核心句速查</h3>'+LISTEN_SENTS.slice(0,12).map(function(s){
+ html+='<div class="card"><h3>核心句速查</h3>'+libSentencesFor(lessonUnit).slice(0,12).map(function(s){
   return '<div class="sent" style="box-shadow:none;border:1px solid var(--line)">'+
    '<div class="en">'+richSentHtml(s)+'</div>'+zhHtml(s.id,s.zh)+triRow(s.en,s.id)+
    '<div id="score-'+s.id+'"></div></div>';}).join("")+'</div>';

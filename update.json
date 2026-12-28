@@ -2,7 +2,7 @@
   "app": "tongbu-yingyu",
   "appVersion": "0.2.0",
   "appVersionCode": 5,
-  "pageVersion": "0.3.2",
+  "pageVersion": "0.3.3",
   "apk": {
     "file": "tongbu-yingyu-0.2.0-debug.apk",
     "urls": [
@@ -10,7 +10,7 @@
     ],
     "size": 3802248,
     "sha256": "309fc79ef8e90746b25e078f49837abc306282377d23e4ef40daa511c13b3b2f",
-    "notes": "0.3.2机制周末批：今日课程入口/原地更新不跳动/考试封顶/周六学新周日巩固/课文生词标黄难点橙词点词弹窗/阅读Today篇/练习场借鉴/我的页重排/PIN可选/补录语音包/听按钮深绿/热更新根目录修复"
+    "notes": "0.3.3热页"
   },
   "hot": {
     "file": "hot-index.html",
@@ -18,9 +18,9 @@
       "https://raw.githubusercontent.com/wpeng900228-ux/tongbu-yingyu/main/hot-index.html",
       "https://cdn.jsdelivr.net/gh/wpeng900228-ux/tongbu-yingyu@main/hot-index.html"
     ],
-    "size": 1126264,
-    "sha256": "0ee4616d4f64bfe6461464b6df3186b8805e180a03bac7d88874c6d580e02864",
-    "notes": "0.3.2机制周末批：今日课程入口/原地更新不跳动/考试封顶/周六学新周日巩固/课文生词标黄难点橙词点词弹窗/阅读Today篇/练习场借鉴/我的页重排/PIN可选/补录语音包/听按钮深绿/热更新根目录修复",
+    "size": 1220125,
+    "sha256": "db0c2d9e6abe37bf4ea9c9bdf514329e7cd905a3aa5f1946675be0b8c5878c15",
+    "notes": "0.3.3热页",
     "minAppVersionCode": 5
   }
 }
