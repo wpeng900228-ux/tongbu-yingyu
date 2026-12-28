@@ -390,6 +390,29 @@ border-bottom:1px solid var(--line)}
 .unitrow:last-child{border-bottom:none}
 .unitnum{width:38px;height:38px;border-radius:12px;flex:none;background:var(--brand-l);color:var(--brand-d);
 display:flex;align-items:center;justify-content:center;font-weight:900}
+
+/* 0.2.0 必修界面 */
+html,body{overflow-x:hidden}
+#app{overflow-wrap:break-word}
+.btn{max-width:100%}
+.q-listen-row{display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;margin-bottom:10px}
+.q-listen-row .btn{flex:1;min-width:0;white-space:normal;padding-left:8px;padding-right:8px}
+.trirow{flex-wrap:nowrap}.trirow .btn{min-width:0;white-space:normal;padding-left:4px;padding-right:4px}
+.shopitem{flex-wrap:wrap;align-items:flex-start}
+.shop-main{flex:1;min-width:0}
+.shop-name{display:block;overflow-wrap:anywhere;line-height:1.35}
+.shop-price{display:block;margin-top:2px}
+.shop-actions{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:8px}
+.shop-actions .btn{flex:1;min-width:110px}
+.calday.pre{opacity:.45;color:var(--muted)}
+#save-banner{position:fixed;left:10px;right:10px;top:calc(70px + env(safe-area-inset-top));z-index:390;max-width:540px;margin:0 auto;background:var(--danger-l);color:var(--danger);border:1px solid var(--danger);border-radius:14px;padding:11px 13px;font-size:13.5px;font-weight:700;display:none;box-shadow:var(--shadow)}
+#save-banner.show{display:block}
+#save-banner .row{margin-top:8px}
+.numgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.numcell{border:1px solid var(--line);border-radius:13px;padding:9px 10px;background:var(--surface-2)}
+.numcell b{font-size:16px}.numcell .en{display:block;font-size:15px}
+.stress{color:var(--danger);font-weight:900}
+@media(max-width:380px){.numgrid{grid-template-columns:1fr 1fr}.accentbtn{white-space:normal}}
 </style>
 </head>
 <body>
@@ -399,7 +422,7 @@ display:flex;align-items:center;justify-content:center;font-weight:900}
 <div id="mini-bar"></div>
 <nav class="tabbar" id="tabbar"><div class="inner" id="bottomnav"></div></nav>
 <div id="modal-root"></div>
-<div id="toast"></div>
+<div id="save-banner" role="alert"></div><div id="toast"></div>
 <script>
 // 《同步英语》人教版八年级下册（2025年10月第1版）Unit 2-8 单词表
 // 顺序与条数按天天点读单元词表口径；释义按教材语境核对修正。英式音标。
@@ -723,7 +746,8 @@ window.UNIT_VOCAB = {
 ["Mexico","/ˈmeksɪkəʊ/","墨西哥"],
 ["Peru","/pəˈruː/","秘鲁"],
 ["Germany","/ˈdʒɜːməni/","德国"],
-["Paris","/ˈpærɪs/","巴黎（法国首都）"]
+["Paris","/ˈpærɪs/","巴黎（法国首都）"],
+["correct","/kəˈrekt/","adj. 正确的；恰当的 v. 纠正；改正"] /* 0.2.0补词：放本单元末尾保旧w6编号不移位；语音key见报告 */
 ],
 "7": [
 ["adventure","/ədˈventʃə/","n. 冒险；冒险经历"],
@@ -835,10 +859,11 @@ window.UNIT_VOCAB = {
 </script>
 <script>
 "use strict";
-/* 《同步英语》0.1.3：随身听照《口语王》控制台移植 + 课文库 + 听说读写练闭环，内容换教材。
-   人教版八年级下册（2025年10月第1版，ISBN 978-7-107-38945-0）8单元目录/457词/Unit1完整课。
+/* 《同步英语》0.2.0 第一批必修：Vosk离线跟读/考试防泄题/自动备份/数字0-100规律。
+   原0.1.3：随身听照《口语王》控制台移植 + 课文库 + 听说读写练闭环，内容换教材。
+   人教版八年级下册（2025年10月第1版，ISBN 978-7-107-38945-0）8单元目录/458词/Unit1完整课。
    阅读/对话按教材内容与核心句同步整理，不整段搬运课文原文。 */
-var LS_KEY="tby_state_v1",APP_VERSION="0.1.3",PAGE_VERSION="0.1.4";
+var LS_KEY="tby_state_v1",APP_VERSION="0.2.0",PAGE_VERSION="0.2.0";
 /* 下载源集中配置（王朋已同意建公开仓 wpeng900228-ux/tongbu-yingyu）：
    镜像轮换 raw -> jsDelivr -> Release；设置里可改主源前缀。 */
 var PACK_REPO="wpeng900228-ux/tongbu-yingyu";
@@ -850,33 +875,33 @@ var UPDATE_SOURCES=[
  "https://raw.githubusercontent.com/"+PACK_REPO+"/main/update.json",
  "https://cdn.jsdelivr.net/gh/"+PACK_REPO+"@main/update.json"];
 /* 语音包目录（生成管线产出后填入真实大小/sha256/条数，勿手改） */
-var PACK_CATALOG=[{"packId": "g8x-u1-voice-gb-v1", "file": "g8x-u1-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 1, "accent": "gb", "version": 1, "count": 191, "size": 2348815, "sha256": "96b4f9a44fc14a9b5f25cd1a04cd0ea0bb5b2d97025d5ef180974162fe5069ad"}, {"packId": "g8x-u1-voice-us-v1", "file": "g8x-u1-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 1, "accent": "us", "version": 1, "count": 191, "size": 2334135, "sha256": "0e43d08c2b505f95d09771db3077c685885021a1036e7e7cae69cb3e6f4fcb33"}, {"packId": "g8x-u2-voice-gb-v1", "file": "g8x-u2-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 2, "accent": "gb", "version": 1, "count": 150, "size": 1110761, "sha256": "e49f8e87cd2561da0fea298cbbaac4e669bb499f8c9984e271b2674cb9c40da8"}, {"packId": "g8x-u2-voice-us-v1", "file": "g8x-u2-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 2, "accent": "us", "version": 1, "count": 150, "size": 1104693, "sha256": "a4cf5de7063e76e3bf742f77f79b8ab6fb7dab18d7f99f105a5d9aecd7f45112"}, {"packId": "g8x-u3-voice-gb-v1", "file": "g8x-u3-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 3, "accent": "gb", "version": 1, "count": 108, "size": 796590, "sha256": "0ab922ea868b86cd77a53b877d5cb3fa22628fc62c19e454c70f224d6381e14c"}, {"packId": "g8x-u3-voice-us-v1", "file": "g8x-u3-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 3, "accent": "us", "version": 1, "count": 108, "size": 801124, "sha256": "b08e91a5a50ce556bd9c6f003ee9160f1f20b5702276c4a0475456fd1f99caf5"}, {"packId": "g8x-u4-voice-gb-v1", "file": "g8x-u4-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 4, "accent": "gb", "version": 1, "count": 130, "size": 1143013, "sha256": "fc4bf074d62fe79ab24c69c57a7ea94ab73da6656b9ea1cd56d69a1d2e00953f"}, {"packId": "g8x-u4-voice-us-v1", "file": "g8x-u4-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 4, "accent": "us", "version": 1, "count": 130, "size": 1132881, "sha256": "242c4a72bd63855c9b572cf00a6d9af38076f2bb91baedfcbefcb859ac6d3948"}, {"packId": "g8x-u5-voice-gb-v1", "file": "g8x-u5-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 5, "accent": "gb", "version": 1, "count": 126, "size": 1132247, "sha256": "cf451863019c185a394240b2212c1ef5f797a00ad14c4fd1702f93c966091a02"}, {"packId": "g8x-u5-voice-us-v1", "file": "g8x-u5-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 5, "accent": "us", "version": 1, "count": 126, "size": 1127333, "sha256": "ed6a97517968f7f206e8f95614a066aab243092c3a20603eb1ef5b81bfb43110"}, {"packId": "g8x-u6-voice-gb-v1", "file": "g8x-u6-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 6, "accent": "gb", "version": 1, "count": 128, "size": 954800, "sha256": "e76ac8b28809a2fe4529449d868442511fb6f7a856ca10427fdad6286a25ad76"}, {"packId": "g8x-u6-voice-us-v1", "file": "g8x-u6-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 6, "accent": "us", "version": 1, "count": 128, "size": 960763, "sha256": "c45da60e78c049db300d470f67731e132ccf94bc5d3f8cde863c516b88f3cd7e"}, {"packId": "g8x-u7-voice-gb-v1", "file": "g8x-u7-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 7, "accent": "gb", "version": 1, "count": 114, "size": 997160, "sha256": "8c5edfd52d0753968af91d81f1e359d7fd11fec2e0795640a86c9782891163b3"}, {"packId": "g8x-u7-voice-us-v1", "file": "g8x-u7-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 7, "accent": "us", "version": 1, "count": 114, "size": 998206, "sha256": "982cd792b8c74082fdad4df6cc8d0da903552760bd296210d562d2c9ca9aa526"}, {"packId": "g8x-u8-voice-gb-v1", "file": "g8x-u8-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 8, "accent": "gb", "version": 1, "count": 96, "size": 829412, "sha256": "e8c72936ad917066830471985a812b55d5b19771ace5e8ec7843b341f057d9e3"}, {"packId": "g8x-u8-voice-us-v1", "file": "g8x-u8-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 8, "accent": "us", "version": 1, "count": 96, "size": 830971, "sha256": "59973eae1cbac24ea3d756dfb84685637d473888a2ba298a5dfb2eeab80154c4"}];
+var PACK_CATALOG=[{"packId": "g8x-u1-voice-gb-v1", "file": "g8x-u1-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 1, "accent": "gb", "version": 1, "count": 191, "size": 2348815, "sha256": "53f2142568542a1f2c20e2a656285f3ebbb4163fa24143a38ef7d1f98503ff74"}, {"packId": "g8x-u1-voice-us-v1", "file": "g8x-u1-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 1, "accent": "us", "version": 1, "count": 191, "size": 2334135, "sha256": "e427332ebc1ca5b5b80e1ca2723fdb36caffd962818a3dc70a5a203a4e212300"}, {"packId": "g8x-u2-voice-gb-v1", "file": "g8x-u2-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 2, "accent": "gb", "version": 1, "count": 152, "size": 1141196, "sha256": "e663b3571221c4ef977a87f7e5cda1cffc278f502bcb1fd01a62499e2e239cf9"}, {"packId": "g8x-u2-voice-us-v1", "file": "g8x-u2-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 2, "accent": "us", "version": 1, "count": 152, "size": 1135128, "sha256": "6e822cf81f9025e27ab2343935b30f4d75649f8d226cb900bd267d4951ca1be9"}, {"packId": "g8x-u3-voice-gb-v1", "file": "g8x-u3-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 3, "accent": "gb", "version": 1, "count": 110, "size": 816437, "sha256": "9debdcac496cd96e55785cbba78eb281c91addb0b54611a3f0b54b6cb6a0569c"}, {"packId": "g8x-u3-voice-us-v1", "file": "g8x-u3-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 3, "accent": "us", "version": 1, "count": 110, "size": 820971, "sha256": "6732c202740b8cf9655f7a9d248269bf9dceb6ddefefa84429708f6f4c935a08"}, {"packId": "g8x-u4-voice-gb-v1", "file": "g8x-u4-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 4, "accent": "gb", "version": 1, "count": 132, "size": 1170371, "sha256": "c1cb32cdcb8ec313daebc6fd8218c9035e4a83a2962526766b488c413707d841"}, {"packId": "g8x-u4-voice-us-v1", "file": "g8x-u4-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 4, "accent": "us", "version": 1, "count": 132, "size": 1160239, "sha256": "3aeb2f71234ebd58b7f505c90c451ef28bf86455a4554a528b033f0dd2f10ca5"}, {"packId": "g8x-u5-voice-gb-v1", "file": "g8x-u5-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 5, "accent": "gb", "version": 1, "count": 128, "size": 1167680, "sha256": "8667232c0c5b16f8df2319ef0d4f8aae67d3aa3036a1530713bba93ffc6e5624"}, {"packId": "g8x-u5-voice-us-v1", "file": "g8x-u5-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 5, "accent": "us", "version": 1, "count": 128, "size": 1162766, "sha256": "4fa16aa30af22f3e4875a536b22f1f000d6e584cc903b330cc1a7276ab68d0ad"}, {"packId": "g8x-u6-voice-gb-v1", "file": "g8x-u6-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 6, "accent": "gb", "version": 1, "count": 132, "size": 1011130, "sha256": "effe6f20e196fa040bd5d5b9ac6d70d0765a459b4123010c2ee0b98a680aa69b"}, {"packId": "g8x-u6-voice-us-v1", "file": "g8x-u6-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 6, "accent": "us", "version": 1, "count": 132, "size": 1017030, "sha256": "1c2bc519cfc85aed654c478faa993baa9fca3a9f9a647dca821644dcdabbdf5a"}, {"packId": "g8x-u7-voice-gb-v1", "file": "g8x-u7-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 7, "accent": "gb", "version": 1, "count": 116, "size": 1022784, "sha256": "bd9cbef68f95f6eb28dd3f80a1ceaf2a5fff9e7df5824a5ff8bd5891bd67232a"}, {"packId": "g8x-u7-voice-us-v1", "file": "g8x-u7-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 7, "accent": "us", "version": 1, "count": 116, "size": 1023830, "sha256": "1b27aaef2cecc50e0bb1cd706282b8bf4d995207121c2ac818f7a78fb6c4492d"}, {"packId": "g8x-u8-voice-gb-v1", "file": "g8x-u8-voice-gb-v1.zip", "grade": 8, "book": "下", "unit": 8, "accent": "gb", "version": 1, "count": 98, "size": 860021, "sha256": "c3e5c29da6c89d30bb275d3ec424859ef7a5c15da917ff3c2c9fc88078f5d327"}, {"packId": "g8x-u8-voice-us-v1", "file": "g8x-u8-voice-us-v1.zip", "grade": 8, "book": "下", "unit": 8, "accent": "us", "version": 1, "count": 98, "size": 861580, "sha256": "0a45d7ac3a7700ba3543be1aefb74c5f5eb3d6fbbb8984dccd7e7488524bb057"}];
 var GRADES=[7,8,9];
 var UNITS=[
  {n:1,name:"Time to Relax",zh:"放松时光",bq:"Why are free-time activities important?",
   bqZh:"为什么空闲活动重要？",secA:"How do you spend your free time?",secB:"How can a hobby improve your life?",
-  grammar:"动词不定式 to do：表目的 / 作宾语补足语",words:45},
+  grammar:"动词不定式 to do：表目的 / 作宾语补足语",words:45,secAZh:"你怎样度过空闲时间？",secBZh:"爱好怎样改善你的生活？"},
  {n:2,name:"Stay Healthy",zh:"保持健康",bq:"How do we take care of ourselves?",
   bqZh:"我们怎样照顾好自己？",secA:"What should we do when we don't feel well?",secB:"How should we stay safe?",
-  grammar:"反身代词 + should / shouldn't / could 提建议",words:73},
+  grammar:"反身代词 + should / shouldn't / could 提建议",words:73,secAZh:"我们不舒服时应该做什么？",secBZh:"我们应该怎样保持安全？"},
  {n:3,name:"Growing Up",zh:"成长",bq:"How do we deal with our emotions?",
   bqZh:"我们怎样处理情绪？",secA:"What makes you upset?",secB:"How can we stay positive?",
-  grammar:"状语从句 although / until / so that / if",words:52},
+  grammar:"状语从句 although / until / so that / if",words:52,secAZh:"什么让你难过？",secBZh:"我们怎样保持积极？"},
  {n:4,name:"The Wonders of Nature",zh:"自然奇观",bq:"How do we connect with nature?",
   bqZh:"我们怎样与自然相连？",secA:"What is amazing about nature?",secB:"Why do we explore nature?",
-  grammar:"比较级、最高级 + 大数字读法",words:63},
+  grammar:"比较级、最高级 + 大数字读法",words:63,secAZh:"大自然有什么神奇之处？",secBZh:"我们为什么探索大自然？"},
  {n:5,name:"Nature's Temper",zh:"大自然的脾气",bq:"How do natural disasters affect our lives?",
   bqZh:"自然灾害怎样影响我们的生活？",secA:"What happens during a natural disaster?",
-  secB:"What can we do to prepare for the worst?",grammar:"过去进行时 was/were doing + when / while",words:61},
+  secB:"What can we do to prepare for the worst?",grammar:"过去进行时 was/were doing + when / while",words:61,secAZh:"自然灾害发生时会怎样？",secBZh:"我们能做什么来应对最坏情况？"},
  {n:6,name:"Crossing Cultures",zh:"跨文化",bq:"How do we communicate with people from different cultures?",
   bqZh:"怎样和不同文化的人交流？",secA:"How different are our cultures?",
-  secB:"How do we show respect to other cultures?",grammar:"so ... that / unless / as soon as + -ed/-ing 形容词",words:62},
+  secB:"How do we show respect to other cultures?",grammar:"so ... that / unless / as soon as + -ed/-ing 形容词",words:63,secAZh:"我们的文化有多不同？",secBZh:"我们怎样尊重其他文化？"},
  {n:7,name:"A Good Read",zh:"好书一本",bq:"Why should we read great books?",
   bqZh:"为什么要读好书？",secA:"What great books have you read?",secB:"What can we learn from great books?",
-  grammar:"现在完成时 have/has done + ever/never/just/already/yet",words:55},
+  grammar:"现在完成时 have/has done + ever/never/just/already/yet",words:55,secAZh:"你读过哪些好书？",secBZh:"我们能从好书中学到什么？"},
  {n:8,name:"Making a Difference",zh:"带来改变",bq:"Why should we help others?",
   bqZh:"为什么要帮助别人？",secA:"What can we do to help?",secB:"How does helping others make a difference?",
-  grammar:"现在完成时表持续：since + 时间点 / for + 时间段",words:46}
+  grammar:"现在完成时表持续：since + 时间点 / for + 时间段",words:46,secAZh:"我们能做什么来帮助别人？",secBZh:"帮助别人怎样带来改变？"}
 ];
 var LEVELS=[{lv:1,title:"启程",xp:0},{lv:2,title:"敢开口",xp:40},{lv:3,title:"听得懂",xp:100},
 {lv:4,title:"记得住",xp:180},{lv:5,title:"说得顺",xp:300},{lv:6,title:"读得懂",xp:460},
@@ -1005,7 +1030,9 @@ function nearestRate(r){r=parseFloat(r);if(isNaN(r))return 1;
  var best=1,bd=1e9;LISTEN_RATES.forEach(function(x){
   var d=Math.abs(x-r);if(d<bd){bd=d;best=x;}});return best;}
 function slowRate(){return S.settings.slowRate||0.8;}
-function fmtCoin(n){n=Math.round(n*10)/10;return (n%1===0)?String(n):n.toFixed(1);}
+function safeCoinNum(n){n=parseFloat(n);return isFinite(n)?Math.max(0,n):0;}
+function fmtCoin(n){n=Math.round(safeCoinNum(n)*10)/10;
+ return (n%1===0)?String(n):n.toFixed(1);}
 function unitVocab(u){if(u===1)return WORDS;
  var v=window.UNIT_VOCAB&&window.UNIT_VOCAB[String(u)];return Array.isArray(v)?v:null;}
 function unitWords(u){return allWords([u]);}
@@ -1016,12 +1043,13 @@ function allWords(units){var out=[];(units||[1,2,3,4,5,6,7,8]).forEach(function(
 function defaultBook(){return{xp:0,xpLedger:{},tasks:{},examPassed:{},unlocked:[1],wrong:[],
  examHistory:[],listenHeard:{},srs:{},favSent:[],favWord:[],speakBest:{},studyMin:{},
  lastExamKeys:[],levelFloor:1,examBest:{}};}
+var SHOP_IMG_TOTAL_MAX=600000,SHOP_IMG_ONE_MAX=180000;
 function defaultState(){return{grade:8,book:"下",theme:"system",coins:0,coinLedger:{},coinDay:{},
  pendingCoins:[],checkin:{days:{}},books:{},packs:{},pinHash:"",pinRecoveryHash:"",pinSalt:"",
- pinFails:0,pinLockUntil:0,shop:SHOP_DEFAULT.slice(),redemptions:[],lastSeenDate:"",
+ pinFails:0,pinLockUntil:0,shop:SHOP_DEFAULT.slice(),redemptions:[],lastSeenDate:"",installDate:"",
  settings:{dailyGoal:3,hideZh:false,rate:1,accent:"gb",onlyWifi:true,
   order:"en-cn",repeat:2,gap:1500,shuffle:false,listenUnits:[],slowRate:0.8,
-  packBaseUrl:"",fs:"n",showIpa:true}};}
+  packBaseUrl:"",fs:"n",showIpa:true,challengeAll:false}};}
 function normLedger(x){var out={};if(!isObj(x))return out;
  Object.keys(x).slice(0,400).forEach(function(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!isObj(x[d]))return;
   out[d]={};Object.keys(x[d]).slice(0,200).forEach(function(k){var v=x[d][k];
@@ -1111,10 +1139,13 @@ function normalizeState(x,preserve){if(!isObj(x)||!isObj(x.books))return null;
   (typeof x.pinRecoveryHash==="string"?x.pinRecoveryHash.slice(0,160):"");
  s.pinSalt=preserve&&preserve.pinSalt?preserve.pinSalt:(typeof x.pinSalt==="string"?x.pinSalt.slice(0,40):"");
  s.pinFails=clampInt(x.pinFails,0,99,0);s.pinLockUntil=clampNum(x.pinLockUntil,0,9999999999999,0);
- if(Array.isArray(x.shop)&&x.shop.length)s.shop=x.shop.filter(isObj).slice(0,50).map(function(it,i){
+ if(Array.isArray(x.shop)&&x.shop.length){var imgTotal=0;
+  s.shop=x.shop.filter(isObj).slice(0,50).map(function(it,i){
+   var img=(typeof it.img==="string"&&it.img.indexOf("data:image/")===0&&
+    it.img.length<=SHOP_IMG_ONE_MAX&&imgTotal+it.img.length<=SHOP_IMG_TOTAL_MAX)?it.img:"";
+   imgTotal+=img.length;
    return{id:String(it.id||("shop"+i)).slice(0,40),name:String(it.name||"物品").slice(0,60),
-    price:clampInt(it.price,1,100000,250),
-    img:(typeof it.img==="string"&&it.img.indexOf("data:image/")===0&&it.img.length<300000)?it.img:""};});
+    price:clampInt(it.price,1,100000,250),img:img};});}
  if(Array.isArray(x.redemptions))s.redemptions=x.redemptions.filter(isObj).slice(0,200).map(function(r){
    return{date:String(r.date||"").slice(0,10),name:String(r.name||"").slice(0,60),
     price:clampInt(r.price,0,100000,0),code:String(r.code||"").slice(0,24),
@@ -1132,6 +1163,7 @@ function normalizeState(x,preserve){if(!isObj(x)||!isObj(x.books))return null;
   s.settings.slowRate=[0.2,0.4,0.6,0.8].indexOf(st.slowRate)>=0?st.slowRate:0.8;
   s.settings.fs=["n","l","xl"].indexOf(st.fs)>=0?st.fs:"n";
   s.settings.showIpa=st.showIpa!==false;
+  s.settings.challengeAll=!!st.challengeAll;
   s.settings.packBaseUrl=typeof st.packBaseUrl==="string"&&
    /^https:\/\//.test(st.packBaseUrl)?st.packBaseUrl.slice(0,300):"";
   s.settings.listenUnits=[];
@@ -1139,21 +1171,111 @@ function normalizeState(x,preserve){if(!isObj(x)||!isObj(x.books))return null;
    u=clampInt(u,1,8,0);
    if(u&&s.settings.listenUnits.indexOf(u)<0)s.settings.listenUnits.push(u);});}
  s.lastSeenDate=/^\d{4}-\d{2}-\d{2}$/.test(x.lastSeenDate||"")?x.lastSeenDate:"";
+ s.installDate=/^\d{4}-\d{2}-\d{2}$/.test(x.installDate||"")?x.installDate:
+  (preserve&&preserve.installDate?preserve.installDate:"");
+ if(!s.installDate){var days=Object.keys(s.checkin.days).sort();
+  s.installDate=days.length?days[0]:(s.lastSeenDate||todayStr());}
  return s;}
 var bootNotice="";
-function loadState(){try{var raw=localStorage.getItem(LS_KEY);
- if(raw){var s=normalizeState(JSON.parse(raw));
-  if(s)return s;
-  try{localStorage.setItem(LS_KEY+"_corrupt_"+Date.now(),raw);}catch(e){}
-  bootNotice="原来的学习记录读不出来，已备份原文件并重新开始";}}
- catch(e){try{var r2=localStorage.getItem(LS_KEY);
-  if(r2)localStorage.setItem(LS_KEY+"_corrupt_"+Date.now(),r2);}catch(e2){}
+/* 自动备份：上一版回退(_prev) + 每日滚动留3份(_bak_日期)；坏档按序恢复 */
+function bakIndex(){try{var a=JSON.parse(localStorage.getItem(LS_KEY+"_bak_index")||"[]");
+ return Array.isArray(a)?a.filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d);}).sort():[];}
+ catch(e){return[];}}
+function pruneDailyBaks(){var idx=bakIndex();
+ while(idx.length>3){var d=idx.shift();
+  try{localStorage.removeItem(LS_KEY+"_bak_"+d);}catch(e){}}
+ try{localStorage.setItem(LS_KEY+"_bak_index",JSON.stringify(idx));}catch(e){}
+ return idx;}
+function snapshotDaily(raw){var d=todayStr(),key=LS_KEY+"_bak_"+d;
+ try{if(localStorage.getItem(key))return;
+  localStorage.setItem(key,raw);
+  var idx=bakIndex();if(idx.indexOf(d)<0)idx.push(d);
+  localStorage.setItem(LS_KEY+"_bak_index",JSON.stringify(idx.sort()));
+  pruneDailyBaks();}catch(e){}}
+function tryParseState(raw){if(!raw)return null;
+ try{return normalizeState(JSON.parse(raw));}catch(e){return null;}}
+function loadState(){
+ var raw=null;try{raw=localStorage.getItem(LS_KEY);}catch(e){}
+ var s=tryParseState(raw);if(s)return s;
+ var candidates=[];
+ try{candidates.push({label:"上一版自动备份",raw:localStorage.getItem(LS_KEY+"_prev")});}catch(e){}
+ bakIndex().slice().reverse().forEach(function(d){
+  try{candidates.push({label:d+" 每日自动备份",
+   raw:localStorage.getItem(LS_KEY+"_bak_"+d)});}catch(e){}});
+ for(var i=0;i<candidates.length;i++){
+  var r=tryParseState(candidates[i].raw);
+  if(r){if(raw){try{localStorage.setItem(LS_KEY+"_corrupt_"+Date.now(),raw);}catch(e){}}
+   bootNotice="原来的学习记录读不出来，已从"+candidates[i].label+"恢复";
+   return r;}}
+ if(raw){try{localStorage.setItem(LS_KEY+"_corrupt_"+Date.now(),raw);}catch(e){}
   bootNotice="原来的学习记录读不出来，已备份原文件并重新开始";}
  return defaultState();}
 var S=loadState();
-var saveWarned=false;
-function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}
- catch(e){if(!saveWarned){saveWarned=true;toast("保存失败：手机存储空间可能不够，进度可能留不住");}}}
+if(!S.installDate)S.installDate=todayStr();
+var saveFailed=false;
+function showSaveBanner(show){
+ var el=document.getElementById("save-banner");if(!el)return;
+ if(!show){el.className="";el.innerHTML="";return;}
+ el.className="show";
+ el.innerHTML='保存失败：手机存储空间可能不够，新进度可能留不住。先导出一份备份。'+
+  '<div class="row"><button class="btn sm primary grow" onclick="parentGate(exportBackup)">导出备份</button>'+
+  '<button class="btn sm ghost grow" onclick="go(\'backup\')">去备份页</button></div>';}
+function save(){
+ var raw;try{raw=JSON.stringify(S);}catch(e){raw=null;}
+ if(!raw){saveFailed=true;showSaveBanner(true);return false;}
+ var old=null;try{old=localStorage.getItem(LS_KEY);}catch(e){}
+ try{
+  if(old&&old!==raw)localStorage.setItem(LS_KEY+"_prev",old);
+  localStorage.setItem(LS_KEY,raw);
+  snapshotDaily(old&&tryParseState(old)?old:raw);
+  if(saveFailed){saveFailed=false;showSaveBanner(false);toast("保存恢复正常");}
+  return true;
+ }catch(e){
+  /* 空间不够：先清最旧每日备份再试一次（不动上一版和当前进度） */
+  try{var idx=bakIndex();
+   if(idx.length>1){localStorage.removeItem(LS_KEY+"_bak_"+idx[0]);
+    localStorage.setItem(LS_KEY+"_bak_index",JSON.stringify(idx.slice(1)));}
+   localStorage.setItem(LS_KEY,raw);
+   if(saveFailed){saveFailed=false;showSaveBanner(false);}
+   return true;
+  }catch(e2){saveFailed=true;showSaveBanner(true);return false;}}}
+function autoBackupList(){
+ var out=[];
+ function info(label,key){try{var raw=localStorage.getItem(key);if(!raw)return;
+  var st=tryParseState(raw);
+  out.push({label:label,key:key,size:raw.length,ok:!!st,
+   coins:st?st.coins:0,days:st?Object.keys(st.checkin.days).length:0});}catch(e){}}
+ info("上一版（每次保存前的版本）",LS_KEY+"_prev");
+ bakIndex().slice().reverse().forEach(function(d){info(d+" 每日备份",LS_KEY+"_bak_"+d);});
+ return out;}
+function restoreAutoBackup(key){
+ var raw=null;try{raw=localStorage.getItem(key);}catch(e){}
+ var st=tryParseState(raw);
+ if(!st){toast("这份自动备份也读不出来，没有恢复");return;}
+ parentGate(function(){
+  confirmModal("恢复自动备份","恢复会覆盖现在的进度、金币和错题（本机 PIN 不变）。"+
+   "恢复前会把现在的记录存成上一版。确定恢复吗？","确定恢复",function(){
+   try{localStorage.setItem(LS_KEY+"_before_restore",JSON.stringify(S));
+    localStorage.setItem(LS_KEY+"_prev",JSON.stringify(S));}catch(e){}
+   var keep={pinHash:S.pinHash,pinRecoveryHash:S.pinRecoveryHash,
+    pinSalt:S.pinSalt,installDate:S.installDate};
+   S=normalizeState(JSON.parse(raw),keep)||st;
+   stopAll();examState=null;quizState=null;examResult=null;
+   libGrade=S.grade;libBook=S.book;curBook();save();applyTheme();applyFs();
+   closeModal();render();renderTopbar();toast("已从自动备份恢复");});});}
+function openAutoBackup(){
+ var list=autoBackupList();
+ var html='<h2>自动备份</h2><p class="muted small">每次保存都会留上一版；'+
+  '每天留一份、最多留 3 天。记录坏了会自动从这些备份恢复，也可以在这里手动恢复。</p>';
+ if(!list.length)html+='<p class="muted small">还没有自动备份，学一次就会生成。</p>';
+ list.forEach(function(b){
+  html+='<div class="setrow"><span class="grow"><b>'+esc(b.label)+'</b>'+
+   '<span class="desc">'+(b.ok?("金币 "+fmtCoin(b.coins)+" · 打卡 "+b.days+" 天"):"读不出来")+
+   ' · '+fmtSize(b.size)+'</span></span>'+
+   (b.ok?'<button class="btn sm ghost" data-k="'+esc(b.key)+
+    '" onclick="restoreAutoBackup(this.getAttribute(\'data-k\'))">恢复</button>':"")+'</div>';});
+ html+='<button class="btn ghost" style="width:100%;margin-top:11px" onclick="closeModal()">关闭</button>';
+ openModal(html);}
 function bookKey(g,b){return (g||S.grade)+"-"+(b||S.book);}
 function peekBook(g,b){return S.books[bookKey(g,b)]||defaultBook();}
 function curBook(){var k=bookKey();if(!S.books[k])S.books[k]=defaultBook();return S.books[k];}
@@ -1181,7 +1303,9 @@ function catToday(cat){return coinDay().cats[cat]||0;}
 /* awardCat(cat, base, key, repeatKey)
    key: 同一天同 key 只发一次（可空=每次都发）；repeatKey: 重复递减 100/60/40/25% */
 function awardCat(cat,base,key,repeatKey,quiet){
- if(!hasContent()||base<=0)return 0;
+ base=parseFloat(base);
+ if(!hasContent()||!isFinite(base)||base<=0)return 0;
+ S.coins=safeCoinNum(S.coins);
  if(dateRolledBack()){if(!quiet)toast("手机日期不对，今天先不发金币，改回正确日期再学");return 0;}
  var cd=coinDay();
  if(key&&cd.keys[key]!==undefined)return 0;
@@ -1197,13 +1321,14 @@ function awardCat(cat,base,key,repeatKey,quiet){
   if(cat==="wrong")give=Math.min(give,Math.max(0,COIN_CAPS.quiz-catToday("quiz")));
   give=Math.min(give,Math.max(0,DAILY_COIN_CAP-coinsTodayCap()));
  }
- give=Math.floor(give*10)/10;
- var truncated=Math.round((amount-give)*10)/10;
+ give=isFinite(give)?Math.max(0,Math.floor(give*10)/10):0;
+ var truncated=Math.max(0,Math.round((amount-give)*10)/10);
+ if(!isFinite(truncated))truncated=0;
  if(key)cd.keys[key]=give;
  if(cat==="exam")cd.exam=Math.round((cd.exam+give)*10)/10;
  else{cd.cats[cat]=Math.round((catToday(cat)+give)*10)/10;
   if(cat==="wrong")cd.cats.quiz=Math.round((catToday("quiz")+give)*10)/10;}
- S.coins=Math.round((S.coins+give)*10)/10;
+ S.coins=Math.round((safeCoinNum(S.coins)+give)*10)/10;
  if(truncated>0)S.pendingCoins.push({date:todayStr(),cat:cat,amount:truncated,
   why:(COIN_CAT_NAMES[cat]||cat)+"封顶截断"});
  save();
@@ -1213,18 +1338,20 @@ function awardCat(cat,base,key,repeatKey,quiet){
 function claimPending(){ /* 次日补发：按今天各分类剩余封顶逐项补，补不完继续待领 */
  if(!S.pendingCoins.length||dateRolledBack())return 0;
  var total=0,remain=[];
+ S.coins=safeCoinNum(S.coins);
  S.pendingCoins.forEach(function(p){
+  p.amount=safeCoinNum(p.amount);
   if(p.date>=todayStr()){remain.push(p);return;}
   var cd=coinDay(),give=p.amount;
   if(p.cat==="exam")give=Math.min(give,Math.max(0,EXAM_COIN_CAP-cd.exam));
   else{give=Math.min(give,Math.max(0,(COIN_CAPS[p.cat]||0)-catToday(p.cat)));
    if(p.cat==="wrong")give=Math.min(give,Math.max(0,COIN_CAPS.quiz-catToday("quiz")));
    give=Math.min(give,Math.max(0,DAILY_COIN_CAP-coinsTodayCap()));}
-  give=Math.floor(give*10)/10;
+  give=isFinite(give)?Math.max(0,Math.floor(give*10)/10):0;
   if(give>0){if(p.cat==="exam")cd.exam=Math.round((cd.exam+give)*10)/10;
    else{cd.cats[p.cat]=Math.round((catToday(p.cat)+give)*10)/10;
     if(p.cat==="wrong")cd.cats.quiz=Math.round((catToday("quiz")+give)*10)/10;}
-   S.coins=Math.round((S.coins+give)*10)/10;total+=give;}
+   S.coins=Math.round((safeCoinNum(S.coins)+give)*10)/10;total+=give;}
   var left=Math.round((p.amount-give)*10)/10;
   if(left>0)remain.push({date:p.date,cat:p.cat,amount:left,why:p.why});});
  S.pendingCoins=remain;save();
@@ -1277,19 +1404,22 @@ function touchLearning(what){ /* 任一学习动作自动打卡+任务币5 */
   toast("已自动打卡，连续 "+streak()+" 天"+(got?" · +"+fmtCoin(got)+" 任务金币":""));
   renderTopbar();
  }}
-function doMakeupDay(date){ /* 30天内任意漏签，扣5只恢复连续，不发币不加成长 */
+function doMakeupDay(date){ /* 30天内装后漏签，扣5只恢复连续，不发币不加成长 */
+ if(S.installDate&&date<S.installDate){toast("这是装 App 之前的日子，不用补签");return;}
  if(S.checkin.days[date]){toast("这一天没漏签");return;}
  if(date>=todayStr()){toast("只能补过去漏签的日子");return;}
  if(date<offsetDay(todayStr(),-30)){toast("只能补最近 30 天内的漏签");return;}
+ S.coins=safeCoinNum(S.coins);
  if(S.coins<5){toast("金币不够 5 个，先完成任务赚金币");return;}
  confirmModal("补签 "+date,"扣 5 金币补上这一天，只恢复连续天数，不发任务金币。","确认补签",function(){
-  S.coins=Math.round((S.coins-5)*10)/10;S.checkin.days[date]=true;save();
+  S.coins=Math.round((safeCoinNum(S.coins)-5)*10)/10;S.checkin.days[date]=true;save();
   toast("补签成功，连续 "+streak()+" 天");closeModal();render();renderTopbar();});}
-function openMakeup(){var html='<h2>补签日历</h2><p class="muted small">最近 30 天，点漏签的日子补签（扣 5 金币，只恢复连续）。</p><div class="calgrid">';
+function openMakeup(){var html='<h2>补签日历</h2><p class="muted small">最近 30 天，只标装 App 后漏签的日子，点漏签补签（扣 5 金币，只恢复连续）。</p><div class="calgrid">';
  for(var i=29;i>=0;i--){var d=offsetDay(todayStr(),-i),done=!!S.checkin.days[d];
-  var cls="calday"+(done?" done":(i===0?" today":" miss"));
-  html+='<button class="'+cls+'" '+(done||i===0?"disabled":"")+' onclick="doMakeupDay(\''+d+'\')">'+
-   '<span>'+d.slice(5)+'</span><span>'+(done?"✓":i===0?"今天":"漏")+'</span></button>';}
+  var pre=S.installDate&&d<S.installDate;
+  var cls="calday"+(done?" done":pre?" pre":(i===0?" today":" miss"));
+  html+='<button class="'+cls+'" '+(done||i===0||pre?"disabled":"")+' onclick="doMakeupDay(\''+d+'\')">'+
+   '<span>'+d.slice(5)+'</span><span>'+(done?"✓":pre?"装前":i===0?"今天":"漏")+'</span></button>';}
  html+='</div><button class="btn ghost" style="width:100%;margin-top:12px" onclick="closeModal()">关闭</button>';
  openModal(html);}
 
@@ -1448,7 +1578,8 @@ function speak(text,rate,pitch,lang,role){
    else{toast("这台设备暂时不能朗读，请检查声音设置");res(false);}}
  });}
 function openSoundHelp(){
- openModal('<h2>声音排查</h2><p class="muted small">没声音先试这三步：①点试听；②去系统“文字转语音”下载英文语音包；③检查媒体音量。'+
+ openModal('<h2>声音排查</h2><p class="muted small">离线识别包：'+esc(asrPackLabel())+'。</p>'+
+ '<p class="muted small">没声音先试这三步：①点试听；②去系统“文字转语音”下载英文语音包；③检查媒体音量。'+
  (hasNative?"":"（当前是浏览器预览，用浏览器声音）")+'</p>'+
  '<button class="btn primary" style="width:100%" onclick="speak(\'Hello, let us learn English together.\',1,1)">试听一句</button>'+
  (lastSpeakFail?'<button class="btn ghost" style="width:100%;margin-top:9px" onclick="retrySpeak()">重试刚才那句</button>':"")+
@@ -1460,72 +1591,320 @@ function openTtsSettings(){try{if(window.TBNative&&TBNative.openTtsSettings){TBN
  toast("请到手机设置里找“文字转语音”");}
 function openAppSettings(){try{if(window.TBNative&&TBNative.openAppSettings){TBNative.openAppSettings();return;}}catch(e){}
  toast("请到手机设置里找《同步英语》");}
-var scoreSeq=0,pendingScore=null,scoreStatus="";
+/* ---------- 跟读评分：优先 Vosk 离线识别（照口语王桥命名语义） ----------
+   桥接口假设（防御式调用，缺哪样都不卡死）：
+   TBNative.asrPackInfo() -> JSON字符串 {present,bytes,prog,state,err}
+   TBNative.asrPackDownload(url,sha256,bytes) / asrPackCancel() / asrPackDelete()
+   TBNative.asrStartOffline(lang,id) / asrStop() / asrFinish()
+   回调 window.__asrEv(id,ev)：ready/begin/end/ok:<听到的话>/err:<原因>/part:<...>
+   兼容旧桥 startScore(target,id)+__scoreResult/__scoreError/__tbScoreEvent（系统识别）。 */
+var ASR_PACK={packId:"vosk-model-en-v1",file:"vosk-model-en-v1.zip",
+ size:41205931,sha256:"30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498"};
+var scoreSeq=0,pendingScore=null,scoreStatus="",scoreEnginePref="";
+function setScoreStatus(t){scoreStatus=t||"";
+ var el=document.getElementById("score-status");if(el)el.textContent=scoreStatus;}
+function asrPackInfo(){
+ try{if(window.TBNative&&typeof TBNative.asrPackInfo==="function"){
+  var v=TBNative.asrPackInfo();
+  if(typeof v==="string")return v?JSON.parse(v):null;
+  if(v&&typeof v==="object")return v;
+  if(v===true)return{present:true};}}catch(e){}
+ return null;}
+function asrPackState(){ /* ready/missing/downloading/bad/no-bridge */
+ var hasBridge=!!(window.TBNative&&(typeof TBNative.asrStartOffline==="function"||
+  typeof TBNative.asrPackInfo==="function"||typeof TBNative.asrPackDownload==="function"));
+ var info=asrPackInfo();
+ if(info){
+  if((info.present||info.state==="ok")&&info.state!=="bad")
+   return{state:"ready",info:info,hasBridge:hasBridge};
+  if(info.state==="dl"||info.state==="downloading")
+   return{state:"downloading",info:info,hasBridge:hasBridge};
+  if(info.state==="bad")return{state:"bad",info:info,hasBridge:hasBridge};
+  return{state:"missing",info:info,hasBridge:hasBridge};}
+ try{var inst=installedPacks();
+  if(inst[ASR_PACK.packId])return{state:"ready",info:inst[ASR_PACK.packId],hasBridge:hasBridge};}
+ catch(e){}
+ if(S.packs&&S.packs[ASR_PACK.packId])
+  return{state:"ready",info:S.packs[ASR_PACK.packId],hasBridge:hasBridge};
+ return{state:hasBridge?"missing":"no-bridge",info:null,hasBridge:hasBridge};}
+function asrPackUrls(){
+ var urls=[];
+ if(S.settings.packBaseUrl){var b=S.settings.packBaseUrl;
+  if(b.charAt(b.length-1)!=="/")b+="/";urls.push(b+ASR_PACK.file);}
+ urls.push("https://raw.githubusercontent.com/"+PACK_REPO+"/main/packs/"+ASR_PACK.file);
+ urls.push("https://cdn.jsdelivr.net/gh/"+PACK_REPO+"@main/packs/"+ASR_PACK.file);
+ urls.push("https://github.com/"+PACK_REPO+"/releases/download/v0.2.0/"+ASR_PACK.file);
+ return urls;}
+function asrPackLabel(){
+ var st=asrPackState();
+ if(st.state==="ready")return"已生效，断网也能跟读评分";
+ if(st.state==="downloading")return"下载中 "+(st.info&&st.info.prog>=0?st.info.prog+"%":"");
+ if(st.state==="bad")return"下载/校验没过，可重新下载";
+ if(st.state==="no-bridge")return"这版安装包还没带离线识别引擎，先检查更新";
+ return"还没下载";}
+var asrDlPoll=null;
+function downloadAsrPack(){
+ var st=asrPackState();
+ if(st.state==="ready"){toast("离线识别包已生效，断网也能跟读评分");return;}
+ if(!window.TBNative){toast("浏览器预览不能下载识别包，手机 App 里可以");return;}
+ if(typeof TBNative.asrPackDownload!=="function"&&
+    typeof TBNative.downloadPack!=="function"){
+  toast("这版安装包还没带离线识别引擎，先去检查更新装新版");return;}
+ confirmNet(ASR_PACK.size,"离线识别包（39.3MB，全年级共用只下一次）",function(){
+  queueDownload({kind:"asr",packId:ASR_PACK.packId,file:ASR_PACK.file,
+   urls:asrPackUrls(),sha256:ASR_PACK.sha256,size:ASR_PACK.size,
+   version:1,count:1,accent:S.settings.accent,unit:1,
+   onDone:function(ok,msg){
+    if(ok){S.packs[ASR_PACK.packId]={version:1,count:1,
+      accent:S.settings.accent,unit:1};save();
+     toast("离线识别包已就绪，断网也能跟读评分");}
+    else toast("识别包下载失败，可重试："+(msg||""));
+    if(view==="packs")render();}});});}
+function importAsrPack(){
+ if(!window.TBNative||typeof TBNative.asrPackImport!=="function"){
+  toast("这版安装包不支持导入识别包，先检查更新");return;}
+ queueDownload({kind:"asr-import",packId:ASR_PACK.packId,
+  sha256:ASR_PACK.sha256,size:ASR_PACK.size,accent:S.settings.accent,unit:1,
+  onDone:function(ok,msg){
+   if(ok){S.packs[ASR_PACK.packId]={version:1,count:1,
+     accent:S.settings.accent,unit:1};save();
+    toast("离线识别包导入成功，断网也能跟读评分");}
+   else toast("识别包导入失败："+(msg||"文件不对"));
+   if(view==="packs")render();}});}
+function cancelAsrPack(){
+ try{if(window.TBNative&&TBNative.asrPackCancel)TBNative.asrPackCancel();}catch(e){}
+ clearInterval(asrDlPoll);
+ dlQueue=dlQueue.filter(function(j){return j.kind!=="asr"&&j.kind!=="asr-import";});
+ if(dlActive&&(dlActive.kind==="asr"||dlActive.kind==="asr-import")){
+  var id=dlActive.id;delete dlJobs[id];dlActive=null;processDlQueue();}
+ toast("已取消下载，断点保留，下次续传");render();}
+function deleteAsrPack(){
+ confirmModal("删除离线识别包","删掉后跟读要重新下载约 39.3MB 才能离线评分。"+
+  "学习进度、金币、错题都不删。","删除",function(){
+  closeModal();var ok=false;
+  try{if(window.TBNative&&TBNative.asrPackDelete){TBNative.asrPackDelete();ok=true;}}catch(e){}
+  try{if(window.TBNative&&TBNative.deletePack)ok=!!TBNative.deletePack(ASR_PACK.packId)||ok;}catch(e){}
+  delete S.packs[ASR_PACK.packId];save();
+  toast(ok?"离线识别包已删除":"删除没成功");render();});}
+function scoreFailText(reason){
+ if(reason==="no-pack")return"还没下离线识别包（约 39.3MB，全年级共用只下一次）。"+
+  "下好后断网也能跟读评分，不用联网。";
+ if(reason==="no-bridge")return"这版安装包还没带离线识别引擎。"+
+  "先去检查更新装新版，再到离线包页下载识别包。";
+ if(reason==="downloading")return"离线识别包还在下载，等下完就能离线跟读评分。";
+ if(reason==="bad-pack")return"离线识别包下载/校验没过，重新下载一次就好。";
+ if(reason==="perm")return"麦克风没开。去手机设置里给《同步英语》开麦克风权限，再回来跟读。";
+ if(reason==="no-speech")return"没听清。靠近一点、读大声一点，再试一次。";
+ if(reason==="timeout")return"这次识别等太久了。再试一次，或先跳过本句。";
+ if(reason==="busy")return"识别正忙，等一下再点跟读。";
+ return"这次识别没成功（"+(reason||"未知原因")+"）。可以重试、自评或跳过，不会卡住。";}
+var scoreFailResolve=null;
+function scoreFailure(target,reason,opts){
+ opts=opts||{};
+ return new Promise(function(res){
+  scoreFailResolve=res;
+  var canSystem=!opts.noSystem&&window.TBNative&&
+   (typeof TBNative.startScore==="function"||typeof TBNative.asrStart==="function");
+  var html='<h2>跟读没评上分</h2><p class="muted small">'+esc(scoreFailText(reason))+'</p>'+
+   '<p class="small">原句：<b class="en">'+esc(target)+'</b></p>';
+  if(reason==="no-pack"||reason==="bad-pack"||reason==="downloading")
+   html+='<button class="btn primary" style="width:100%" onclick="scoreFailAct(\'download\')">去离线包页下载识别包</button>';
+  else if(reason==="no-bridge")
+   html+='<button class="btn primary" style="width:100%" onclick="scoreFailAct(\'update\')">去检查更新</button>';
+  else if(reason==="perm")
+   html+='<button class="btn primary" style="width:100%" onclick="scoreFailAct(\'appsettings\')">去 App 设置开麦克风</button>';
+  html+='<button class="btn '+(reason==="no-speech"||reason==="timeout"?"primary":"ghost")+
+   '" style="width:100%;margin-top:9px" onclick="scoreFailAct(\'retry\')">重试一次</button>';
+  if(canSystem)
+   html+='<button class="btn ghost" style="width:100%;margin-top:9px" '+
+    'onclick="scoreFailAct(\'system\')">先用系统识别试一次（可能联网）</button>';
+  if(opts.allowSelf!==false&&opts.mode!=="exam")
+   html+='<div class="small muted" style="margin-top:12px">自己评一下（不发金币）：</div>'+
+    '<div class="srsrow"><button class="again" onclick="scoreFailAct(\'self-again\')">忘了</button>'+
+    '<button onclick="scoreFailAct(\'self-hard\')">模糊</button>'+
+    '<button class="good" onclick="scoreFailAct(\'self-good\')">记得</button></div>';
+  html+='<button class="btn ghost" style="width:100%;margin-top:9px" '+
+   'onclick="scoreFailAct(\'skip\')">跳过本句，继续往下</button>';
+  openModal(html);});}
+function scoreFailAct(act){
+ var res=scoreFailResolve;scoreFailResolve=null;closeModal();
+ if(!res)return;
+ if(act==="download"){res({ok:false,later:true,reason:"no-pack"});go("packs");return;}
+ if(act==="update"){res({ok:false,later:true,reason:"no-bridge"});checkUpdate();return;}
+ if(act==="appsettings"){res({ok:false,later:true,reason:"perm"});openAppSettings();return;}
+ if(act==="retry"){res({retry:true});return;}
+ if(act==="system"){scoreEnginePref="system-session";res({system:true});return;}
+ if(act.indexOf("self-")===0){
+  var g=act.slice(5);
+  res({ok:true,self:true,selfGrade:g,heard:"",
+   score:g==="good"?85:g==="hard"?65:0,
+   accuracy:g==="good"?85:g==="hard"?65:0,
+   completeness:g==="good"?85:g==="hard"?65:0,
+   fluency:g==="good"?85:g==="hard"?65:0,wrongIdx:[],targetWords:[]});
+  return;}
+ res({ok:false,skipped:true,score:0,heard:"",wrongIdx:[],targetWords:[]});}
+function finishPendingScore(result){
+ if(!pendingScore)return;
+ var p=pendingScore;pendingScore=null;clearTimeout(p.timer);p.res(result);}
 window.__tbScoreEvent=function(id,ev){id=String(id);
  if(!pendingScore||pendingScore.id!==id)return;
- scoreStatus=ev==="ready"?"正在听，请读":ev==="begin"?"听到了，继续读":ev==="end"?"读完了，正在评分":"";
- var el=document.getElementById("score-status");if(el)el.textContent=scoreStatus;};
+ setScoreStatus(ev==="ready"?"正在听，请读":ev==="begin"?"听到了，继续读":
+  ev==="end"?"读完了，正在评分":"");};
 window.__scoreResult=function(id,jsonString){id=String(id);
  if(!pendingScore||pendingScore.id!==id)return;
- var p=pendingScore;pendingScore=null;clearTimeout(p.timer);
- try{var r=JSON.parse(jsonString);
-  if(r&&r.ok)p.res(enrichScore(p.target,r.heard||"",clampInt(r.score,0,100,0),false));
-  else{toast("没听清，请再读一次");p.res(null);}}
- catch(e){toast("评分结果出错，请再试");p.res(null);}};
+ var p=pendingScore;
+ try{var r=typeof jsonString==="string"?JSON.parse(jsonString):jsonString;
+  if(r&&r.ok&&((r.heard||"").trim()||r.score>0)){
+   var rr=scoreSpeech(p.target,r.heard||"",r.score);
+   rr.engine=r.engine||"";rr.confidence=r.confidence;
+   finishPendingScore(rr);}
+  else finishPendingScore({ok:false,reason:(r&&r.reason)||"no-speech"});}
+ catch(e){finishPendingScore({ok:false,reason:"bad-result"});}};
 window.__scoreError=function(id,msg){id=String(id);
- if(pendingScore&&pendingScore.id===id){var p=pendingScore;pendingScore=null;
-  clearTimeout(p.timer);toast("评分失败："+(msg||"请检查麦克风权限"));p.res(null);}};
+ if(!pendingScore||pendingScore.id!==id)return;
+ finishPendingScore({ok:false,reason:mapScoreReason(msg)});};
+function mapScoreReason(msg){
+ var m=String(msg||"").toLowerCase();
+ if(m.indexOf("perm")>=0||m.indexOf("permission")>=0||m.indexOf("麦克风")>=0)return"perm";
+ if(m.indexOf("no-pack")>=0||m.indexOf("model")>=0||m.indexOf("识别包")>=0)return"no-pack";
+ if(m.indexOf("busy")>=0)return"busy";
+ if(m.indexOf("timeout")>=0||m.indexOf("超时")>=0)return"timeout";
+ if(m.indexOf("cancel")>=0)return"cancel";
+ if(m.indexOf("no-speech")>=0||m.indexOf("no speech")>=0||m.indexOf("没听")>=0||
+    m.indexOf("nomatch")>=0||m.indexOf("no-match")>=0)return"no-speech";
+ return m||"unknown";}
+window.__asrEv=function(id,ev){id=String(id);ev=String(ev||"");
+ if(!pendingScore||pendingScore.id!==id)return;
+ if(ev==="ready"){setScoreStatus("正在听，请读");return;}
+ if(ev==="begin"||ev.indexOf("part:")===0){setScoreStatus("听到了，继续读");return;}
+ if(ev==="end"){setScoreStatus("读完了，正在评分");return;}
+ if(ev.indexOf("rms:")===0)return;
+ if(ev.indexOf("ok:")===0){
+  var heard=ev.slice(3).trim();
+  if(heard)finishPendingScore(scoreSpeech(pendingScore.target,heard));
+  else finishPendingScore({ok:false,reason:"no-speech"});
+  return;}
+ if(ev.indexOf("err:")===0){
+  finishPendingScore({ok:false,reason:mapScoreReason(ev.slice(4))});return;}
+ if(ev.charAt(0)==="{"){try{var r=JSON.parse(ev);
+  if(r.ok)finishPendingScore(scoreSpeech(pendingScore.target,r.heard||r.text||"",r.score));
+  else finishPendingScore({ok:false,reason:mapScoreReason(r.reason||r.err)});}catch(e){}}};
+window.__tbAsrEvent=window.__asrEv;
+window.__asrEvent=window.__asrEv;
 function cancelScore(){
- if(pendingScore){var p=pendingScore;pendingScore=null;clearTimeout(p.timer);p.res(null);}
- try{if(window.TBNative&&TBNative.cancelScore)TBNative.cancelScore();}catch(e){}}
-/* 三维估算（系统识别只给 heard+总分）：按词对齐算
-   准确=对上的词/听到的词；完整=对上的词/目标词；流利=总分与完整度的折中（读得越全越顺） */
-function normWords(t){return String(t||"").toLowerCase().replace(/[^a-z0-9' ]/g," ")
- .split(/\s+/).filter(Boolean);}
-function enrichScore(target,heard,score,simulated){
+ if(pendingScore){var p=pendingScore;pendingScore=null;clearTimeout(p.timer);
+  p.res({ok:false,cancelled:true,reason:"cancel"});}
+ try{if(window.TBNative&&TBNative.asrStop)TBNative.asrStop();}catch(e){}
+ try{if(window.TBNative&&TBNative.cancelScore)TBNative.cancelScore();}catch(e){}
+ setScoreStatus("");}
+/* 统一评分（所有跟读入口同一算法）：词序对齐算错词；
+   准确=对上/听到，完整=对上/目标（小词权重低），流利=词序对齐率；
+   总分=完整55%+准确30%+流利15%。原生只给听到的话，总分由页面统一算。 */
+function normWords(t){return String(t||"").toLowerCase()
+ .replace(/’/g,"'").replace(/[^a-z0-9' ]/g," ")
+ .split(/\s+/).filter(Boolean)
+ .map(function(w){return w.replace(/^'+|'+$/g,"");}).filter(Boolean);}
+var SCORE_FN={a:1,an:1,the:1,of:1,to:1,is:1,are:1,am:1,was:1,were:1,
+ and:1,or:1,in:1,on:1,at:1,for:1,with:1,it:1,its:1,this:1,that:1,do:1,does:1};
+function scoreSpeech(target,heard,nativeScore){
  var tw=normWords(target),hw=normWords(heard);
- var used={},matched=0,wrongIdx=[];
- tw.forEach(function(w,i){var found=-1;
-  for(var j=0;j<hw.length;j++)if(!used[j]&&hw[j]===w){found=j;break;}
-  if(found>=0){used[found]=1;matched++;}else wrongIdx.push(i);});
- var acc=hw.length?Math.round(matched/hw.length*100):0;
- var comp=tw.length?Math.round(matched/tw.length*100):0;
- var flu=Math.round(score*0.6+comp*0.4);
- if(simulated){acc=score;comp=100;flu=score;wrongIdx=[];}
- return{ok:true,heard:heard,score:score,simulated:!!simulated,
-  accuracy:Math.min(100,acc),completeness:Math.min(100,comp),
-  fluency:Math.min(100,flu),wrongIdx:wrongIdx,targetWords:tw};}
-function startScore(targetText){
- stopSpeak();cancelScore();
- var id="r"+(++scoreSeq);
+ if(!hw.length&&nativeScore>0){
+  var ns=clampInt(nativeScore,0,100,0);
+  return{ok:true,heard:heard||"",score:ns,accuracy:ns,completeness:ns,
+   fluency:ns,wrongIdx:[],targetWords:tw};}
+ /* LCS 对齐：错词按原句下标标红，词序错也扣流利 */
+ var m=tw.length,n=hw.length,dp=[];
+ for(var i=0;i<=m;i++){dp.push([]);for(var j=0;j<=n;j++)dp[i].push(0);}
+ for(i=m-1;i>=0;i--)for(j=n-1;j>=0;j--)
+  dp[i][j]=tw[i]===hw[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+ var matchedIdx={},i2=0,j2=0;
+ while(i2<m&&j2<n){
+  if(tw[i2]===hw[j2]){matchedIdx[i2]=1;i2++;j2++;}
+  else if(dp[i2+1][j2]>=dp[i2][j2+1])i2++;else j2++;}
+ var wrongIdx=[],wTotal=0,wGot=0;
+ tw.forEach(function(w,idx){var wt=SCORE_FN[w]?0.4:1;wTotal+=wt;
+  if(matchedIdx[idx])wGot+=wt;else wrongIdx.push(idx);});
+ var matched=Object.keys(matchedIdx).length;
+ var acc=n?Math.round(matched/n*100):0;
+ var comp=wTotal?Math.round(wGot/wTotal*100):0;
+ var flu=matched?100:0;
+ /* 多说/乱序：听到词里没对上的比例扣流利 */
+ if(n)flu=Math.max(0,Math.round(100-(n-matched)/Math.max(n,1)*60));
+ var score=Math.round(comp*0.55+acc*0.30+flu*0.15);
+ if(matched===m&&n===m)score=100;
+ return{ok:true,heard:heard||"",score:Math.max(0,Math.min(100,score)),
+  accuracy:acc,completeness:comp,fluency:flu,
+  wrongIdx:wrongIdx,targetWords:tw};}
+function enrichScore(target,heard,score,simulated){
+ if(simulated){var sc=clampInt(score,0,100,0);
+  return{ok:true,heard:heard,score:sc,simulated:true,accuracy:sc,
+   completeness:100,fluency:sc,wrongIdx:[],targetWords:normWords(target)};}
+ return scoreSpeech(target,heard,score);}
+function attemptScore(target,engine){
  return new Promise(function(res){
-  if(window.TBNative&&typeof TBNative.startScore==="function"){
-   var timer=setTimeout(function(){if(pendingScore&&pendingScore.id===id){pendingScore=null;
-    try{TBNative.cancelScore&&TBNative.cancelScore();}catch(e){}
-    toast("评分超时，请再读一次");res(null);}},25000);
-   pendingScore={id:id,res:res,timer:timer,target:targetText};
-   scoreStatus="准备听，请稍等";
-   var el=document.getElementById("score-status");if(el)el.textContent=scoreStatus;
-   try{TBNative.startScore(targetText,id);return;}
-   catch(e){pendingScore=null;clearTimeout(timer);}
-  }
-  toast("预览模拟评分：正式版用麦克风真评分");
-  setTimeout(function(){res(enrichScore(targetText,targetText,
-   80+Math.floor(Math.random()*17),true));},1000);
- });}
+  var id="r"+(++scoreSeq);
+  var timer=setTimeout(function(){
+   if(pendingScore&&pendingScore.id===id){
+    pendingScore=null;
+    try{if(TBNative.asrStop)TBNative.asrStop();}catch(e){}
+    try{if(TBNative.cancelScore)TBNative.cancelScore();}catch(e){}
+    res({ok:false,reason:"timeout"});}},25000);
+  pendingScore={id:id,res:res,timer:timer,target:target};
+  setScoreStatus("准备听，请稍等");
+  try{
+   if(typeof TBNative.startScore==="function"){TBNative.startScore(target,id);return;}
+   if(engine==="vosk"){TBNative.asrStartOffline(
+     S.settings.accent==="us"?"en-US":"en-GB",id);return;}
+   TBNative.asrStart(S.settings.accent==="us"?"en-US":"en-GB",id);return;
+  }catch(e){pendingScore=null;clearTimeout(timer);
+   res({ok:false,reason:"call-failed"});}});}
+async function startScore(targetText,opts){
+ opts=opts||{};
+ stopSpeak();cancelScore();
+ if(!window.TBNative){ /* 浏览器预览模拟，手机里真识别 */
+  toast("预览模拟评分：正式版用离线识别真评分");
+  return new Promise(function(res){setTimeout(function(){
+   res(enrichScore(targetText,targetText,80+Math.floor(Math.random()*17),true));},800);});}
+ var useSystem=scoreEnginePref==="system-session";
+ while(true){
+  var st=asrPackState();
+  var engine=null,reason=null;
+  if(!useSystem&&typeof TBNative.asrStartOffline==="function"&&st.state==="ready")
+   engine="vosk";
+  else if(!useSystem&&st.state==="ready"&&
+   (typeof TBNative.startScore==="function"||typeof TBNative.asrStart==="function"))
+   engine="system"; /* 识别包已装但桥走旧入口：原生内部用 Vosk */
+  else if(useSystem&&(typeof TBNative.startScore==="function"||
+   typeof TBNative.asrStart==="function"))engine="system";
+  else reason=st.state==="ready"?"no-bridge":
+   st.state==="downloading"?"downloading":
+   st.state==="bad"?"bad-pack":
+   st.state==="missing"?"no-pack":"no-bridge";
+  var r=engine?await attemptScore(targetText,engine):{ok:false,reason:reason};
+  if(r&&r.ok)return r;
+  if(r&&r.cancelled)return r;
+  var act=await scoreFailure(targetText,(r&&r.reason)||"unknown",
+   {mode:opts.mode,allowSelf:opts.allowSelf,noSystem:useSystem});
+  if(act.retry)continue;
+  if(act.system){useSystem=true;continue;}
+  return act;}}
 function netType(){try{if(window.TBNative&&typeof TBNative.netType==="function"){
  var n=TBNative.netType();if(n)return n;}}catch(e){}
  return navigator.onLine?"wifi":"none";}
 var hasNative=!!(window.TBNative&&typeof TBNative.speak==="function");
 function scoreHtml(r,targetEn){
- if(!r)return"";
+ if(!r||r.skipped||r.later||r.cancelled)return"";
+ if(r.self)return '<div style="margin-top:8px"><b class="score">自评：'+
+  (r.selfGrade==="good"?"记得":r.selfGrade==="hard"?"模糊":"忘了")+
+  '</b><div class="small muted">没用识别评分，不发开口金币。下好离线识别包就能真评分。</div></div>';
  var words=r.targetWords&&r.targetWords.length?r.targetWords:normWords(targetEn);
  var marked=words.map(function(w,i){
   var bad=r.wrongIdx&&r.wrongIdx.indexOf(i)>=0;
   return bad?'<span class="wrongword" data-noswipe onclick="event.stopPropagation();speak(\''+esc(w)+'\',0.85,1)">'+esc(w)+'</span>'
    :'<span class="rightword">'+esc(w)+'</span>';}).join(" ");
  return '<div style="margin-top:8px"><b class="score">跟读 '+r.score+' 分</b>'+
-  (r.simulated?' <span class="pill">预览模拟</span>':"")+
+  (r.simulated?' <span class="pill">预览模拟</span>':
+   r.engine==="vosk"?' <span class="pill green">离线识别</span>':"")+
   '<div class="dimrow"><div class="dim"><b>'+r.accuracy+'</b><span>准确</span></div>'+
   '<div class="dim"><b>'+r.completeness+'</b><span>完整</span></div>'+
   '<div class="dim"><b>'+r.fluency+'</b><span>流利</span></div></div>'+
@@ -1533,12 +1912,12 @@ function scoreHtml(r,targetEn){
   (r.heard&&!r.simulated?'<div class="tiny muted" style="margin-top:4px">听到：'+esc(r.heard)+'</div>':"")+
   '</div>';}
 function speakPrice(en){var n=normWords(en).length;return n<=5?1:n<=10?2:3;}
-function recordSpeak(id,en,r){ /* 开口≥85 按难度定价计币；记录最好成绩 */
- if(!r||!hasContent())return 0;
+function recordSpeak(id,en,r,noCoin){
+ if(!r||!r.ok||r.self||!hasContent())return 0;
  var b=curBook();
  if(!b.speakBest[id]||r.score>b.speakBest[id])b.speakBest[id]=r.score;
  save();touchLearning("speak");addStudyMin(0.5);
- if(r.score>=85)return awardCat("speak",speakPrice(en),null,"speak-"+id);
+ if(!noCoin&&r.score>=85)return awardCat("speak",speakPrice(en),null,"speak-"+id);
  return 0;}
 
 /* ---------- 图标/顶栏/底栏 ---------- */
@@ -1648,6 +2027,7 @@ function render(){
  else if(view==="packs")el.innerHTML=viewPacks();
  else if(view==="ipa")el.innerHTML=viewIpa();
  else if(view==="backup")el.innerHTML=viewBackup();
+ else if(view==="number")el.innerHTML=viewNumber();
  Object.keys(saved).forEach(function(id){var n=document.getElementById(id);
   if(n&&saved[id]&&document.activeElement!==n)n.value=saved[id];});
  renderMini();}
@@ -1751,7 +2131,7 @@ function heroHtml(){
    '<div><span class="flowpill">○ 读 → 演 → 考 · 考试≥80解锁下一单元</span></div>'+
    '<div class="hero-btns"><button class="hero-mainbtn" onclick="lessonTab=\'read\';go(\'lesson\')">'+
    ICONS.play.replace("<svg",'<svg width="17" height="17"')+' 开始练习 ›</button>'+
-   '<button class="hero-subbtn" onclick="go(\'lib\',true)">课程</button></div>';
+   '</div>';
  }else if(carouselIdx===1){
   body='<button class="home-bubble b1" onclick="speakBubble(1)">Give it a go!</button>'+
    '<button class="home-bubble b2" onclick="speakBubble(0)">I do calligraphy…</button>'+
@@ -1788,7 +2168,7 @@ function speakBubble(i){touchLearning("listen");
 function viewToday(){
  var b=curBook(),content=hasContent();
  var wrongN=content?b.wrong.length:0;
- var doneN=["listen","speak","read","write","practice"].filter(
+ var doneN=["listen","read","speak","write","practice","review"].filter(
   function(t){return taskState(t)==="done";}).length;
  var bestExam=b.examHistory.reduce(function(m,h){return Math.max(m,h.score);},0);
  var u2open=b.unlocked.indexOf(2)>=0;
@@ -1804,21 +2184,23 @@ function viewToday(){
  if(firstEver&&content)html+='<div class="card"><div class="row between"><div class="grow">'+
   '<b>先听一句课文</b><div class="small muted">点右边听 Unit 1 第一句，听完就自动打卡</div></div>'+
   '<button class="btn sm primary" onclick="speakBubble(0);setTimeout(render,300)">'+ICONS.play+' 听一句</button></div></div>';
- html+='<div class="today-head"><h2>今天五件事</h2><span class="meta">已完成 '+doneN+'/5 · '+
+ html+='<div class="today-head"><h2>今天六件事</h2><span class="meta">已完成 '+doneN+'/6 · '+
   (S.checkin.days[todayStr()]?"已打卡":"学一下自动打卡")+' · 今日金币 '+
   fmtCoin(coinsTodayCap())+'/60</span></div>';
  html+='<div class="card tasklist">'+
   taskRow("listen","listen","听 · 磨耳朵","随身听连播 / 听音选意思",
    content?"openListen('today')":"switchBook(8,'下')")+
-  taskRow("speak","chat","说 · 开口说","看中文说英文 / 对话扮演",
-   content?"startTool('recall')":"switchBook(8,'下')")+
   taskRow("read","book","读 · 课文朗读","整篇连读 + 阅读理解",
    content?"lessonTab='read';go('lesson')":"switchBook(8,'下')")+
+  taskRow("speak","chat","说 · 开口说","跟读评分 / 对话扮演",
+   content?"startTool('recall')":"switchBook(8,'下')")+
   taskRow("write","practice","写 · 动手写","挖空拼写 / 听写",
    content?"startTool('spell')":"switchBook(8,'下')")+
-  taskRow("practice","refresh","练 · 专项练",
-   wrongN?("四角度专项 · 先清 "+wrongN+" 道错题"):"四角度专项 + 到期复习",
-   content?"startTool('sq')":"switchBook(8,'下')")+'</div>';
+  taskRow("practice","refresh","练 · 专项练","四角度专项 + 语法单词",
+   content?"startTool('sq')":"switchBook(8,'下')")+
+  taskRow("review","note","复 · 复习清仓",
+   (srsDueCount()+wrongN)>0?("到期 "+srsDueCount()+" 项 · 错题 "+wrongN+" 道"):"今天没有到期，点开看看",
+   content?"go('review')":"switchBook(8,'下')")+'</div>';
  html+='<div class="dualbtns">'+
   '<button onclick="'+(content?"go('examcenter')":"switchBook(8,'下')")+'">错题与考试 · '+
    wrongN+'道'+(bestExam?" · 最高"+bestExam+"分":"")+' ›</button>'+
@@ -1886,8 +2268,9 @@ function viewGrowth(){var b=curBook(),info=levelInfo(b);
   '<div class="small muted" style="margin:6px 0 10px">连续 '+streak()+' 天 · 累计 '+totalDays+
   ' 天 · '+(S.checkin.days[todayStr()]?"今天已打卡（自动）":"今天学一下就自动打卡")+'</div><div class="calgrid">';
  for(var i=27;i>=0;i--){var d=offsetDay(todayStr(),-i),done=!!S.checkin.days[d];
-  html+='<div class="calday'+(done?" done":"")+(i===0?" today":"")+'"><span>'+d.slice(5)+'</span>'+
-   '<span>'+(done?"✓":i===0?"今天":"·")+'</span></div>';}
+  var pre=S.installDate&&d<S.installDate;
+  html+='<div class="calday'+(done?" done":pre?" pre":"")+(i===0?" today":"")+'"><span>'+d.slice(5)+'</span>'+
+   '<span>'+(done?"✓":pre?"装前":i===0?"今天":"·")+'</span></div>';}
  html+='</div></div>';
  html+='<div class="card"><h3>学习量</h3>'+
   '<div class="setrow"><span class="grow"><b>学习分钟</b><span class="desc">读、演、听、考累计估算</span></span>'+
@@ -1938,11 +2321,17 @@ function speakSent(id,rate){var s=sentById(id);if(!s)return;
 async function followSent(id){var s=sentById(id);if(!s)return;
  touchLearning("speak");toast("请读："+s.en);
  var r=await startScore(s.en);
- if(r){recordSpeak(id,s.en,r);
+ if(r&&r.cancelled)return r;
+ if(r&&r.skipped){toast("已跳过本句，可以再点跟读");
+  var el0=document.getElementById("score-"+id);
+  if(el0)el0.innerHTML='<button class="btn sm ghost" style="margin-top:8px" '+
+   'onclick="followSent(\''+id+'\')">再跟读一次</button>';
+  return r;}
+ if(r&&r.ok){recordSpeak(id,s.en,r);
   var el=document.getElementById("score-"+id);
   if(el)el.innerHTML=scoreHtml(r,s.en)+
    '<button class="btn sm ghost" style="margin-top:8px" onclick="followSent(\''+id+'\')">再练一次</button>';
-  if(r.score<85)toast("这一句 "+r.score+" 分，85 分以上得开口金币");
+  if(!r.self&&r.score<85)toast("这一句 "+r.score+" 分，85 分以上得开口金币");
   renderTopbar();}
  return r;}
 function viewLesson(){
@@ -1958,10 +2347,11 @@ function viewLesson(){
   steps.filter(Boolean).length+'/3）</div>';
  html+='<div class="skillrow">'+
   [["listen","听","随身听","openListen('today')"],
-   ["speak","说","看中文说","startTool('recall')"],
    ["read","读","课文","lessonTab='read';render()"],
+   ["speak","说","看中文说","startTool('recall')"],
    ["write","写","听写拼写","startTool('dictation')"],
-   ["practice","练","四角度","startTool('sq')"]].map(function(sk){
+   ["practice","练","四角度","startTool('sq')"],
+   ["review","复","到期复习","go('review')"]].map(function(sk){
     var done=taskState(sk[0])==="done";
     return '<button class="skillbtn'+(done?" done":"")+'" onclick="'+sk[3]+'">'+
      sk[1]+'<small>'+(done?"✓ ":"")+sk[2]+'</small></button>';}).join("")+'</div>';
@@ -1981,7 +2371,7 @@ function lessonRead(){
   '<button class="btn sm ghost" onclick="toggleHideZh(this)">'+(S.settings.hideZh?"看中文":"藏中文")+'</button>'+
   '<button class="btn sm gold" onclick="followPassage()">'+ICONS.mic+' 跟读整篇</button>'+
   '<span class="small muted" id="score-status">'+esc(scoreStatus)+'</span></div>';
- if(!hasNative)html+='<div class="tiny muted" style="margin-bottom:9px">当前是浏览器预览：朗读用浏览器声音，跟读为模拟评分。手机 App 里用系统英文声音和麦克风真评分。</div>';
+ if(!hasNative)html+='<div class="tiny muted" style="margin-bottom:9px">当前是浏览器预览：朗读用浏览器声音，跟读为模拟评分。手机 App 里下好离线识别包后断网真评分。</div>';
  html+='<div class="sent big-sent" id="ps-'+lessonIdx+'" onclick="tapSentence('+lessonIdx+')">'+
   '<span class="pill green">第 '+(lessonIdx+1)+' / '+PASSAGE.sentences.length+' 句</span>'+
   '<div class="en" style="margin-top:8px">'+esc(s.en)+'</div>'+
@@ -2068,22 +2458,27 @@ async function followOne(i){
  var s=PASSAGE.sentences[i],id=sentId("p",i);lessonIdx=i;render();
  toast("请读："+s.en);
  var r=await startScore(s.en);
- if(r){passageState.scores[i]=r;recordSpeak(id,s.en,r);render();}
+ if(r&&r.ok&&!r.self){passageState.scores[i]=r;recordSpeak(id,s.en,r);}
+ render();
  return r;}
 async function followPassage(){
  touchLearning("speak");
  setTask("read",taskState("read")==="done"?"done":"doing");
- var scores=[];
+ var scores=[],skipped=0;
  for(var i=0;i<PASSAGE.sentences.length;i++){
   var r=await followOne(i);
-  if(!r){toast("跟读中断，可以从这一句再试");return;}
+  if(r&&r.cancelled)return;
+  if(r&&r.later){toast("先去下载识别包，回来点跟读整篇继续");return;}
+  if(!r||r.skipped||r.self){skipped++;continue;} /* 单句失败不中断整篇 */
   scores.push(r.score);}
- var avg=Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length);
  addStudyMin(3);
- if(avg>=60){setTask("read","done");
+ if(!scores.length){toast("这次没有评上分，先听原句，或下好离线识别包再跟读");render();return;}
+ var avg=Math.round(scores.reduce(function(a,b){return a+b;},0)/scores.length);
+ if(avg>=60&&scores.length>=Math.ceil(PASSAGE.sentences.length/2)){
+  setTask("read","done");
   awardCat("read",5,bookKey()+"-follow-passage",null);
-  toast("整篇跟读平均 "+avg+" 分，开口最值钱");}
- else toast("整篇平均 "+avg+" 分，还差一点到 60，先听再跟读");
+  toast("整篇跟读平均 "+avg+" 分"+(skipped?"（跳过 "+skipped+" 句）":"")+"，开口最值钱");}
+ else toast("跟读平均 "+avg+" 分（评了 "+scores.length+" 句），还差一点，先听再跟读");
  render();}
 function rolePitch(who){return who==="Peter"?0.9:1.05;}
 function lessonDialogue(){
@@ -2146,9 +2541,11 @@ async function startRolePlay(){
   if(s.who===myRole){
    toast("轮到你啦，读这一句");
    var r=await startScore(s.en);
-   if(!roleState.playing)return;
-   if(!r){roleState.playing=false;
-    toast("没评上分，点继续扮演从这一句重试，不用从头来");render();return;}
+   if(!roleState.playing||(r&&r.cancelled))return;
+   if(r&&r.later){roleState.playing=false;roleState.idx=i;
+    toast("先去下载识别包，回来点继续扮演从这一句接着演");render();return;}
+   if(!r||r.skipped||r.self){ /* 单句失败不中断整段对话 */
+    toast("这一句先跳过，继续下一句");continue;}
    roleState.scores[i]=r;recordSpeak(sentId("d",i),s.en,r);
    var el=document.getElementById("score-"+sentId("d",i));
    if(el)el.innerHTML=scoreHtml(r,s.en);
@@ -2173,8 +2570,8 @@ function libSentencesFor(unit){ /* U1课文对话核心句28；U2-8教材目录�
  if(unit===1)return LISTEN_SENTS;
  var u=UNITS[unit-1];
  return[{id:"lib-u"+unit+"-bq",en:u.bq,zh:u.bqZh,src:"Big Question",unit:unit},
-  {id:"lib-u"+unit+"-a",en:u.secA,zh:"Section A 主题句",src:"Section A",unit:unit},
-  {id:"lib-u"+unit+"-b",en:u.secB,zh:"Section B 主题句",src:"Section B",unit:unit}];}
+  {id:"lib-u"+unit+"-a",en:u.secA,zh:u.secAZh||"",src:"Section A",unit:unit},
+  {id:"lib-u"+unit+"-b",en:u.secB,zh:u.secBZh||"",src:"Section B",unit:unit}];}
 function libSentences(){return libSentencesFor(libUnit);}
 function setLibSeg(seg){
  if(libSeg===seg)return;
@@ -2270,7 +2667,7 @@ function textCardsHtml(){
     '<button class="btn sm ghost" onclick="startUnitTool('+u.n+',\'speak\')">单词跟读</button>'+
     '<button class="btn sm ghost" onclick="startUnitTool('+u.n+',\'spell\')">挖空拼写</button>'+
     '<button class="btn sm ghost" onclick="startUnitTool('+u.n+',\'dict\')">单词听写</button>'+
-    (u.n===4?'<button class="btn sm ghost" onclick="startTool(\'number\')">大数听读</button>':"")+
+    (u.n===4?'<button class="btn sm ghost" onclick="startTool(\'numberBig\')">大数听读（Unit 4 教材）</button>':"")+
     '</div>';
   }
   html+='</div>';});
@@ -2832,6 +3229,10 @@ function listenBodyTap(){ /* 点正文重听当前句 */
  if(LP.playing)listenRestart();else previewEn();}
 
 /* ---------- 练习场宫格 / 工具 ---------- */
+function toggleChallengeAll(){
+ S.settings.challengeAll=!S.settings.challengeAll;save();render();
+ toast(S.settings.challengeAll?"全册挑战开：练习会抽 Unit 1–8 全部单词":
+  "全册挑战关：练习只抽已解锁单元");}
 function viewPractice(){
  if(examResult)return examResultView();
  if(examState)return examView();
@@ -2841,29 +3242,36 @@ function viewPractice(){
   return html+'<div class="card"><h2>待补齐</h2><p class="muted">'+gradeLabel()+
    '的练习还没补进来。先练八年级下册 Unit 1。</p>'+
    '<button class="btn primary" onclick="switchBook(8,\'下\')">去八年级下册</button></div>';}
+ var pu=practiceUnits();
+ html+='<div class="card"><div class="row between"><div class="grow">'+
+  '<b>练习范围</b><div class="small muted">'+
+  (S.settings.challengeAll?"全册挑战：抽 Unit 1–8 全部单词":
+   "默认只抽已解锁单元（Unit "+pu.join("、")+"），没学的先不考")+
+  '</div></div><button class="btn sm '+(S.settings.challengeAll?"primary":"ghost")+
+  '" onclick="toggleChallengeAll()">全册挑战 '+(S.settings.challengeAll?"开":"关")+
+  '</button></div></div>';
  var groups=[
-  ["听",["listen","随身听","连播磨耳朵","openListen()"],
-   ["ear","听力练习","听音选意思","startTool('listen')"]],
+  ["听",["ear","听力练习","听音选意思","startTool('listen')"],
+   ["num","数字听读","0–100 · 数字规律","startTool('number')"]],
+  ["读",["book","课文朗读","Unit 1 阅读","lessonTab='read';go('lesson')"],
+   ["book","阅读理解","按课文出题","startTool('readQ')"],
+   ["sound","48音标","先音标后例词","go('ipa')"]],
   ["说",["mic","跟读评分","开口评分","startTool('speak')"],
    ["chat","看中文说","主动回忆","startTool('recall')"],
    ["puzzle","句型替换","to do 造句","startTool('build')"],
    ["chat","对话扮演","Peter/Yaming","lessonTab='dialogue';go('lesson')"]],
-  ["读",["book","课文朗读","Unit 1 阅读","lessonTab='read';go('lesson')"],
-   ["book","阅读理解","按课文出题","startTool('readQ')"],
-   ["sound","48音标","先音标后例词","go('ipa')"]],
   ["写",["pen","挖空拼写","拼单词","startTool('spell')"],
    ["listen","听写","听词听句写","startTool('dictation')"],
    ["note","看中文写","排序+填词","startTool('writeZh')"]],
   ["练",["practice","四角度专项","16题一轮","startTool('sq')"],
-   ["abc","单词问答","457词","startTool('word')"],
+   ["abc","单词问答",(S.settings.challengeAll?"全册 458 词":"已解锁 "+allWords(pu).length+" 词"),"startTool('word')"],
    ["puzzle","语法","to do","startTool('grammar')"],
-   ["refresh","到期复习",srsDueCount()>20?("积压 "+srsDueCount()+" 项，先清一点"):
+   ["practice","考试中心","单元/单词综合考","go('examcenter')"]],
+  ["复",["refresh","到期复习",srsDueCount()>20?("积压 "+srsDueCount()+" 项，先清一点"):
     srsDueCount()+" 项到期","go('review')"],
    ["note","错题本",b.wrong.length+" 道待清","noteTab='wrong';go('notebook')"],
-   ["practice","考试中心","单元/期中/期末","go('examcenter')"],
    ["star","我的本子","收藏句词","noteTab='fav';go('notebook')"],
-   ["num","数字听读","大数/价格","startTool('number')"],
-   ["lib","词句库","句词课文","go('lib',true)"]]];
+   ]];
  groups.forEach(function(g){
   html+='<div class="card"><h3 style="margin-bottom:9px">'+g[0]+'</h3>'+
    '<div class="grid4">'+g.slice(1).map(function(it){
@@ -2884,14 +3292,14 @@ function viewPractice(){
  html+='</div>';
  return html;}
 function examKindName(kind,unit){
- return kind==="mid"?"期中 U1-4":kind==="final"?"期末 U1-8":
+ return kind==="mid"?"单词综合考（U1–4）":kind==="final"?"单词综合考（U1–8）":
   kind==="today"?"今日考":kind==="section"?"Section 小测":
   "Unit "+(unit||1)+" 单元考";}
 
 /* ---------- 动态组卷 ----------
    题型: listenMeaning听音选义 / listenSentence听音选句 / zhEn中选英 /
          fill填空 / judge判断 / speak跟读。句池=Unit1课文对话核心句，
-   词池=457词（按考试范围取单元）。避上轮题key，错题优先插入。 */
+   词池=458词（按考试范围取单元）。避上轮题key，错题优先插入。 */
 var QTYPE_NAMES={listenMeaning:"听音选义",listenSentence:"听音选句",zhEn:"看中选英",
  fill:"填空",judge:"判断",speak:"跟读",word:"单词",grammar:"语法",read:"阅读",
  sqListen:"听音选意思",sqZhEn:"看中文选英文",blankWrite:"听句填词",order:"词块排序",
@@ -2940,11 +3348,29 @@ function makeOptions(answer,pool,n){
  var opts=[answer];for(var i=0;i<others.length&&opts.length<(n||4);i++)
   if(opts.indexOf(others[i])<0)opts.push(others[i]);
  return shuffle(opts);}
+function practiceUnits(){
+ if(S.settings.challengeAll)return[1,2,3,4,5,6,7,8];
+ var open=curBook().unlocked.filter(function(u){return u>=1&&u<=8;});
+ return open.length?open:[1];}
+function isProperWord(w){
+ if(!w||!w.en)return false;
+ return /^[A-Z]/.test(w.en)||/（人名）|（.*首都）/.test(w.zh||"");}
 function genQuestions(kind,units,quota,fixedSent){
  var words=allWords(units),sents=LISTEN_SENTS;
  var wrong=curBook().wrong.slice();
- var qs=[],used={};
- function push(q){if(!q||used[q.key])return false;used[q.key]=1;qs.push(q);return true;}
+ var qs=[],used={},usedSent={},usedWord={};
+ function sentKeyOf(q){
+  if(q.sentId)return q.sentId;
+  if(q.evidence)return q.evidence;
+  var t=q.speak||q.resultEn||"";
+  return t?"txt:"+normAns(t):"";}
+ function push(q){
+  if(!q||used[q.key])return false;
+  var sk=fixedSent?"":sentKeyOf(q); /* 四角度专项同句多角度是设计，不在此去重 */
+  if(sk&&usedSent[sk])return false;
+  if(q.wordId&&usedWord[q.wordId])return false;
+  used[q.key]=1;if(sk)usedSent[sk]=1;if(q.wordId)usedWord[q.wordId]=1;
+  qs.push(q);return true;}
  /* 错题优先：把旧错题转回同类题（最多占 1/3） */
  var wrongCap=Math.floor(Object.keys(quota).reduce(function(a,k){return a+quota[k];},0)/3);
  shuffle(wrong).slice(0,wrongCap).forEach(function(w){
@@ -2957,7 +3383,7 @@ function genQuestions(kind,units,quota,fixedSent){
  var lastKeys=curBook().lastExamKeys||[];
  function fresh(list){var f=list.filter(function(x){return lastKeys.indexOf(x.key)<0;});
   return f.length>=3?f:list;}
- var SPELL_EXCLUDE={Luca:1,Bruno:1,India:1,Maya:1,Badal:1};
+ var SPELL_EXCLUDE={};
  function drMask(word){
   var letters=[];for(var i=0;i<word.length;i++)
    if(/[A-Za-z]/.test(word[i]))letters.push(i);
@@ -2972,11 +3398,12 @@ function genQuestions(kind,units,quota,fixedSent){
  function wordQ(type){
   var w=shuffle(words)[0];if(!w)return null;
   if(type==="spell"){
-   if(SPELL_EXCLUDE[w.en]||!/^[A-Za-z][A-Za-z-]*$/.test(w.en))return null;
+   if(isProperWord(w)||!/^[a-z][a-z-]*$/.test(w.en))return null;
    return{key:"spell-"+w.id,type:type,q:"看中文和音标，把单词拼出来。",
     mask:drMask(w.en),ipa:w.ipa,zh:w.zh,answer:w.en,
     explain:w.en+" "+w.ipa+" "+w.zh+"。",wordId:w.id};}
   if(type==="dictWord"){
+   if(isProperWord(w)||!/^[a-z][a-z-]*$/.test(w.en))return null;
    return{key:"dictw-"+w.id,type:"dictation",q:"听单词，把它写出来。",
     listen:w.en,zh:w.zh,answer:w.en,accept:[w.en],
     explain:w.en+" "+w.ipa+" "+w.zh+"。",wordId:w.id};}
@@ -3003,7 +3430,7 @@ function genQuestions(kind,units,quota,fixedSent){
   var ws=en.replace(/[.,!?]/g,"").split(/\s+/);
   var cand=ws.filter(function(w){
    var lw=w.toLowerCase();
-   return lw.length>2&&!STOP[lw]&&/^[A-Za-z-]+$/.test(w);});
+   return lw.length>2&&!STOP[lw]&&/^[a-z-]+$/.test(w);});
   if(!cand.length)return null;
   var core=cand.filter(function(w){return CORE_WORDS[w.toLowerCase()];});
   var pool=core.length?core:cand;
@@ -3060,7 +3487,8 @@ function genQuestions(kind,units,quota,fixedSent){
    q:"跟读这句话，开口读出来评分。",speak:s.en,options:[],answer:"__speak__",
    explain:s.zh,sentId:s.id};
   if(type==="fill"){
-   var ws=s.en.replace(/[.,!?]/g,"").split(/\s+/).filter(function(w){return w.length>3;});
+   var ws=s.en.replace(/[.,!?]/g,"").split(/\s+/).filter(function(w){
+    return w.length>3&&/^[a-z-]+$/.test(w);});
    if(!ws.length)return null;
    var target=shuffle(ws)[0];
    var blank=s.en.replace(new RegExp("\\b"+target+"\\b"),"___");
@@ -3102,7 +3530,7 @@ function examQuota(kind){
  return{listenMeaning:5,listenSentence:4,speak:2,recall:1,readQ:3,spell:3,
   blankWrite:3,zhEn:5,order:2,judge:2};} /* 共30，听力9题门槛75 */
 function examUnits(kind){return kind==="mid"?[1,2,3,4]:kind==="final"?[1,2,3,4,5,6,7,8]:[1];}
-var EXAM_FIRST_PASS={section:10,unit:20,mid:50,final:100};
+var EXAM_FIRST_PASS={today:5,section:10,unit:20,mid:50,final:100};
 function viewExamCenter(){
  if(examResult)return examResultView();
  if(examState)return examView();
@@ -3114,11 +3542,11 @@ function viewExamCenter(){
   '（第 '+(examState.idx+1)+' / '+examState.questions.length+' 题），进度保留着。'+
   '<button class="btn sm primary" style="margin-left:8px" onclick="resumeExam()">继续本卷</button></div>';
  var cards=[
-  {kind:"today",t:"今日考",d:"10 题 · 听说读写练全覆盖 · 每天考一次看状态"},
+  {kind:"today",t:"今日考",d:"10 题 · 听读说写练复全覆盖 · 首过 +5 金币"},
   {kind:"section",t:"Section 小测",d:"10 题 · 听/选/填/判/跟读 · 首过 +10 金币"},
   {kind:"unit",t:"Unit 1 单元考",d:"30 题 · 过线解锁 Unit 2 · 首过 +20 金币"},
-  {kind:"mid",t:"期中 U1–4",d:"30 题 · 词表范围 U1–4 + Unit1 句池 · 首过 +50 金币"},
-  {kind:"final",t:"期末 U1–8",d:"30 题 · 词表范围 U1–8 + Unit1 句池 · 首过 +100 金币"}];
+  {kind:"mid",t:"单词综合考（U1–4）",d:"30 题 · 单词按 U1–4，课文句仍只有 Unit 1（预演）· 首过 +50 金币"},
+  {kind:"final",t:"单词综合考（U1–8）",d:"30 题 · 单词按 U1–8，课文句仍只有 Unit 1（预演）· 首过 +100 金币"}];
  cards.forEach(function(c){
   var best=b.examBest[c.kind],passed=best>=80;
   html+='<div class="card"><div class="row between"><div class="grow"><h3 style="margin:0">'+c.t+'</h3>'+
@@ -3126,7 +3554,7 @@ function viewExamCenter(){
    (best!==undefined?'<span class="pill '+(passed?"green":"goldp")+'">最高 '+best+' 分</span>'
     :'<span class="pill">还没考</span>')+'</div>'+
    '<button class="btn primary" style="width:100%;margin-top:11px" onclick="startExam(\''+c.kind+'\')">开始考</button></div>';});
- html+='<div class="notice">期中/期末的课文句池目前只有 Unit 1（其余单元课文待补齐），单词题按对应单元词表出，不冒充全册课文。</div>';
+ html+='<div class="notice">单词综合考的课文句池目前只有 Unit 1（其余单元课文待补齐），单词题按对应单元词表出，不冒充期中/期末全册课文。考试中只显示已答，交卷后看错题讲解。</div>';
  return html;}
 function startExam(kind){
  if(!hasContent())return;
@@ -3178,6 +3606,8 @@ function judgeQ(q,ok,grade){ /* 练习判定统一：金币→SRS→错题，每
  if(ok)quizState.right++;
  renderTopbar();}
 function qResultHtml(q,mode){
+ if(mode==="exam")return q._done?
+  '<div class="qresult"><b>已答</b><div class="small muted">考试中不显示对错和讲解，交卷后在成绩页统一看错题。</div></div>':"";
  if(!q._done)return "";
  var en=q.resultEn||(q.type==="spell"||q.type==="dictation"?q.answer:
   q.speak||q.listen||q.answer);
@@ -3197,10 +3627,11 @@ function qResultHtml(q,mode){
   '</div></div>';
  return html;}
 function curQ(mode){
- return mode==="exam"?examState.questions[examState.idx]
-  :quizState.questions[quizState.idx];}
+ if(mode==="exam")return examState?examState.questions[examState.idx]:null;
+ return quizState?quizState.questions[quizState.idx]:null;}
 function speakResultEn(slow){
  var q=curQ(examState&&view==="practice"?"exam":"quiz");
+ if(!q)return;
  var en=q.resultEn||q.speak||q.listen||q.answer;
  if(en)speak(en,slow?slowRate():0.95,1);}
 function jumpEvidence(){
@@ -3212,7 +3643,7 @@ function qBodyHtml(q,mode){
  var html='<p style="font-size:16.5px;font-weight:600">'+esc(q.q)+'</p>';
  var done=!!q._done;
  if(q.listen){
-  html+='<div class="row" style="gap:8px;margin-bottom:10px">'+
+  html+='<div class="q-listen-row">'+
    '<button class="btn sm primary" onclick="speakQListen(\''+mode+'\')">'+
    ICONS.play+' 听一遍</button>'+
    '<button class="btn sm ghost" onclick="speakQListen(\''+mode+'\',true)">慢速 '+
@@ -3243,18 +3674,20 @@ function qBodyHtml(q,mode){
    'onkeydown="if(event.key===\'Enter\')submitInput(\''+mode+'\')" '+(done?"disabled":"")+'>'+
    (done?"":'<div class="row" style="gap:8px;margin-top:10px">'+
     '<button class="btn primary grow" onclick="submitInput(\''+mode+'\')">检查</button>'+
-    '<button class="btn ghost" onclick="peekAnswer(\''+mode+'\')">看答案</button></div>');
+    (mode==="exam"?"":'<button class="btn ghost" onclick="peekAnswer(\''+mode+'\')">看答案</button>')+'</div>');
  }else if(q.type==="dictation"){
-  html+='<div class="small muted" style="margin-bottom:8px">中文：'+
-   (q._showZh?esc(q.zh):'<button class="btn sm ghost" onclick="curQ(\''+mode+
-    '\')._showZh=true;render()">点看中文</button>')+'</div>'+
+  html+='<div class="small muted" style="margin-bottom:8px">'+
+   (q.noZh?"把听到的数字写出来（0–100）":
+    mode==="exam"?"考试中不显示中文提示":
+    "中文："+(q._showZh?esc(q.zh):'<button class="btn sm ghost" onclick="curQ(\''+mode+
+    '\')._showZh=true;render()">点看中文</button>'))+'</div>'+
    '<input id="q-input" data-noswipe placeholder="把听到的写出来" '+
    'autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" '+
    'value="'+esc(q._input||"")+'" oninput="curQ(\''+mode+'\')._input=this.value" '+
    'onkeydown="if(event.key===\'Enter\')submitInput(\''+mode+'\')" '+(done?"disabled":"")+'>'+
    (done?"":'<button class="btn primary" style="width:100%;margin-top:10px" '+
     'onclick="submitInput(\''+mode+'\')">检查</button>');
-  if(done&&q._dictMarks)html+='<div style="margin-top:10px;font-size:16px">'+
+  if(done&&mode!=="exam"&&q._dictMarks)html+='<div style="margin-top:10px;font-size:16px">'+
    q._dictMarks+'</div>';
  }else if(q.type==="order"){
   var sel=q._sel||[];
@@ -3273,34 +3706,35 @@ function qBodyHtml(q,mode){
   if(q.type==="speak"){
    html+='<div class="sent" style="box-shadow:none;border:1px solid var(--line)">'+
     '<span class="en">'+esc(q.speak)+'</span>'+
-    (q.explain?'<div class="zh">'+esc(q.explain)+'</div>':"")+'</div>';
+    (mode!=="exam"&&q.explain?'<div class="zh">'+esc(q.explain)+'</div>':"")+'</div>';
   }else{
    html+='<div style="font-size:19px;font-weight:700">'+esc(q.zh)+'</div>';
    if(q.skeleton)html+='<div class="maskbox" style="font-size:21px">'+
     esc(q.skeleton)+'</div>';
    if(q.tip)html+='<div class="small muted">'+esc(q.tip)+'</div>';
-   if(q._hint)html+='<div class="small" style="margin-top:6px">提示首词：<b>'+
+   if(mode!=="exam"&&q._hint)html+='<div class="small" style="margin-top:6px">提示首词：<b>'+
     esc(q.hint||q.speak.split(/\s+/)[0])+'</b></div>';
-   if(q._revealed)html+='<div class="sent" style="box-shadow:none;border:1px solid var(--line);margin-top:9px">'+
+   if(mode==="exam")html+='<div class="small muted" style="margin-top:6px">考试中提示首词禁用，交卷后看讲解。</div>';
+   if(mode!=="exam"&&q._revealed)html+='<div class="sent" style="box-shadow:none;border:1px solid var(--line);margin-top:9px">'+
     '<span class="en">'+esc(q.speak)+'</span></div>';
   }
   html+='<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">'+
    '<button class="btn gold grow" onclick="speakQScore(\''+mode+'\')">'+ICONS.mic+
    ' 开口说</button>'+
-   (q.type!=="speak"&&!q._hint?
+   (mode!=="exam"&&q.type!=="speak"&&!q._hint?
     '<button class="btn ghost" onclick="curQ(\''+mode+'\')._hint=true;render()">提示首词</button>':"")+
    (mode==="quiz"&&q.type!=="speak"&&!q._revealed?
     '<button class="btn ghost" onclick="peekAnswer(\''+mode+'\')">对一下原句</button>':"")+
    '</div>'+
    '<div class="small muted" id="score-status" style="margin-top:8px">'+
    esc(scoreStatus)+'</div>';
-  if(q._scoreHtml)html+=q._scoreHtml;
+  if(mode!=="exam"&&q._scoreHtml)html+=q._scoreHtml;
   if(mode==="quiz"&&q._peeked&&!done){
    html+='<div class="srsrow"><button class="again" onclick="selfGrade(\''+mode+
     '\',\'again\')">忘了</button><button onclick="selfGrade(\''+mode+
     '\',\'hard\')">模糊</button><button class="good" onclick="selfGrade(\''+mode+
     '\',\'good\')">记得</button></div>';}
-  if(done&&q.variants){
+  if(mode!=="exam"&&done&&q.variants){
    html+='<div class="small muted" style="margin-top:10px">换个说法再说一遍：</div>'+
     q.variants.map(function(v){
      return '<div class="row" style="gap:8px;margin-top:7px">'+
@@ -3316,7 +3750,8 @@ function qBodyHtml(q,mode){
     esc(q.zh)+'</div>';
   (q.options||[]).forEach(function(op){
    var cls="";
-   if(done){if(op===q.answer)cls=" right";
+   if(mode==="exam"){if(op===q._picked)cls=" sel";}
+   else if(done){if(op===q.answer)cls=" right";
     else if(op===q._picked)cls=" wrong";}
    html+='<button class="opt'+cls+'" data-opt="'+esc(op)+
     '" onclick="pickOpt(\''+mode+'\',this)">'+esc(op)+'</button>';});
@@ -3329,6 +3764,8 @@ function speakQListen(mode,slow){
   (q.type==="dictation"?0.85:S.settings.rate),1);}
 function finishQ(mode,q,ok,grade){
  q._done=true;q._ok=ok;
+ if(q._your===undefined)q._your=q._picked||q._input||
+  (q._sel?q._sel.map(function(bi){return q.blocks[bi];}).join(" "):"");
  if(mode==="exam"){
   examState.answers[q.key]=ok?q.answer:"__wrong__";
  }else{
@@ -3341,7 +3778,9 @@ function finishQ(mode,q,ok,grade){
  render();renderTopbar();}
 function pickOpt(mode,btn){
  var q=curQ(mode),op=btn.getAttribute("data-opt");
- if(q._done){if(/^[A-Za-z]/.test(op))speak(op,0.92,1);return;}
+ if(q._done){
+  if(mode==="exam"){toast("已答，交卷后看对错和讲解");return;}
+  if(/^[A-Za-z]/.test(op))speak(op,0.92,1);return;}
  q._picked=op;
  finishQ(mode,q,op===q.answer);}
 function submitInput(mode){
@@ -3368,6 +3807,7 @@ function submitInput(mode){
  }
  finishQ(mode,q,ok,grade);}
 function peekAnswer(mode){
+ if(mode==="exam"){toast("考试中不能看答案，交卷后看讲解");return;}
  var q=curQ(mode);
  q._peeked=true;q._revealed=true;
  if(q.type==="blankWrite"){finishQ(mode,q,false,"again");return;}
@@ -3385,6 +3825,7 @@ function submitOrder(mode){
  var mine=sel.map(function(bi){return q.blocks[bi];}).join(" ");
  finishQ(mode,q,normAns(mine)===normAns(q.answer));}
 function selfGrade(mode,grade){
+ if(mode==="exam"){toast("考试中不能自评");return;}
  var q=curQ(mode);if(q._done)return;
  q._revealed=true;
  finishQ(mode,q,grade!=="again",grade);}
@@ -3393,23 +3834,29 @@ async function speakQScore(mode){
  if(mode==="exam"){
   var tries=examState.speakTries[q.key]||0;
   if(tries>=3){toast("这题已经试了 3 次，取最高分");return;}
-  examState.speakTries[q.key]=tries+1;
  }
- var r=await startScore(q.speak);
- if(!r){ /* 麦克风不可用：揭晓后三档自评（练习） */
-  if(mode==="quiz"){q._peeked=true;q._revealed=true;render();}
-  else render();
+ var r=await startScore(q.speak,{mode:mode});
+ if(!r||r.cancelled){render();return;}
+ if(r.later){toast(mode==="exam"?"先去下载识别包，考试进度保留着，回来继续本卷":
+  "先去下载识别包，回来再练");render();return;}
+ if(r.skipped){
+  if(mode==="exam"){examState.answers[q.key]="__skip__";
+   q._done=true;q._ok=false;q._your="跳过";render();}
+  else finishQ(mode,q,false,"again");
   return;}
- q._score=r.score;
+ if(mode==="exam")examState.speakTries[q.key]=(examState.speakTries[q.key]||0)+1;
+ q._score=r.score;q._your=r.self?"自评":(r.heard||"");
  q._scoreHtml=scoreHtml(r,q.speak);
  if(mode==="exam"){
   var cur=examState.speakScores[q.key];
   if(cur===undefined||r.score>cur)examState.speakScores[q.key]=r.score;
   examState.answers[q.key]="__speak__";
-  q._done=true;q._ok=r.score>=60;q._revealed=true;
-  if(q.sentId)recordSpeak(q.sentId,q.speak,r);
+  q._done=true;q._ok=r.score>=60;q._revealed=false;
+  if(q.sentId)recordSpeak(q.sentId,q.speak,r,true); /* 考试中不发练习币 */
   render();renderTopbar();return;
  }
+ if(r.self){q._peeked=true;q._revealed=true;
+  finishQ(mode,q,r.selfGrade!=="again",r.selfGrade);return;}
  if(q.sentId)recordSpeak(q.sentId,q.speak,r);
  else if(r.score>=85&&!q._peeked)
   awardCat("speak",speakPrice(q.speak),null,q.type+"-"+q.key);
@@ -3420,7 +3867,8 @@ async function speakQScore(mode){
  finishQ(mode,q,r.score>=60,grade);}
 async function variantSpeak(text){
  var r=await startScore(text);
- if(r)toast("变体句 "+r.score+" 分"+(r.score>=85?"，说得很棒":"，再练一遍"));}
+ if(r&&r.ok&&!r.self)toast("变体句 "+r.score+" 分"+(r.score>=85?"，说得很棒":"，再练一遍"));
+ else if(r&&r.skipped)toast("已跳过");}
 function examView(){
  var q=examState.questions[examState.idx],total=examState.questions.length;
  var html=pageHead(examKindName(examState.kind,1),
@@ -3433,10 +3881,7 @@ function examView(){
  if(q.type==="speak"||q.type==="recall"||q.type==="build"){
   var tries=examState.speakTries[q.key]||0,best=examState.speakScores[q.key];
   html+='<div class="small muted" style="margin-top:7px">已试 '+tries+'/3，取最高分'+
-   (best!==undefined?' · 最高 '+best+' 分 '+
-    '<button class="btn sm ghost" onclick="speakExamSpeak()">听原句</button> '+
-    '<button class="btn sm ghost" onclick="speakExamSpeak(true)">慢速 '+
-    slowRate()+'×</button>':"")+'</div>';}
+   (best!==undefined?' · 已答（分数交卷后看）':"")+'</div>';}
  var isLast=examState.idx===total-1;
  html+='<div class="row" style="margin-top:12px">'+
   '<button class="btn ghost grow" onclick="skipExam()">跳过（计0分）</button>'+
@@ -3450,20 +3895,9 @@ function exitExamKeep(){stopAll(true);view="examcenter";render();
 function resumeExam(){view="practice";render();}
 function speakExamListen(slow){var q=examState.questions[examState.idx];
  if(q.listen)speak(q.listen,slow?slowRate():S.settings.rate,1);}
-function speakExamSpeak(slow){var q=examState.questions[examState.idx];
- if(q.speak)speak(q.speak,slow?slowRate():1,1);}
+function speakExamSpeak(slow){toast("考试中不能听原句，交卷后在成绩页听");}
 function pickOption(btn){pickOpt("exam",btn);}
-async function examSpeak(){
- var q=examState.questions[examState.idx];
- var tries=examState.speakTries[q.key]||0;
- if(tries>=3){toast("这题已经试了 3 次，取最高分");return;}
- examState.speakTries[q.key]=tries+1;
- var r=await startScore(q.speak);
- if(r){var cur=examState.speakScores[q.key];
-  if(cur===undefined||r.score>cur)examState.speakScores[q.key]=r.score;
-  examState.answers[q.key]="__speak__";
-  if(q.sentId)recordSpeak(q.sentId,q.speak,r);}
- render();}
+async function examSpeak(){await speakQScore("exam");}
 function skipExam(){var q=examState.questions[examState.idx];
  if(examState.answers[q.key]===undefined)examState.answers[q.key]="__skip__";
  nextExam();}
@@ -3551,8 +3985,17 @@ function examResultView(){
  if(r.wrong.length){
   html+='<div class="card"><h3>错题清单（'+r.wrong.length+'）</h3>'+
    r.wrong.map(function(q){
-    return '<p class="small"><span class="pill redp">'+QTYPE_NAMES[q.type]+'</span> '+esc(q.q)+
-     '<br><span class="muted">讲解：'+esc(q.explain)+'</span></p>';}).join("")+
+    var ans=q.resultEn||q.speak||q.listen||q.answer;
+    var your=q._your||q._picked||q._input||"";
+    return '<div class="small" style="padding:8px 0;border-bottom:1px solid var(--line)">'+
+     '<span class="pill redp">'+QTYPE_NAMES[q.type]+'</span> '+esc(q.q)+
+     (your?'<br><span class="muted">你答的：'+esc(your)+'</span>':"")+
+     '<br><b>正确答案：'+esc(ans)+'</b>'+
+     (q.explain?'<br><span class="muted">讲解：'+esc(q.explain)+'</span>':"")+
+     '<br><button class="btn sm ghost" style="margin-top:6px" data-en="'+esc(ans)+
+     '" onclick="speak(this.getAttribute(\'data-en\'),0.95,1)">听原句</button> '+
+     '<button class="btn sm ghost" style="margin-top:6px" data-en="'+esc(ans)+
+     '" onclick="speak(this.getAttribute(\'data-en\'),slowRate(),1)">慢速 '+slowRate()+'×</button></div>';}).join("")+
    '<button class="btn primary" style="width:100%" onclick="examResult=null;go(\'review\')">现在复习错题</button></div>';}
  html+='<button class="btn ghost" style="width:100%" onclick="examResult=null;go(\'examcenter\')">回考试中心</button>';
  return html;}
@@ -3569,7 +4012,11 @@ function viewReview(){
   '<div class="small muted">错题 '+b.wrong.length+' 道 · 到期 '+due.length+' 项</div></div>'+
   '<span class="pill '+(due.length+b.wrong.length?"goldp":"green")+'">到期 '+(due.length+b.wrong.length)+'</span></div>'+
   '<p class="small muted">间隔复习：10分钟 → 1/3/7/15/30/60/120/240天。答对拉长间隔，答错回到 10 分钟。</p>'+
-  '<button class="btn primary" style="width:100%" onclick="startReview()">开始复习</button></div>';
+  (due.length+b.wrong.length?
+   '<button class="btn primary" style="width:100%" onclick="startReview()">开始复习</button>':
+   '<button class="btn primary" style="width:100%" disabled>今天没有到期复习</button>'+
+   '<button class="btn ghost" style="width:100%;margin-top:9px" onclick="lessonTab=\'read\';go(\'lesson\')">去学新课</button>')+
+  '</div>';
  html+='<div class="card"><h3>我的本子</h3><div class="btngrid">'+
   '<button class="btn ghost" onclick="noteTab=\'fav\';go(\'notebook\')">★ 收藏（'+
   (b.favSent.length+b.favWord.length)+'）</button>'+
@@ -3584,7 +4031,7 @@ function startReview(){
   var it=b.srs[id];
   if(it.kind==="word"){var w=wordById(id);
    if(w)qs.push({key:"srs-"+id,type:"zhEn",q:"“"+w.zh+"”的英文是？",
-    options:makeOptions(w.en,allWords().map(function(x){return x.en;})),
+    options:makeOptions(w.en,allWords(practiceUnits()).map(function(x){return x.en;})),
     answer:w.en,explain:w.en+" "+w.ipa+" "+w.zh+"。",srsId:id,wordId:id});}
   else if(it.en)qs.push({key:"srs-"+id,type:"speak",q:"跟读这句话，开口读出来评分。",
    speak:it.en,options:[],answer:"__speak__",explain:it.zh||"",srsId:id,sentId:id});});
@@ -3597,15 +4044,14 @@ function startReview(){
    qs.push({key:"rev-"+w.id,type:w.listen?"listenSentence":"zhEn",q:w.q,
     listen:w.listen||"",options:shuffle(w.options),answer:w.answer,
     explain:w.explain,fromWrong:w.id});});
- if(!qs.length)qs=genQuestions("tool",[1,2,3,4,5,6,7,8],
-  {listenMeaning:2,zhEn:3,judge:2,fill:1,speak:2});
+ if(!qs.length){toast("今天没有到期复习，先去学新课或做专项练习");return;}
  quizState={book:bookKey(),mode:"review",skill:"practice",idx:0,right:0,
   total:qs.length,questions:shuffle(qs),picked:null,speakScore:null,
   scores:[],done:false};
  touchTask("practice");
  view="review";render();}
 
-/* ---------- 数字听读（大数/价格，适配 Unit 4 大数语法） ---------- */
+/* ---------- 数字听读 0–100 + 规律（Unit 4 大数单独保留） ---------- */
 function numWords(n){
  var ones=["zero","one","two","three","four","five","six","seven","eight",
   "nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen",
@@ -3626,7 +4072,50 @@ function numWords(n){
   n%=1000;}
  if(n)parts.push(under1000(n));
  return parts.join(" ");}
-function numberQuestions(){
+function confusableNums(n){
+ var out=[];
+ var teenTy={13:30,14:40,15:50,16:60,17:70,18:80,19:90,
+  30:13,40:14,50:15,60:16,70:17,80:18,90:19};
+ if(teenTy[n])out.push(teenTy[n]);
+ if(n>=21&&n<=99&&n%10!==0){
+  var rev=(n%10)*10+Math.floor(n/10);if(rev!==n&&rev<=100)out.push(rev);}
+ if(n===12)out.push(21);if(n===21)out.push(12);
+ if(n===100)out.push(10,90,99);
+ [n+1,n-1,n+10,n-10].forEach(function(x){
+  if(x>=0&&x<=100&&x!==n)out.push(x);});
+ if(n>=20&&n<100){var t=Math.floor(n/10)*10;
+  [t,t+5,t+9].forEach(function(x){if(x!==n&&x<=100)out.push(x);});}
+ return out.filter(function(x,i){return out.indexOf(x)===i;});}
+function pickNumberSet(){
+ /* 覆盖：0–12 / -teen与-ty易混 / 连字符 / 整十或100 */
+ var buckets=[
+  shuffle([0,1,2,3,4,5,6,7,8,9,10,11,12]).slice(0,2),
+  shuffle([13,14,15,16,17,18,19,30,40,50,60,70,80,90]).slice(0,3),
+  shuffle([21,23,25,32,37,42,48,56,63,71,84,92,99]).slice(0,2),
+  shuffle([20,100,70,40]).slice(0,1)];
+ var out=[];buckets.forEach(function(b){b.forEach(function(n){
+  if(out.indexOf(n)<0)out.push(n);});});
+ while(out.length<8){var n=Math.floor(Math.random()*101);
+  if(out.indexOf(n)<0)out.push(n);}
+ return shuffle(out.slice(0,8));}
+function numberQuestions(kind){
+ var nums=pickNumberSet();
+ return nums.map(function(n,i){
+  var text=numWords(n);
+  if(kind==="dict")return{key:"numd-"+i+"-"+n,type:"dictation",
+   q:"听数字，把数字写出来。",listen:text,zh:"",noZh:true,
+   answer:String(n),accept:[String(n)],
+   explain:text+" = "+n,resultEn:text,resultZh:String(n)};
+  var opts=[n];
+  shuffle(confusableNums(n)).forEach(function(x){
+   if(opts.length<4&&opts.indexOf(x)<0)opts.push(x);});
+  while(opts.length<4){var x=Math.floor(Math.random()*101);
+   if(opts.indexOf(x)<0)opts.push(x);}
+  return{key:"num-"+i+"-"+n,type:"listenMeaning",
+   q:"听数字，选出听到的数（0–100）。",listen:text,
+   options:shuffle(opts.map(String)),answer:String(n),
+   explain:text+" = "+n,resultEn:text,resultZh:String(n)};});}
+function numberBigQuestions(){ /* Unit 4 教材大数/价格，原样保留，不进练习场数字听读 */
  var qs=[];
  for(var i=0;i<8;i++){
   var kind=i%3,n,text,answer,opts;
@@ -3646,11 +4135,67 @@ function numberQuestions(){
    opts=[answer,(yuan+10)+" 元",yuan+".50 元",(yuan>1?yuan-1:yuan+2)+" 元"];
    opts=opts.filter(function(v,idx){return opts.indexOf(v)===idx;});
    while(opts.length<4)opts.push((yuan+opts.length*7)+" 元");}
-  qs.push({key:"num-"+i+"-"+answer,type:"listenMeaning",
+  qs.push({key:"numbig-"+i+"-"+answer,type:"listenMeaning",
    q:"听数字，选出听到的数。",listen:text,
    options:shuffle(opts),answer:answer,
    explain:text+" = "+answer});}
  return qs;}
+var NUM_RULES=[
+ {t:"0–12 单独记",d:"没有规律，整词记住。11 eleven、12 twelve 最容易忘，单独练。",
+  ex:[0,5,11,12]},
+ {t:"13–19 加 -teen",d:"个位 + teen，重音在 TEEN 上。变形单列：13 thirteen（three→thir）、15 fifteen（five→fif）、18 eighteen（eight+teen 少一个 t）。",
+  ex:[13,15,18,19]},
+ {t:"20/30…90 加 -ty",d:"整十加 ty，重音在前面。变形：30 thirty、40 forty（four 去掉 u）、50 fifty。",
+  ex:[20,30,40,50]},
+ {t:"21–99 连字符",d:"整十-个位，中间加连字符：twenty-one。先说整十，再说个位。",
+  ex:[21,37,99]},
+ {t:"100",d:"one hundred。",ex:[100]}];
+var NUM_CONTRAST=[[13,"thirTEEN",30,"THIRty"],[14,"fourTEEN",40,"FORty"],
+ [15,"fifTEEN",50,"FIFty"],[16,"sixTEEN",60,"SIXty"],
+ [17,"sevenTEEN",70,"SEVENty"],[18,"eighTEEN",80,"EIGHty"],
+ [19,"nineTEEN",90,"NINEty"]];
+function numCell(n,note){
+ var en=numWords(n);
+ return '<div class="numcell"><b>'+n+'</b>'+
+  (note?' <span class="small muted">'+esc(note)+'</span>':"")+
+  '<span class="en">'+esc(en)+'</span>'+
+  '<div class="row" style="gap:6px;margin-top:6px">'+
+  '<button class="btn sm ghost grow" data-en="'+esc(en)+
+  '" onclick="speak(this.getAttribute(\'data-en\'),0.9,1)">听</button>'+
+  '<button class="btn sm gold grow" data-en="'+esc(en)+
+  '" onclick="followNumber(this.getAttribute(\'data-en\'),this)">跟读</button></div>'+
+  '<div class="small" data-numscore></div></div>';}
+async function followNumber(en,btn){
+ touchLearning("speak");toast("请读："+en);
+ var r=await startScore(en);
+ if(!r||r.cancelled||r.later)return;
+ var box=btn&&btn.closest?btn.closest(".numcell"):null;
+ var el=box?box.querySelector("[data-numscore]"):null;
+ if(el)el.innerHTML=r.skipped?'<span class="muted">已跳过</span>':scoreHtml(r,en);
+ if(r.ok&&!r.self)renderTopbar();}
+function viewNumber(){
+ var html=pageHead("数字听读","0–100 · 先看规律，再听音选数 / 听写数字",true);
+ html+='<div class="notice">练习场只练 0–100。Unit 4 教材里的大数在课文库 Unit 4 里练，不在这里。</div>';
+ NUM_RULES.forEach(function(rule){
+  html+='<div class="card"><h3>'+esc(rule.t)+'</h3>'+
+   '<p class="small muted">'+esc(rule.d)+'</p><div class="numgrid">'+
+   rule.ex.map(function(n){return numCell(n);}).join("")+'</div></div>';});
+ html+='<div class="card"><h3>重点辨音：13 和 30</h3>'+
+  '<p class="small muted">-teen 重音在后面（thir<span class="stress">TEEN</span>），'+
+  '-ty 重音在前面（<span class="stress">THIR</span>ty）。点听对比，再跟读。</p>'+
+  '<div class="numgrid">'+
+  NUM_CONTRAST.map(function(c){
+   return numCell(c[0],c[1])+numCell(c[2],c[3]);}).join("")+
+  '</div></div>';
+ html+='<div class="card"><h3>练一练</h3>'+
+  '<div class="btngrid">'+
+  '<button class="btn primary" onclick="startNumberQuiz(\'listen\')">听音选数（8 题）</button>'+
+  '<button class="btn gold" onclick="startNumberQuiz(\'dict\')">听写数字（8 题）</button>'+
+  '</div><p class="small muted" style="margin-top:8px">干扰项专挑易混的：13/30、14/40、21/12 这种。</p></div>';
+ return html;}
+function startNumberQuiz(kind){
+ touchLearning("listen");
+ startQuiz(numberQuestions(kind),"number","listen");}
 
 function startQuiz(qs,mode,skill){
  if(!qs.length){toast("这组题还没补齐，先练 Unit 1");return;}
@@ -3680,7 +4225,7 @@ function makeQuota(type){var o={};o[type]=1;return o;}
 function startTool(tool){
  if(!hasContent()){switchBook(8,"下");return;}
  touchLearning("quiz");
- var ALL=[1,2,3,4,5,6,7,8],qs,skill="practice";
+ var ALL=practiceUnits(),qs,skill="practice";
  if(tool==="word")qs=genQuestions("tool",ALL,{zhEn:5,listenMeaning:3,judge:2});
  else if(tool==="grammar"){
   qs=GRAMMAR.examples.map(function(e,i){
@@ -3713,7 +4258,8 @@ function startTool(tool){
    return{key:"rq-"+rq.id,type:"readQ",q:rq.q,options:shuffle(rq.options),
     answer:rq.answer,explain:rq.explain,evidence:rq.evidence};});}
  else if(tool==="sq"){skill="practice";qs=sqRound();}
- else if(tool==="number"){skill="listen";qs=numberQuestions();}
+ else if(tool==="number"){view="number";render();window.scrollTo(0,0);return;}
+ else if(tool==="numberBig"){skill="listen";qs=numberBigQuestions();}
  else qs=genQuestions("tool",[1],{zhEn:5,speak:2,fill:3});
  startQuiz(qs,tool,skill);}
 function startUnitTool(unit,kind){ /* Unit2-8 词表练习（课文待补齐不假装） */
@@ -3737,7 +4283,8 @@ function quizView(){
   var passR=qs.right>=Math.ceil(qs.total*0.6);
   var titles={review:"复习问答",sq:"四角度专项",spell:"挖空拼写",
    dictation:"听写",writeZh:"看中文写英文",recall:"看中文说英文",
-   readQ:"阅读理解",build:"句型替换",listen:"听力练习",speak:"开口练习"};
+   readQ:"阅读理解",build:"句型替换",listen:"听力练习",speak:"开口练习",
+   number:"数字听读",numberBig:"大数听读"};
   return pageHead(titles[qs.mode]||"练习","答对 "+qs.right+" / "+qs.total,true)+
    '<div class="card" style="text-align:center"><h2>'+(passR?"完成啦":"再练一轮")+'</h2>'+
    '<p class="muted">答对 '+qs.right+' / '+qs.total+' 题'+
@@ -3780,7 +4327,7 @@ function nextQuiz(){
  var ratio=quizState.total?quizState.right/quizState.total:0;
  var skill=quizState.skill,total=quizState.total;
  if(quizState.mode==="review"){
-  if(ratio>=0.6){setTask("review","done");setTask("practice","done");
+  if(ratio>=0.6){setTask("review","done");
    awardCat("review",3,bookKey()+"-review-done",null);}
   else setTask("review","doing");}
  else if(skill==="listen"&&total>=8&&ratio>=0.6)setTask("listen","done");
@@ -3873,11 +4420,10 @@ function mineAssets(b,info){
    return k+"（过关 "+Object.keys(bb.examPassed).length+" 单元，错题 "+bb.wrong.length+"）";
   }).join("；"):"还没有记录")+'</div></div>';
  html+='<div class="card"><h3>备份</h3><p class="small muted">'+
-  '导出备份换手机导入，进度、金币、错题都在。备份不含 PIN。</p>'+
+  '自动备份留上一版和最近 3 天；也可以导出备份换手机导入。备份不含 PIN。</p>'+
   '<div class="btngrid">'+
   '<button class="btn sm primary" onclick="parentGate(exportBackup)">导出备份</button>'+
-  '<button class="btn sm ghost" onclick="parentGate(importBackupFile)">导入备份文件</button>'+
-  '<button class="btn sm ghost" onclick="go(\'backup\')">文字备份</button>'+
+  '<button class="btn sm ghost" onclick="go(\'backup\')">导入 / 自动备份</button>'+
   '<button class="btn sm ghost" onclick="go(\'growth\')">成长记录</button></div></div>';
  return html;}
 function setRow(title,desc,val,act,id){
@@ -3887,11 +4433,11 @@ function setRow(title,desc,val,act,id){
 function mineSettings(){
  var st=S.settings;
  var html='<div class="card">';
- html+=setRow("每日目标","今天五件事完成几件算达标",st.dailyGoal+" 件",
+ html+=setRow("每日目标","今天六件事完成几件算达标",st.dailyGoal+" 件",
   "pickSetting('dailyGoal')","val-dailyGoal");
  html+=setRow("先藏中文","课文/对话默认藏中文，自己先想",st.hideZh?"藏中文":"看中文",
   "toggleSetting('hideZh')","val-hideZh");
- html+=setRow("字大小","整页放大，看不清就调大",
+ html+=setRow("字大小","只放大内容区，看不清就调大",
   st.fs==="xl"?"特大":st.fs==="l"?"大":"标准","pickSetting('fs')","val-fs");
  html+=setRow("显示音标","单词/随身听显示英式音标（美音模式音标仍为英式）",
   st.showIpa?"显示":"隐藏","toggleSetting('showIpa')","val-showIpa");
@@ -3914,9 +4460,12 @@ function mineSettings(){
   st.onlyWifi?"开":"关","toggleSetting('onlyWifi')","val-onlyWifi");
  html+='</div>';
  html+='<div class="card"><h3>系统</h3>'+
-  setRow("检查更新","手动点才检查，流量先问，不偷偷下载","当前 "+APP_VERSION,
-   "checkUpdate()")+
-  setRow("恢复出厂页面","页面更新有问题时清掉热更新页，进度不动","恢复",
+  setRow("检查更新","手动点才检查，流量先问，不偷偷下载",
+   "安装包 "+APP_VERSION+" · 页面 "+PAGE_VERSION,"checkUpdate()")+
+  setRow("自动备份","上一版 + 每日留 3 份，坏档自动恢复","查看","openAutoBackup()")+
+  setRow("回退上一版页面","页面更新有问题时退回上一版热更新页，进度不动","回退",
+   "restorePrevHotPage()")+
+  setRow("恢复出厂页面","清掉热更新页回到 App 内置页面，进度不动","恢复",
    "restoreFactoryPage()")+
   setRow("声音排查","没声音三连检：试听/语音设置/权限","去排查","openSoundHelp()")+
   setRow("家长 PIN",S.pinHash?"兑换、物品、备份都要 PIN":"请家长先设置，不要让孩子先设",
@@ -3924,20 +4473,23 @@ function mineSettings(){
   '</div>';
  return html;}
 function mineAbout(){
- var html='<div class="card"><h3>同步英语 '+APP_VERSION+'</h3>'+
+ var html='<div class="card"><h3>同步英语</h3>'+
+  '<p class="small muted">安装包版本 <b>'+APP_VERSION+'</b> · 页面版本 <b>'+
+  PAGE_VERSION+'</b></p>'+
   '<p class="small muted">七到九年级同步英语。八下教材：人教版 2025年10月第1版，'+
-  'ISBN 978-7-107-38945-0。8 单元目录、457 词、Unit 1 完整课已装；'+
+  'ISBN 978-7-107-38945-0。8 单元目录、458 词、Unit 1 完整课已装；'+
   '其余单元课文和七/九年级内容待补齐，不拿别的内容冒充。</p>'+
-  setRow("检查更新","更新源未接入，手动检查会如实提示","当前 "+APP_VERSION,"checkUpdate()")+
-  setRow("离线包","数据已随 App 装好；语音包未接下载源","查看","go('packs')")+
-  setRow("声音排查","试听、系统语音设置、麦克风权限","去排查","openSoundHelp()")+
+  '<p class="small muted">更新源已接入（手动点检查更新才联网，流量先问）；'+
+  '语音包按单元/口音可选下载；离线识别包约 39.3MB，全年级共用只下一次，'+
+  '下好后跟读断网也能评分。当前识别包：'+esc(asrPackLabel())+'。</p>'+
+  setRow("离线包","语音包和离线识别包在这里选下","查看","go('packs')")+
   '</div>';
- html+='<div class="tiny muted" style="text-align:center">朗读用手机系统英文声音，跟读用系统识别（可能联网）；'+
-  '离线语音包和离线识别待接入。</div>';
+ html+='<div class="tiny muted" style="text-align:center">朗读优先已下载的离线语音包，'+
+  '没下包回退系统女声；跟读优先离线识别，没下识别包会引导下载。</div>';
  return html;}
 function pickSetting(key){
  var opts={
-  dailyGoal:[[1,"1 件"],[2,"2 件"],[3,"3 件"],[4,"4 件"],[5,"5 件"]],
+  dailyGoal:[[1,"1 件"],[2,"2 件"],[3,"3 件"],[4,"4 件"],[5,"5 件"],[6,"6 件"]],
   theme:[["system","跟随系统"],["light","浅色"],["dark","深色"]],
   rate:[[0.5,"0.5x 慢"],[0.8,"0.8x"],[1,"1x 原速"],[1.5,"1.5x 快"],[2,"2x"]],
   slowRate:[[0.2,"0.2× 最慢"],[0.4,"0.4×"],[0.6,"0.6×"],[0.8,"0.8×"]],
@@ -3990,11 +4542,12 @@ function viewShop(){
   html+='<div class="shopitem">'+
    (item.img?'<img class="shopimg" src="'+item.img+'" alt="">':
     '<span class="shopimg" style="display:flex;align-items:center;justify-content:center;font-size:20px">🎁</span>')+
-   '<div class="grow"><b>'+esc(item.name)+'</b></div>'+
-   '<span class="price">'+item.price+' 金币'+
-   (S.coins<item.price?' · 还差 '+fmtCoin(item.price-S.coins):'')+'</span>'+
+   '<div class="shop-main"><b class="shop-name">'+esc(item.name)+'</b>'+
+   '<span class="price shop-price">'+item.price+' 金币'+
+   (S.coins<item.price?' · 还差 '+fmtCoin(item.price-S.coins):'')+'</span></div>'+
+   '<div class="shop-actions">'+
    '<button class="btn sm '+(S.coins>=item.price?"primary":"ghost")+'" onclick="redeem(\''+item.id+'\')">兑换</button>'+
-   '<button class="iconbtn" onclick="deleteShopItem(\''+item.id+'\')" aria-label="删除物品">删</button></div>';});
+   '<button class="btn sm ghost" onclick="deleteShopItem(\''+item.id+'\')">删除</button></div></div>';});
  html+='<div style="margin-top:13px"><input id="new-item-name" data-noswipe placeholder="加一个想要的物品">'+
   '<div class="row" style="margin-top:9px"><select id="new-item-price" class="grow" data-noswipe>'+
   '<option value="250">250 金币</option><option value="500">500 金币</option>'+
@@ -4030,8 +4583,13 @@ function pickShopImg(input){
    c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
    shopImgData=c.toDataURL("image/jpeg",0.72);
+   var q=0.6;
+   while(shopImgData.length>SHOP_IMG_ONE_MAX&&q>=0.3){
+    shopImgData=c.toDataURL("image/jpeg",q);q-=0.15;}
+   if(shopImgData.length>SHOP_IMG_ONE_MAX)shopImgData="";
    var note=document.getElementById("shop-img-note");
-   if(note)note.textContent="已选图片，加入物品时一起保存";};
+   if(note)note.textContent=shopImgData?"已选图片，加入物品时一起保存":
+   "这张图太大了，换一张小一点的";};
   img.src=String(reader.result||"");};
  reader.readAsDataURL(f);}
 function addShopItem(){
@@ -4041,6 +4599,9 @@ function addShopItem(){
  if(!name){toast("先写物品名字");return;}
  if(S.shop.some(function(i){return i.name===name&&i.price===price;})){
   toast("物品库里已经有这个了");return;}
+ var imgUsed=S.shop.reduce(function(a,i){return a+(i.img?i.img.length:0);},0);
+ if(shopImgData&&imgUsed+shopImgData.length>SHOP_IMG_TOTAL_MAX){
+  toast("物品图片总共装满了，先删一个带图的物品再加");return;}
  parentGate(function(){
   S.shop.push({id:"shop"+Date.now(),name:name.slice(0,60),price:price,img:shopImgData});
   shopImgData="";save();render();toast("已加入物品库");});}
@@ -4060,7 +4621,7 @@ function redeem(itemId){
 function doRedeem(itemId){
  var item=S.shop.filter(function(i){return i.id===itemId;})[0];
  if(!item||S.coins<item.price){toast("金币不够，兑换没成功");return;}
- S.coins=Math.round((S.coins-item.price)*10)/10;
+ S.coins=Math.max(0,Math.round((safeCoinNum(S.coins)-item.price)*10)/10);
  var code="TB-"+Math.random().toString(36).slice(2,8).toUpperCase();
  S.redemptions.unshift({date:todayStr(),name:item.name,price:item.price,
   code:code,status:"pending"});
@@ -4253,7 +4814,7 @@ function viewIpa(){
  return html;}
 
 /* ---------- 离线资源包 + 升级（照口语王：手动点才下、流量先问、校验才生效） ---------- */
-var APP_VERSION_CODE=4;
+var APP_VERSION_CODE=5;
 var dlSeq=0,dlJobs={},dlQueue=[],dlActive=null,packSel={},packAccent=null;
 function fmtSize(n){
  if(!n)return "—";
@@ -4313,7 +4874,11 @@ function processDlQueue(){
  job.id="dl"+(++dlSeq);
  dlJobs[job.id]=job;
  job.pct=0;job.stage="准备下载";
- if(job.kind==="pack"){
+ if(job.kind==="asr"){
+  TBNative.asrPackDownload(JSON.stringify(job.urls),job.sha256,job.size,job.id);
+ }else if(job.kind==="asr-import"){
+  TBNative.asrPackImport(job.sha256,job.id);
+ }else if(job.kind==="pack"){
   TBNative.downloadPack(JSON.stringify(packUrls(job.file)),job.packId,
    job.sha256,job.size,job.id);
  }else if(job.kind==="import"){
@@ -4391,10 +4956,12 @@ function importPackUi(){
   toast("浏览器预览不能导入，手机 App 里可以");return;}
  queueDownload({kind:"import",accent:S.settings.accent,unit:1});}
 function editPackBase(){
+ parentGate(function(){editPackBaseInner();});}
+function editPackBaseInner(){
  var cur=S.settings.packBaseUrl||"";
  openModal('<h2>下载源地址</h2><p class="muted small">默认用 GitHub 仓库 '+
   esc(PACK_REPO)+'（raw → jsDelivr → Release 镜像轮换）。'+
-  '要换源就填新的 https 前缀，留空恢复默认。</p>'+
+  '要换源就填新的 https 前缀，留空恢复默认。改下载源要家长 PIN。</p>'+
   '<input id="pack-base" data-noswipe placeholder="https://…/packs/" value="'+
   esc(cur)+'">'+
   '<button class="btn primary" style="width:100%;margin-top:11px" '+
@@ -4421,9 +4988,35 @@ function viewPacks(){
   '<button class="btn sm ghost" onclick="importPackUi()">导入本地语音包</button>'+
   '<button class="btn sm ghost" onclick="editPackBase()">下载源</button></div></div>';
  html+='<div class="card"><h3>数据包</h3>'+
-  '<p class="small muted">八下 8 个单元目录、457 词表、语法主线和 Unit 1 '+
+  '<p class="small muted">八下 8 个单元目录、458 词表、语法主线和 Unit 1 '+
   '课文对话已随 App 装好，不用下载。Unit 2–8 课文和七、九年级数据待补齐，'+
   '补齐后会在这里按年级/册/单元可选下载。</p></div>';
+ var asrSt=asrPackState();
+ var asrJob=(dlActive&&(dlActive.kind==="asr"||dlActive.kind==="asr-import"))?dlActive:null;
+ var asrQueued=dlQueue.some(function(j){return j.kind==="asr"||j.kind==="asr-import";});
+ html+='<div class="card"><h3>离线识别包（跟读评分）</h3>'+
+  '<p class="small muted">约 39.3MB，全年级共用只下一次，建议 Wi-Fi 下载；'+
+  '用流量会先问。下载后校验才生效，断网也能跟读评分；占手机约 68MB。</p>'+
+  '<div class="row between"><b>英文离线识别</b><span class="pill '+
+  (asrSt.state==="ready"?"green":asrSt.state==="bad"?"redp":"goldp")+'">'+
+  esc(asrPackLabel())+'</span></div>';
+ if(asrJob){
+  html+='<div class="progress" style="margin-top:9px"><i id="dl-bar-'+asrJob.id+
+   '" style="width:'+(asrJob.pct||0)+'%"></i></div>'+
+   '<div class="row between"><span class="small muted" id="dl-txt-'+asrJob.id+'">'+
+   esc(asrJob.stage||"下载中")+' '+(asrJob.pct||0)+'%</span>'+
+   '<button class="btn sm ghost" onclick="cancelAsrPack()">取消</button></div>';
+ }else if(asrQueued){
+  html+='<div class="small muted" style="margin-top:7px">排队中，前面下完自动开始</div>';
+ }else{
+  html+='<div class="row" style="gap:8px;margin-top:9px;flex-wrap:wrap">'+
+   (asrSt.state==="ready"?
+    '<button class="btn sm ghost" onclick="deleteAsrPack()">删除识别包</button>':
+    '<button class="btn sm primary" onclick="downloadAsrPack()">'+
+    (asrSt.state==="bad"?"重新下载":"下载识别包（39.3MB）")+'</button>'+
+    '<button class="btn sm ghost" onclick="importAsrPack()">导入本地识别包</button>')+
+   '</div>';}
+ html+='</div>';
  var pa=packAccent||S.settings.accent;
  function accStat(a){var list=PACK_CATALOG.filter(function(c){return c.accent===a;});
   var got=list.filter(function(c){return inst[c.packId];}).length;
@@ -4504,6 +5097,12 @@ function updateUrls(){
   if(base.charAt(base.length-1)!=="/")base+="/";
   urls.unshift(base+"update.json");}
  return urls;}
+function validUpdatePart(part){
+ if(!part||typeof part!=="object")return false;
+ if(!/^[0-9a-f]{64}$/i.test(String(part.sha256||"")))return false;
+ if(!(parseInt(part.size,10)>0))return false;
+ var urls=part.urls&&part.urls.length?part.urls:(part.file?packUrls(part.file):[]);
+ return urls.length>0&&urls.every(function(u){return /^https:\/\//.test(u);});}
 function checkUpdate(){
  var net=netType();
  if(net==="none"){
@@ -4554,6 +5153,12 @@ window.__httpDone=function(id,ok,text){
   ' · 页面版本 '+PAGE_VERSION+'<br>线上版本：安装包 '+(onlineApp||"—")+
   ' · 页面 '+(onlinePage||"—")+'</p>';
  var hot=info.hot,apk=info.apk;
+ if(((hot&&onlinePage&&verCmp(onlinePage,PAGE_VERSION)>0&&!validUpdatePart(hot))||
+     (apk&&info.appVersionCode>APP_VERSION_CODE&&!validUpdatePart(apk)))){
+  openModal(head+'<p>版本清单缺校验值（sha256/大小），为安全已保留旧版本，'+
+   '不下载。稍后再检查，或联系家长。</p>'+
+   '<button class="btn primary" style="width:100%" onclick="closeModal()">知道了</button>');
+  return;}
  if(hot&&onlinePage&&verCmp(onlinePage,PAGE_VERSION)>0&&
     (!hot.minAppVersionCode||hot.minAppVersionCode<=APP_VERSION_CODE)){
   window.__pendingUpdate={kind:"hot",info:info};
@@ -4577,6 +5182,7 @@ window.__httpDone=function(id,ok,text){
 function startUpdateDownload(){
  var p=window.__pendingUpdate;if(!p)return;
  var part=p.kind==="hot"?p.info.hot:p.info.apk;
+ if(!validUpdatePart(part)){toast("版本清单缺校验值，已保留旧版本");return;}
  var urls=part.urls&&part.urls.length?part.urls:packUrls(part.file||"");
  confirmNet(part.size,p.kind==="hot"?"页面更新":"新版安装包",function(){
   openModal('<h2>'+(p.kind==="hot"?"下载页面更新":"下载新版")+'</h2>'+
@@ -4596,7 +5202,7 @@ function startUpdateDownload(){
     if(p.kind==="hot"){
      openModal('<h2>页面更新好了</h2><p class="muted small">'+
       '点下面重新打开页面就生效，进度金币都在。'+
-      '如果新页面有问题，设置里有「恢复出厂页面」。</p>'+
+      '如果新页面有问题，会自动退回上一版；设置里也有「回退上一版页面」。</p>'+
       '<button class="btn primary" style="width:100%" onclick="TBNative.reloadPage()">重新打开页面</button>');
     }else{
      openModal('<h2>安装包下载好了</h2><p class="muted small">'+
@@ -4611,6 +5217,17 @@ function installApkUi(){
  var msg="";
  try{msg=TBNative.installApk()||"";}catch(e){msg="打开安装界面失败";}
  if(msg)toast(msg);else closeModal();}
+function restorePrevHotPage(){
+ confirmModal("回退上一版页面","退回上一版热更新页面？学习进度、金币、语音包都不动。",
+  "回退",function(){
+  closeModal();
+  try{
+   if(window.TBNative&&TBNative.restorePrevHotPage){TBNative.restorePrevHotPage();return;}
+   if(window.TBNative&&TBNative.requestRollback){
+    if(TBNative.requestRollback("manual"))return;
+    toast("没有上一版页面可退回");return;}
+   toast("这版安装包不支持回退上一版，可用恢复出厂页面");
+  }catch(e){toast("回退没成功，可用恢复出厂页面");}});}
 function restoreFactoryPage(){
  confirmModal("恢复出厂页面","清掉下载的页面更新，回到 App 内置页面？"+
   "学习进度、金币、语音包都不动。","恢复",function(){
@@ -4619,15 +5236,38 @@ function restoreFactoryPage(){
 
 /* ---------- 备份 ---------- */
 function viewBackup(){
- var html=pageHead("文字备份","复制保存或粘贴导入",true);
- html+='<div class="card"><p class="small muted">备份不含 PIN，导入不会覆盖本机 PIN。导出和导入要家长确认。</p>'+
-  '<div class="btngrid"><button class="btn sm primary" onclick="parentGate(exportBackup)">导出备份文件</button>'+
-  '<button class="btn sm ghost" onclick="parentGate(importBackupFile)">导入备份文件</button></div>'+
-  '<label class="btn sm ghost" style="cursor:pointer;margin-top:9px">从文件选择'+
-  '<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label>'+
-  '<textarea id="backup-text" rows="4" data-noswipe placeholder="也可以把备份文字粘贴到这里" style="margin-top:11px"></textarea>'+
-  '<button class="btn sm ghost" style="margin-top:8px" onclick="parentGate(importBackupText)">从文字导入</button></div>';
+ var html=pageHead("备份","自动备份 + 导出 / 导入",true);
+ var list=autoBackupList();
+ html+='<div class="card"><h3>自动备份</h3>'+
+  '<p class="small muted">每次保存留上一版，每天留一份、最多 3 天。'+
+  '记录坏了会自动恢复，也可以在这里手动恢复。</p>';
+ if(!list.length)html+='<p class="small muted">还没有自动备份，学一次就会生成。</p>';
+ list.forEach(function(b){
+  html+='<div class="setrow"><span class="grow"><b>'+esc(b.label)+'</b>'+
+   '<span class="desc">'+(b.ok?("金币 "+fmtCoin(b.coins)+" · 打卡 "+b.days+" 天"):"读不出来")+
+   ' · '+fmtSize(b.size)+'</span></span>'+
+   (b.ok?'<button class="btn sm ghost" data-k="'+esc(b.key)+
+    '" onclick="restoreAutoBackup(this.getAttribute(\'data-k\'))">恢复</button>':"")+'</div>';});
+ html+='</div>';
+ html+='<div class="card"><h3>导出 / 导入</h3>'+
+  '<p class="small muted">备份不含 PIN，导入不会覆盖本机 PIN。导出和导入要家长确认。</p>'+
+  '<div class="btngrid"><button class="btn sm primary" onclick="parentGate(exportBackup)">导出备份</button>'+
+  '<button class="btn sm ghost" onclick="importBackupUnified()">导入备份</button></div>'+
+  '<input type="file" id="backup-file" accept=".json,application/json" '+
+  'style="display:none" onchange="importBackup(this)">'+
+  '<textarea id="backup-text" rows="4" data-noswipe '+
+  'placeholder="导入文字备份：把备份文字粘贴到这里，再点上面的「导入备份」" '+
+  'style="margin-top:11px"></textarea>'+
+  '<p class="small muted">点「导入备份」：文字框里有内容就从文字导入，'+
+  '没有就选备份文件，只有一个入口不用分。</p></div>';
  return html;}
+function importBackupUnified(){
+ var t=document.getElementById("backup-text");
+ if(t&&t.value.trim()){parentGate(importBackupText);return;}
+ if(window.TBNative&&typeof TBNative.openTextFile==="function"){
+  parentGate(importBackupFile);return;}
+ var f=document.getElementById("backup-file");
+ if(f)f.click();else toast("请把备份文字粘贴进来再导入");}
 var fileSeq=0,pendingFile={};
 window.__tbFileSaved=function(id,ok,msg){id=String(id);
  var cb=pendingFile[id];delete pendingFile[id];
@@ -4665,12 +5305,12 @@ function importBackupFile(){
    else toast("没读到文件："+(content||"请再试一次"));};
   try{TBNative.openTextFile(id);return;}
   catch(e){delete pendingFile[id];}}
- toast("请用“文字备份”页的从文件选择导入");}
+ toast("请在备份页点「导入备份」选文件，或粘贴文字导入");}
 function applyImport(text){
  var parsed;
  try{parsed=JSON.parse(text);}catch(e){toast("导入失败：这不是有效的备份");return;}
  var s=normalizeState(parsed,{pinHash:S.pinHash,pinRecoveryHash:S.pinRecoveryHash,
-  pinSalt:S.pinSalt});
+  pinSalt:S.pinSalt,installDate:S.installDate});
  if(!s){toast("导入失败：备份格式不对，本机记录没动");return;}
  confirmModal("导入备份","导入会覆盖现在的进度、金币和错题（本机 PIN 不变）。确定导入吗？",
   "确定导入",function(){
@@ -4695,7 +5335,9 @@ function importBackupText(){
 /* ---------- 主题 ---------- */
 function applyFs(){
  var zoom=S.settings.fs==="xl"?1.25:S.settings.fs==="l"?1.12:1;
- document.body.style.zoom=zoom;
+ document.body.style.zoom=""; /* 只放大内容区，顶栏/底栏不放大防溢出 */
+ var app=document.getElementById("app");
+ if(app)app.style.zoom=zoom;
  document.body.classList.toggle("no-ipa",!S.settings.showIpa);}
 function effectiveDark(){
  return S.theme==="dark"||(S.theme==="system"&&window.matchMedia&&

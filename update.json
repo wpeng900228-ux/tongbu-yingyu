@@ -1,22 +1,22 @@
 {
   "app": "tongbu-yingyu",
-  "appVersion": "0.1.3",
-  "appVersionCode": 4,
-  "pageVersion": "0.1.4",
+  "appVersion": "0.2.0",
+  "appVersionCode": 5,
+  "pageVersion": "0.2.0",
   "apk": {
-    "file": "tongbu-yingyu-0.1.3-debug.apk",
+    "file": "tongbu-yingyu-0.2.0-debug.apk",
     "urls": [
-      "https://github.com/wpeng900228-ux/tongbu-yingyu/releases/download/v0.1.3/tongbu-yingyu-0.1.3-debug.apk"
+      "https://github.com/wpeng900228-ux/tongbu-yingyu/releases/download/v0.2.0/tongbu-yingyu-0.2.0-debug.apk"
     ],
-    "size": 168901,
-    "sha256": "1724a494c221705669d12306378bb4a3fcbc1066e5cd928be4f1d7e76b7cff4f",
-    "notes": "0.1.4：音标先音标音再例词、英音美音大按钮分开、练习图标按钮修复"
+    "size": 3802248,
+    "sha256": "309fc79ef8e90746b25e078f49837abc306282377d23e4ef40daa511c13b3b2f",
+    "notes": "0.2.0第一批必修：Vosk离线跟读、考试防泄题、金币备份修复、听读说写练复六序、数字0-100规律"
   },
   "hot": {
     "file": "hot-index.html",
-    "size": 670783,
-    "sha256": "197913737ecf849034b6e5b7db83fc43af38885a0e85a19e1637b4785c2e287a",
-    "notes": "0.1.4：音标先音标音再例词、英音美音大按钮分开、练习图标按钮修复",
-    "minAppVersionCode": 4
+    "size": 709554,
+    "sha256": "fb87079bd406af602062631ecf6927dd6d6e8aab0e3fe1aaf3a5c8c21c229c26",
+    "notes": "0.2.0第一批必修：Vosk离线跟读、考试防泄题、金币备份修复、听读说写练复六序、数字0-100规律",
+    "minAppVersionCode": 5
   }
 }
